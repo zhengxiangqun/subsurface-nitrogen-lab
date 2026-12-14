@@ -1,0 +1,57 @@
+{
+  "nasa_power": {
+    "url": "https://power.larc.nasa.gov/docs/services/api/temporal/daily/",
+    "type": "gridded_climate",
+    "note": "2023指定点逐日网格数据；非省均值/气象站实测"
+  },
+  "regional_wastewater": {
+    "url": "https://doi.org/10.3390/su10082597",
+    "type": "regional_design_reference",
+    "location": "Tables 1 and 2",
+    "note": "六区域混合污水COD和水量设计范围；不提供逐省黑灰水分流实测TN"
+  },
+  "national_tn": {
+    "url": "https://hjgcjsxb.org.cn/article/doi/10.12153/j.issn.1674-991X.20210829",
+    "type": "national_design_reference",
+    "note": "文中援引GB 51347—2019混合污水TN 20～40 mg/L；不作为各省实测黑水TN"
+  },
+  "black_grey": {
+    "url": "https://www.unicef.cn/media/23076/file/WASH%20Handbook-%20Rural%20Domestic%20Wastewater%20Treatment.pdf",
+    "type": "general_reference",
+    "note": "黑灰水水量比例的通用背景；氮比例另列为模型假设"
+  },
+  "soil_carsel": {
+    "url": "https://www.ars.usda.gov/arsuserfiles/20360500/pdf_pubs/P1435.pdf",
+    "type": "texture_class_reference",
+    "location": "Table 13-1, after Carsel & Parrish 1988",
+    "note": "国际质地类平均水力参数，非中国逐省土壤测值"
+  },
+  "fao_root": {
+    "url": "https://www.fao.org/4/x0490e/x0490e0e.htm",
+    "type": "plant_reference",
+    "location": "Table 22",
+    "note": "有效根深范围；生物量氮含量、RUE等仍为独立模型假设"
+  },
+  "fao_et0": {
+    "url": "https://www.fao.org/4/x0490e/x0490e06.htm",
+    "type": "derived_method",
+    "note": "FAO56 Penman-Monteith；日均湿度估算实际水汽压"
+  },
+  "soilgrids": {
+    "url": "https://dev-docs.isric.containers.wur.nl/globaldata/soilgrids/",
+    "type": "gridded_soil",
+    "note": "34 gridded reference windows retrieved through WCS; co-located positive-pixel masks, common-pixel coverage and per-layer nitrogen inventory reported; no field measurement claim."
+  },
+  "official_rural": {
+    "url": "https://www.mee.gov.cn/uplodfile/%E9%99%843%E7%94%9F%E6%B4%BB%E6%BA%90-%E9%99%84%E8%A1%A8%20%E7%94%9F%E6%B4%BB%E6%BA%90%E4%BA%A7%E6%8E%92%E6%B1%A1%E7%B3%BB%E6%95%B0%E6%89%8B%E5%86%8C.pdf",
+    "type": "official_generation_coefficient",
+    "location": "Table 2-1",
+    "note": "350 prefecture/county or aggregated administrative coefficient units in 31 mainland provincial-level regions; mixed wastewater, not separated black/grey observations."
+  },
+  "reported_streams": {
+    "url": "https://doi.org/10.11833/j.issn.2095-0756.20260114",
+    "type": "review_reported_numeric_values",
+    "location": "Table 1",
+    "note": "Eight province-stream records in six provinces; only JX and HB have paired streams. Original individual measurements/full original articles not retrieved."
+  }
+}

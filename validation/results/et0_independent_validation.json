@@ -1,0 +1,247 @@
+{
+  "reference": "PyEt 1.5.0 FAO56 daily PM",
+  "evaluation_type": "independent_implementation_same_FAO_equations_not_field_ET_measurement",
+  "regions": 34,
+  "days": 12410,
+  "cases": [
+    {
+      "region": "BJ",
+      "days": 365,
+      "max_abs_difference_mm_d": 3.659330616301304e-10,
+      "csv_max_abs_difference_mm_d": 3.659330616301304e-10,
+      "passed": true
+    },
+    {
+      "region": "TJ",
+      "days": 365,
+      "max_abs_difference_mm_d": 3.617177668502336e-10,
+      "csv_max_abs_difference_mm_d": 3.617177668502336e-10,
+      "passed": true
+    },
+    {
+      "region": "HE",
+      "days": 365,
+      "max_abs_difference_mm_d": 3.6195046959619503e-10,
+      "csv_max_abs_difference_mm_d": 3.6195046959619503e-10,
+      "passed": true
+    },
+    {
+      "region": "SX",
+      "days": 365,
+      "max_abs_difference_mm_d": 3.6293013039312427e-10,
+      "csv_max_abs_difference_mm_d": 3.6293013039312427e-10,
+      "passed": true
+    },
+    {
+      "region": "NM",
+      "days": 365,
+      "max_abs_difference_mm_d": 3.587565799989534e-10,
+      "csv_max_abs_difference_mm_d": 3.587565799989534e-10,
+      "passed": true
+    },
+    {
+      "region": "LN",
+      "days": 365,
+      "max_abs_difference_mm_d": 2.5791990765355877e-10,
+      "csv_max_abs_difference_mm_d": 2.5791990765355877e-10,
+      "passed": true
+    },
+    {
+      "region": "JL",
+      "days": 365,
+      "max_abs_difference_mm_d": 2.495808004709943e-10,
+      "csv_max_abs_difference_mm_d": 2.495808004709943e-10,
+      "passed": true
+    },
+    {
+      "region": "HL",
+      "days": 365,
+      "max_abs_difference_mm_d": 2.5703528194753744e-10,
+      "csv_max_abs_difference_mm_d": 2.5703528194753744e-10,
+      "passed": true
+    },
+    {
+      "region": "SH",
+      "days": 365,
+      "max_abs_difference_mm_d": 2.1606805233886917e-10,
+      "csv_max_abs_difference_mm_d": 2.1606805233886917e-10,
+      "passed": true
+    },
+    {
+      "region": "JS",
+      "days": 365,
+      "max_abs_difference_mm_d": 2.526627795873537e-10,
+      "csv_max_abs_difference_mm_d": 2.526627795873537e-10,
+      "passed": true
+    },
+    {
+      "region": "ZJ",
+      "days": 365,
+      "max_abs_difference_mm_d": 2.474163096621851e-10,
+      "csv_max_abs_difference_mm_d": 2.474163096621851e-10,
+      "passed": true
+    },
+    {
+      "region": "AH",
+      "days": 365,
+      "max_abs_difference_mm_d": 2.659747977418192e-10,
+      "csv_max_abs_difference_mm_d": 2.659747977418192e-10,
+      "passed": true
+    },
+    {
+      "region": "FJ",
+      "days": 365,
+      "max_abs_difference_mm_d": 2.1428814278579011e-10,
+      "csv_max_abs_difference_mm_d": 2.1428814278579011e-10,
+      "passed": true
+    },
+    {
+      "region": "JX",
+      "days": 365,
+      "max_abs_difference_mm_d": 2.5856738972152016e-10,
+      "csv_max_abs_difference_mm_d": 2.5856738972152016e-10,
+      "passed": true
+    },
+    {
+      "region": "SD",
+      "days": 365,
+      "max_abs_difference_mm_d": 2.9175950544413354e-10,
+      "csv_max_abs_difference_mm_d": 2.9175950544413354e-10,
+      "passed": true
+    },
+    {
+      "region": "HA",
+      "days": 365,
+      "max_abs_difference_mm_d": 2.702478241189965e-10,
+      "csv_max_abs_difference_mm_d": 2.702478241189965e-10,
+      "passed": true
+    },
+    {
+      "region": "HB",
+      "days": 365,
+      "max_abs_difference_mm_d": 2.766196161019252e-10,
+      "csv_max_abs_difference_mm_d": 2.766196161019252e-10,
+      "passed": true
+    },
+    {
+      "region": "HN",
+      "days": 365,
+      "max_abs_difference_mm_d": 2.646647345727615e-10,
+      "csv_max_abs_difference_mm_d": 2.646647345727615e-10,
+      "passed": true
+    },
+    {
+      "region": "GD",
+      "days": 365,
+      "max_abs_difference_mm_d": 2.3869395349152e-10,
+      "csv_max_abs_difference_mm_d": 2.3869395349152e-10,
+      "passed": true
+    },
+    {
+      "region": "GX",
+      "days": 365,
+      "max_abs_difference_mm_d": 2.466888915364507e-10,
+      "csv_max_abs_difference_mm_d": 2.466888915364507e-10,
+      "passed": true
+    },
+    {
+      "region": "HI",
+      "days": 365,
+      "max_abs_difference_mm_d": 1.880025024547649e-10,
+      "csv_max_abs_difference_mm_d": 1.880025024547649e-10,
+      "passed": true
+    },
+    {
+      "region": "CQ",
+      "days": 365,
+      "max_abs_difference_mm_d": 2.673292698318619e-10,
+      "csv_max_abs_difference_mm_d": 2.673292698318619e-10,
+      "passed": true
+    },
+    {
+      "region": "SC",
+      "days": 365,
+      "max_abs_difference_mm_d": 2.856879177670635e-10,
+      "csv_max_abs_difference_mm_d": 2.856879177670635e-10,
+      "passed": true
+    },
+    {
+      "region": "GZ",
+      "days": 365,
+      "max_abs_difference_mm_d": 2.2646418074145913e-10,
+      "csv_max_abs_difference_mm_d": 2.2646418074145913e-10,
+      "passed": true
+    },
+    {
+      "region": "YN",
+      "days": 365,
+      "max_abs_difference_mm_d": 2.780060626150771e-10,
+      "csv_max_abs_difference_mm_d": 2.780060626150771e-10,
+      "passed": true
+    },
+    {
+      "region": "XZ",
+      "days": 365,
+      "max_abs_difference_mm_d": 3.1035174430371626e-10,
+      "csv_max_abs_difference_mm_d": 3.1035174430371626e-10,
+      "passed": true
+    },
+    {
+      "region": "SN",
+      "days": 365,
+      "max_abs_difference_mm_d": 2.966116241509553e-10,
+      "csv_max_abs_difference_mm_d": 2.966116241509553e-10,
+      "passed": true
+    },
+    {
+      "region": "GS",
+      "days": 365,
+      "max_abs_difference_mm_d": 3.1675106981765566e-10,
+      "csv_max_abs_difference_mm_d": 3.1675106981765566e-10,
+      "passed": true
+    },
+    {
+      "region": "QH",
+      "days": 365,
+      "max_abs_difference_mm_d": 3.11892733861896e-10,
+      "csv_max_abs_difference_mm_d": 3.11892733861896e-10,
+      "passed": true
+    },
+    {
+      "region": "NX",
+      "days": 365,
+      "max_abs_difference_mm_d": 3.9101788473772103e-10,
+      "csv_max_abs_difference_mm_d": 3.9101788473772103e-10,
+      "passed": true
+    },
+    {
+      "region": "XJ",
+      "days": 365,
+      "max_abs_difference_mm_d": 4.568185829612048e-10,
+      "csv_max_abs_difference_mm_d": 4.568185829612048e-10,
+      "passed": true
+    },
+    {
+      "region": "HK",
+      "days": 365,
+      "max_abs_difference_mm_d": 2.1914159376024145e-10,
+      "csv_max_abs_difference_mm_d": 2.1914159376024145e-10,
+      "passed": true
+    },
+    {
+      "region": "MO",
+      "days": 365,
+      "max_abs_difference_mm_d": 2.0751933504925546e-10,
+      "csv_max_abs_difference_mm_d": 2.0751933504925546e-10,
+      "passed": true
+    },
+    {
+      "region": "TW",
+      "days": 365,
+      "max_abs_difference_mm_d": 2.0224977248517462e-10,
+      "csv_max_abs_difference_mm_d": 2.0224977248517462e-10,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

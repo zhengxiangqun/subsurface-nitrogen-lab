@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.tsbuildinfo
+node_modules/
+frontend/dist/
+/logs/
+/data/
+/cases/
+/results/
+.coverage
+/coverage.json
+.env
+.env.*
+validation/campaign/data/raw/
+validation/campaign/results/

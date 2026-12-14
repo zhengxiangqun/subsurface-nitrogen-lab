@@ -1,0 +1,13 @@
+{
+  "total": 6300,
+  "completed": 6300,
+  "passed": 6300,
+  "failed": 0,
+  "elapsed_seconds": 1121.442714900004,
+  "provinces": 31,
+  "function_calls": 57487500,
+  "empirical_validation": false,
+  "scope": "Official mixed-rural coefficients; city coefficients crossed with the selected PROVINCE reference climate/soil, not measured city climate or separated black/grey quality",
+  "all_passed": true,
+  "administrative_coefficient_units": 350
+}

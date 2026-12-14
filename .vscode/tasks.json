@@ -1,0 +1,1 @@
+{"version":"2.0.0","tasks":[{"label":"Build interface","type":"shell","command":"npm run build","options":{"cwd":"${workspaceFolder}/frontend"},"problemMatcher":[]},{"label":"Run Python tests","type":"shell","command":"python -m pytest tests -q","problemMatcher":[]},{"label":"Start local simulation","type":"shell","command":"python start.py","problemMatcher":[]}]}

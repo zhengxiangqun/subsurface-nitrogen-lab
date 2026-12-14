@@ -1,0 +1,64 @@
+# Subsurface Nitrogen Lab
+
+An English, locally computed research workspace for **nitrogen transport during decentralized domestic wastewater subsurface irrigation**. Python performs the calculations; TypeScript/React Flow renders editable model circuits, connected parameter pins, process curves and a synchronized 2-D soil section.
+
+## Run locally
+
+Tested with Python 3.12 and Node.js 24. In a terminal opened in this repository:
+
+```bash
+python -m venv .venv
+# Windows PowerShell:
+.venv\Scripts\Activate.ps1
+# Linux/macOS: source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+cd frontend
+npm ci
+npm run build
+cd ..
+python start.py
+```
+
+Open [the local workspace](http://127.0.0.1:8770/#spatial). Calculations require the running local Python service. VS Code tasks and a Python debugger configuration are included.
+
+## Work with the system
+
+1. Import CSV/XLSX drivers and map columns with explicit units, or start with the labeled synthetic example. Download the input template from the toolbar.
+2. Open **Circuit design and simulation**. Each model expands into executable functions. Parameter and forcing pins connect to the actual consuming expressions. Click a model, function or pin to inspect its principle, inputs, outputs and current values. Drag title bars to arrange modules; drag pins to propose a validated expression rewire.
+3. Edit formulas, parameters or initial states. The restricted mathematical evaluator rejects arbitrary code, unresolved variables and same-day dependency cycles. Definition edits pause execution. Choose recalculation from the start or the current day; changes to initial physical inventories require a restart.
+4. Run continuously, step one function/day, pause, set a breakpoint or rewind a completed day. Every module exposes computed output curves. Each model and function also supports isolated calculation with explicit boundary inputs.
+5. Open **2-D soil nitrogen transport**. The effluent and committed simulation clock drive a conservative spatial diagnostic branch. Inspect its internal process circuit, concentration map, daily curves and mass ledger. Spatial rate laws and grid/transport parameters are editable. Applying them pauses and replays the completed days.
+6. Export results, graph netlists and complete cases. New cases include historical model revisions and committed trajectories. Importing them through the UI recomputes and checks the archive before restoring it; partial function steps resume at the current day's boundary. Spatial configuration is included.
+
+## Numerical method and scope
+
+The 25-function process circuit approximates pretreatment, water balance, soil nitrogen reactions and vegetation uptake using editable equations inspired by ADM1, HYDRUS, DNDC and DSSAT concepts. These are **process approximations**, not the four original coupled solvers. Their binaries and source trees are not distributed here.
+
+The 2-D vertical section solves conservative finite-volume transport of mineral nitrogen with pairwise diffusion and first-order upwind downward advection. Ammonium transport is retarded; organic nitrogen is immobile. Reaction substeps transfer organic N → NH₄ → NO₃, with denitrification and root uptake accumulated as separate sinks. Adaptive CFL substeps enforce positivity. Sides/top are closed, the bottom has advective export and zero diffusive flux. The pipe source is normalized and placed at the selected depth.
+
+Water content and downward velocity are prescribed using the process model's daily drainage. The spatial branch has its own initially nitrogen-free soil control volume; it shares effluent and time with the circuit, and its sinks are not added a second time to the circuit ledger. It does not solve spatial Richards flow, freezing/thawing or an explicitly resolved wetting bulb. Reaction rates, plant physiology and local transport properties require calibration before field prediction or design use.
+
+## Verification and data
+
+```bash
+python -m pytest tests -q
+cd frontend
+npm test
+npm run build
+```
+
+Tests cover every process with known-input scalar references, annual independent water/N balance checks, formula fault injection, isolated calculations, data mapping, graph wiring, pause/rewind, historical-revision replay, Gaussian diffusion, grid convergence, advective centroids, retardation, reaction decay and spatial mass conservation. See [validation documentation](validation/README.md) for the completed scenario counts, provenance, numerical tolerances and coverage limits.
+
+The China campaign uses 34 modeler-selected climate/soil reference points, literature soil/plant parameters, declared sensitivity assumptions, and official rural wastewater coefficients for 350 administrative units in 31 mainland provincial-level regions. A reference point is not a provincial average. NASA POWER climate and SoilGrids soil values are gridded products, not field samples. Published black/grey quality is available only for some provinces and stream types. Missing observations remain identified as gaps.
+
+MiroFish's configured LLM client supported multi-role review and synthetic stress-case proposals. Deterministic Python solvers performed the physical calculations. MiroFish generated no measured ground truth; its social-media agent simulator was not used as a soil solver.
+
+## References and rights
+
+- [NASA POWER daily API](https://power.larc.nasa.gov/docs/services/api/temporal/daily/)
+- [SoilGrids WCS and attribution](https://dev-docs.isric.containers.wur.nl/globaldata/soilgrids/wcs.html) — SoilGrids data: CC BY 4.0.
+- [FAO 56 evapotranspiration and crop-root references](https://www.fao.org/4/x0490e/x0490e00.htm)
+- [Regional rural wastewater design reference](https://doi.org/10.3390/su10082597)
+- [Reported black/grey water quality, Table 1](https://doi.org/10.11833/j.issn.2095-0756.20260114)
+
+Public source release by the repository owner. No additional general source-code license has been assigned. Third-party packages and data retain their respective licenses. No private inputs, credentials or original proprietary solver files are bundled.

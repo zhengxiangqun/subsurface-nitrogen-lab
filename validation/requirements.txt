@@ -1,0 +1,5 @@
+-r ../requirements-dev.txt
+pandas==2.3.3
+pillow==12.1.0
+pyet==1.5.0
+pypdf==7.4.0

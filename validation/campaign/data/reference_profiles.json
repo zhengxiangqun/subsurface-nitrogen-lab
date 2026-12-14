@@ -1,0 +1,120 @@
+{
+  "soils": [
+    {
+      "key": "sandy_loam",
+      "name_zh": "砂壤土",
+      "theta_r": 0.065,
+      "theta_s": 0.41,
+      "vg_n": 1.89,
+      "alpha_per_cm": 0.075,
+      "ks_mm_d": 1061.0,
+      "theta_fc": 0.12182328906756036,
+      "theta_wp": 0.06566419102087452,
+      "source_id": "soil_carsel",
+      "status": "texture_class_reference",
+      "fc_wp_status": "derived_from_VG_at_100cm_and_15000cm;head_selection_assumption"
+    },
+    {
+      "key": "loam",
+      "name_zh": "壤土",
+      "theta_r": 0.078,
+      "theta_s": 0.43,
+      "vg_n": 1.56,
+      "alpha_per_cm": 0.036,
+      "ks_mm_d": 249.60000000000002,
+      "theta_fc": 0.24213178471815217,
+      "theta_wp": 0.08838469248730187,
+      "source_id": "soil_carsel",
+      "status": "texture_class_reference",
+      "fc_wp_status": "derived_from_VG_at_100cm_and_15000cm;head_selection_assumption"
+    },
+    {
+      "key": "clay_loam",
+      "name_zh": "黏壤土",
+      "theta_r": 0.095,
+      "theta_s": 0.41,
+      "vg_n": 1.31,
+      "alpha_per_cm": 0.019,
+      "ks_mm_d": 62.400000000000006,
+      "theta_fc": 0.33215967067090746,
+      "theta_wp": 0.14960672677225223,
+      "source_id": "soil_carsel",
+      "status": "texture_class_reference",
+      "fc_wp_status": "derived_from_VG_at_100cm_and_15000cm;head_selection_assumption"
+    }
+  ],
+  "plants": [
+    {
+      "key": "lettuce",
+      "name_zh": "生菜",
+      "group": "vegetable",
+      "root_range_m": [
+        0.3,
+        0.5
+      ],
+      "source_id": "fao_root",
+      "root_status": "FAO56_reference_range_not_province_measurement",
+      "physiology_status": "generic_process_model_not_species_calibrated"
+    },
+    {
+      "key": "spinach",
+      "name_zh": "菠菜",
+      "group": "vegetable",
+      "root_range_m": [
+        0.3,
+        0.5
+      ],
+      "source_id": "fao_root",
+      "root_status": "FAO56_reference_range_not_province_measurement",
+      "physiology_status": "generic_process_model_not_species_calibrated"
+    },
+    {
+      "key": "cabbage",
+      "name_zh": "甘蓝",
+      "group": "vegetable",
+      "root_range_m": [
+        0.5,
+        0.8
+      ],
+      "source_id": "fao_root",
+      "root_status": "FAO56_reference_range_not_province_measurement",
+      "physiology_status": "generic_process_model_not_species_calibrated"
+    },
+    {
+      "key": "tomato",
+      "name_zh": "番茄",
+      "group": "vegetable",
+      "root_range_m": [
+        0.7,
+        1.5
+      ],
+      "source_id": "fao_root",
+      "root_status": "FAO56_reference_range_not_province_measurement",
+      "physiology_status": "generic_process_model_not_species_calibrated"
+    },
+    {
+      "key": "turf_grass",
+      "name_zh": "草坪草",
+      "group": "green_vegetation",
+      "root_range_m": [
+        0.5,
+        1.0
+      ],
+      "source_id": "fao_root",
+      "root_status": "FAO56_reference_range_not_province_measurement",
+      "physiology_status": "generic_process_model_not_species_calibrated"
+    },
+    {
+      "key": "conifer",
+      "name_zh": "针叶绿植",
+      "group": "green_vegetation",
+      "root_range_m": [
+        1.0,
+        1.5
+      ],
+      "source_id": "fao_root",
+      "root_status": "FAO56_reference_range_not_province_measurement",
+      "physiology_status": "generic_process_model_not_species_calibrated"
+    }
+  ]
+}

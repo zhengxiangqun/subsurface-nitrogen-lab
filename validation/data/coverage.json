@@ -1,0 +1,2144 @@
+[
+  {
+    "code": "AH",
+    "name_zh": "安徽",
+    "name_en": "Anhui",
+    "reference_area": "Feixi",
+    "latitude": 31.706,
+    "longitude": 117.157,
+    "wastewater_region": "central_south",
+    "site_status": "modeler_selected_reference_point",
+    "wastewater_assignment": "regional_proxy_not_local_measurement",
+    "climate_status": "downloaded_gridded_data",
+    "year": 2023,
+    "days": 365,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CWS2M%2CPS%2CALLSKY_SFC_SW_DWN%2CPRECTOTCORR&community=AG&longitude=117.157&latitude=31.706&start=20230101&end=20231231&format=JSON",
+    "raw_file": "data/raw/nasa_power_AH_2023.json",
+    "radiation_original_unit": "MJ/m^2/day",
+    "solar_scale": 1,
+    "min_temperature_c": -6.89,
+    "subzero_days": 15,
+    "soil_status": "complete_gridded_profile",
+    "blackwater_status": "local_measurements_missing",
+    "greywater_status": "local_measurements_missing",
+    "plants_status": "FAO_root_reference_generic_physiology",
+    "soil_coverage_quality": "at_least_half_common_valid",
+    "minimum_common_valid_fraction": 0.5069444444444444,
+    "subzero_definition": "NASA daily mean T2M < 0 C; not Tmin",
+    "design": {
+      "hydraulic_classes": [
+        "sandy_loam",
+        "loam",
+        "clay_loam"
+      ],
+      "plant_reference_groups": [
+        "lettuce",
+        "spinach",
+        "cabbage",
+        "tomato",
+        "turf_grass",
+        "conifer"
+      ],
+      "tn_design_mg_l": [
+        20,
+        30,
+        40
+      ],
+      "hydraulic_loading_l_m2_d": [
+        10,
+        20,
+        40
+      ],
+      "active_soil_tn_fractions": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "blackwater_scenario_shares": {
+        "water": 0.2,
+        "nitrogen": 0.85,
+        "cod": 0.7
+      },
+      "scope": "Factorial reference scenarios, not a unique province assignment"
+    }
+  },
+  {
+    "code": "BJ",
+    "name_zh": "北京",
+    "name_en": "Beijing",
+    "reference_area": "Miyun",
+    "latitude": 40.377,
+    "longitude": 116.835,
+    "wastewater_region": "north",
+    "site_status": "modeler_selected_reference_point",
+    "wastewater_assignment": "regional_proxy_not_local_measurement",
+    "climate_status": "downloaded_gridded_data",
+    "year": 2023,
+    "days": 365,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CWS2M%2CPS%2CALLSKY_SFC_SW_DWN%2CPRECTOTCORR&community=AG&longitude=116.835&latitude=40.377&start=20230101&end=20231231&format=JSON",
+    "raw_file": "data/raw/nasa_power_BJ_2023.json",
+    "radiation_original_unit": "MJ/m^2/day",
+    "solar_scale": 1,
+    "min_temperature_c": -17.95,
+    "subzero_days": 96,
+    "soil_status": "complete_gridded_profile",
+    "blackwater_status": "local_measurements_missing",
+    "greywater_status": "local_measurements_missing",
+    "plants_status": "FAO_root_reference_generic_physiology",
+    "soil_coverage_quality": "low_valid_fraction",
+    "minimum_common_valid_fraction": 0.034722222222222224,
+    "subzero_definition": "NASA daily mean T2M < 0 C; not Tmin",
+    "design": {
+      "hydraulic_classes": [
+        "sandy_loam",
+        "loam",
+        "clay_loam"
+      ],
+      "plant_reference_groups": [
+        "lettuce",
+        "spinach",
+        "cabbage",
+        "tomato",
+        "turf_grass",
+        "conifer"
+      ],
+      "tn_design_mg_l": [
+        20,
+        30,
+        40
+      ],
+      "hydraulic_loading_l_m2_d": [
+        10,
+        20,
+        40
+      ],
+      "active_soil_tn_fractions": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "blackwater_scenario_shares": {
+        "water": 0.2,
+        "nitrogen": 0.85,
+        "cod": 0.7
+      },
+      "scope": "Factorial reference scenarios, not a unique province assignment"
+    }
+  },
+  {
+    "code": "CQ",
+    "name_zh": "重庆",
+    "name_en": "Chongqing",
+    "reference_area": "Tongnan",
+    "latitude": 30.192,
+    "longitude": 105.841,
+    "wastewater_region": "southwest",
+    "site_status": "modeler_selected_reference_point",
+    "wastewater_assignment": "regional_proxy_not_local_measurement",
+    "climate_status": "downloaded_gridded_data",
+    "year": 2023,
+    "days": 365,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CWS2M%2CPS%2CALLSKY_SFC_SW_DWN%2CPRECTOTCORR&community=AG&longitude=105.841&latitude=30.192&start=20230101&end=20231231&format=JSON",
+    "raw_file": "data/raw/nasa_power_CQ_2023.json",
+    "radiation_original_unit": "MJ/m^2/day",
+    "solar_scale": 1,
+    "min_temperature_c": 1.69,
+    "subzero_days": 0,
+    "soil_status": "complete_gridded_profile",
+    "blackwater_status": "local_measurements_missing",
+    "greywater_status": "local_measurements_missing",
+    "plants_status": "FAO_root_reference_generic_physiology",
+    "soil_coverage_quality": "low_valid_fraction",
+    "minimum_common_valid_fraction": 0.4652777777777778,
+    "subzero_definition": "NASA daily mean T2M < 0 C; not Tmin",
+    "design": {
+      "hydraulic_classes": [
+        "sandy_loam",
+        "loam",
+        "clay_loam"
+      ],
+      "plant_reference_groups": [
+        "lettuce",
+        "spinach",
+        "cabbage",
+        "tomato",
+        "turf_grass",
+        "conifer"
+      ],
+      "tn_design_mg_l": [
+        20,
+        30,
+        40
+      ],
+      "hydraulic_loading_l_m2_d": [
+        10,
+        20,
+        40
+      ],
+      "active_soil_tn_fractions": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "blackwater_scenario_shares": {
+        "water": 0.2,
+        "nitrogen": 0.85,
+        "cod": 0.7
+      },
+      "scope": "Factorial reference scenarios, not a unique province assignment"
+    }
+  },
+  {
+    "code": "FJ",
+    "name_zh": "福建",
+    "name_en": "Fujian",
+    "reference_area": "Minhou",
+    "latitude": 26.151,
+    "longitude": 119.131,
+    "wastewater_region": "southeast",
+    "site_status": "modeler_selected_reference_point",
+    "wastewater_assignment": "regional_proxy_not_local_measurement",
+    "climate_status": "downloaded_gridded_data",
+    "year": 2023,
+    "days": 365,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CWS2M%2CPS%2CALLSKY_SFC_SW_DWN%2CPRECTOTCORR&community=AG&longitude=119.131&latitude=26.151&start=20230101&end=20231231&format=JSON",
+    "raw_file": "data/raw/nasa_power_FJ_2023.json",
+    "radiation_original_unit": "MJ/m^2/day",
+    "solar_scale": 1,
+    "min_temperature_c": 3.08,
+    "subzero_days": 0,
+    "soil_status": "complete_gridded_profile",
+    "blackwater_status": "local_measurements_missing",
+    "greywater_status": "local_measurements_missing",
+    "plants_status": "FAO_root_reference_generic_physiology",
+    "soil_coverage_quality": "low_valid_fraction",
+    "minimum_common_valid_fraction": 0.4166666666666667,
+    "subzero_definition": "NASA daily mean T2M < 0 C; not Tmin",
+    "design": {
+      "hydraulic_classes": [
+        "sandy_loam",
+        "loam",
+        "clay_loam"
+      ],
+      "plant_reference_groups": [
+        "lettuce",
+        "spinach",
+        "cabbage",
+        "tomato",
+        "turf_grass",
+        "conifer"
+      ],
+      "tn_design_mg_l": [
+        20,
+        30,
+        40
+      ],
+      "hydraulic_loading_l_m2_d": [
+        10,
+        20,
+        40
+      ],
+      "active_soil_tn_fractions": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "blackwater_scenario_shares": {
+        "water": 0.2,
+        "nitrogen": 0.85,
+        "cod": 0.7
+      },
+      "scope": "Factorial reference scenarios, not a unique province assignment"
+    }
+  },
+  {
+    "code": "GD",
+    "name_zh": "广东",
+    "name_en": "Guangdong",
+    "reference_area": "Zengcheng",
+    "latitude": 23.261,
+    "longitude": 113.81,
+    "wastewater_region": "southeast",
+    "site_status": "modeler_selected_reference_point",
+    "wastewater_assignment": "regional_proxy_not_local_measurement",
+    "climate_status": "downloaded_gridded_data",
+    "year": 2023,
+    "days": 365,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CWS2M%2CPS%2CALLSKY_SFC_SW_DWN%2CPRECTOTCORR&community=AG&longitude=113.81&latitude=23.261&start=20230101&end=20231231&format=JSON",
+    "raw_file": "data/raw/nasa_power_GD_2023.json",
+    "radiation_original_unit": "MJ/m^2/day",
+    "solar_scale": 1,
+    "min_temperature_c": 5.01,
+    "subzero_days": 0,
+    "soil_status": "complete_gridded_profile",
+    "blackwater_status": "local_measurements_missing",
+    "greywater_status": "local_measurements_missing",
+    "plants_status": "FAO_root_reference_generic_physiology",
+    "soil_coverage_quality": "at_least_half_common_valid",
+    "minimum_common_valid_fraction": 0.8333333333333334,
+    "subzero_definition": "NASA daily mean T2M < 0 C; not Tmin",
+    "design": {
+      "hydraulic_classes": [
+        "sandy_loam",
+        "loam",
+        "clay_loam"
+      ],
+      "plant_reference_groups": [
+        "lettuce",
+        "spinach",
+        "cabbage",
+        "tomato",
+        "turf_grass",
+        "conifer"
+      ],
+      "tn_design_mg_l": [
+        20,
+        30,
+        40
+      ],
+      "hydraulic_loading_l_m2_d": [
+        10,
+        20,
+        40
+      ],
+      "active_soil_tn_fractions": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "blackwater_scenario_shares": {
+        "water": 0.2,
+        "nitrogen": 0.85,
+        "cod": 0.7
+      },
+      "scope": "Factorial reference scenarios, not a unique province assignment"
+    }
+  },
+  {
+    "code": "GS",
+    "name_zh": "甘肃",
+    "name_en": "Gansu",
+    "reference_area": "Yuzhong",
+    "latitude": 35.844,
+    "longitude": 104.114,
+    "wastewater_region": "northwest",
+    "site_status": "modeler_selected_reference_point",
+    "wastewater_assignment": "regional_proxy_not_local_measurement",
+    "climate_status": "downloaded_gridded_data",
+    "year": 2023,
+    "days": 365,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CWS2M%2CPS%2CALLSKY_SFC_SW_DWN%2CPRECTOTCORR&community=AG&longitude=104.114&latitude=35.844&start=20230101&end=20231231&format=JSON",
+    "raw_file": "data/raw/nasa_power_GS_2023.json",
+    "radiation_original_unit": "MJ/m^2/day",
+    "solar_scale": 1,
+    "min_temperature_c": -15.32,
+    "subzero_days": 93,
+    "soil_status": "complete_gridded_profile",
+    "blackwater_status": "local_measurements_missing",
+    "greywater_status": "local_measurements_missing",
+    "plants_status": "FAO_root_reference_generic_physiology",
+    "soil_coverage_quality": "at_least_half_common_valid",
+    "minimum_common_valid_fraction": 0.8263888888888888,
+    "subzero_definition": "NASA daily mean T2M < 0 C; not Tmin",
+    "design": {
+      "hydraulic_classes": [
+        "sandy_loam",
+        "loam",
+        "clay_loam"
+      ],
+      "plant_reference_groups": [
+        "lettuce",
+        "spinach",
+        "cabbage",
+        "tomato",
+        "turf_grass",
+        "conifer"
+      ],
+      "tn_design_mg_l": [
+        20,
+        30,
+        40
+      ],
+      "hydraulic_loading_l_m2_d": [
+        10,
+        20,
+        40
+      ],
+      "active_soil_tn_fractions": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "blackwater_scenario_shares": {
+        "water": 0.2,
+        "nitrogen": 0.85,
+        "cod": 0.7
+      },
+      "scope": "Factorial reference scenarios, not a unique province assignment"
+    }
+  },
+  {
+    "code": "GX",
+    "name_zh": "广西",
+    "name_en": "Guangxi",
+    "reference_area": "Wuming",
+    "latitude": 23.161,
+    "longitude": 108.277,
+    "wastewater_region": "southwest",
+    "site_status": "modeler_selected_reference_point",
+    "wastewater_assignment": "regional_proxy_not_local_measurement",
+    "climate_status": "downloaded_gridded_data",
+    "year": 2023,
+    "days": 365,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CWS2M%2CPS%2CALLSKY_SFC_SW_DWN%2CPRECTOTCORR&community=AG&longitude=108.277&latitude=23.161&start=20230101&end=20231231&format=JSON",
+    "raw_file": "data/raw/nasa_power_GX_2023.json",
+    "radiation_original_unit": "MJ/m^2/day",
+    "solar_scale": 1,
+    "min_temperature_c": 5.35,
+    "subzero_days": 0,
+    "soil_status": "complete_gridded_profile",
+    "blackwater_status": "local_measurements_missing",
+    "greywater_status": "local_measurements_missing",
+    "plants_status": "FAO_root_reference_generic_physiology",
+    "soil_coverage_quality": "low_valid_fraction",
+    "minimum_common_valid_fraction": 0.4097222222222222,
+    "subzero_definition": "NASA daily mean T2M < 0 C; not Tmin",
+    "design": {
+      "hydraulic_classes": [
+        "sandy_loam",
+        "loam",
+        "clay_loam"
+      ],
+      "plant_reference_groups": [
+        "lettuce",
+        "spinach",
+        "cabbage",
+        "tomato",
+        "turf_grass",
+        "conifer"
+      ],
+      "tn_design_mg_l": [
+        20,
+        30,
+        40
+      ],
+      "hydraulic_loading_l_m2_d": [
+        10,
+        20,
+        40
+      ],
+      "active_soil_tn_fractions": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "blackwater_scenario_shares": {
+        "water": 0.2,
+        "nitrogen": 0.85,
+        "cod": 0.7
+      },
+      "scope": "Factorial reference scenarios, not a unique province assignment"
+    }
+  },
+  {
+    "code": "GZ",
+    "name_zh": "贵州",
+    "name_en": "Guizhou",
+    "reference_area": "Qingzhen",
+    "latitude": 26.557,
+    "longitude": 106.47,
+    "wastewater_region": "southwest",
+    "site_status": "modeler_selected_reference_point",
+    "wastewater_assignment": "regional_proxy_not_local_measurement",
+    "climate_status": "downloaded_gridded_data",
+    "year": 2023,
+    "days": 365,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CWS2M%2CPS%2CALLSKY_SFC_SW_DWN%2CPRECTOTCORR&community=AG&longitude=106.47&latitude=26.557&start=20230101&end=20231231&format=JSON",
+    "raw_file": "data/raw/nasa_power_GZ_2023.json",
+    "radiation_original_unit": "MJ/m^2/day",
+    "solar_scale": 1,
+    "min_temperature_c": -1.39,
+    "subzero_days": 6,
+    "soil_status": "complete_gridded_profile",
+    "blackwater_status": "local_measurements_missing",
+    "greywater_status": "local_measurements_missing",
+    "plants_status": "FAO_root_reference_generic_physiology",
+    "soil_coverage_quality": "low_valid_fraction",
+    "minimum_common_valid_fraction": 0.3958333333333333,
+    "subzero_definition": "NASA daily mean T2M < 0 C; not Tmin",
+    "design": {
+      "hydraulic_classes": [
+        "sandy_loam",
+        "loam",
+        "clay_loam"
+      ],
+      "plant_reference_groups": [
+        "lettuce",
+        "spinach",
+        "cabbage",
+        "tomato",
+        "turf_grass",
+        "conifer"
+      ],
+      "tn_design_mg_l": [
+        20,
+        30,
+        40
+      ],
+      "hydraulic_loading_l_m2_d": [
+        10,
+        20,
+        40
+      ],
+      "active_soil_tn_fractions": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "blackwater_scenario_shares": {
+        "water": 0.2,
+        "nitrogen": 0.85,
+        "cod": 0.7
+      },
+      "scope": "Factorial reference scenarios, not a unique province assignment"
+    }
+  },
+  {
+    "code": "HA",
+    "name_zh": "河南",
+    "name_en": "Henan",
+    "reference_area": "Zhongmou",
+    "latitude": 34.719,
+    "longitude": 113.976,
+    "wastewater_region": "central_south",
+    "site_status": "modeler_selected_reference_point",
+    "wastewater_assignment": "regional_proxy_not_local_measurement",
+    "climate_status": "downloaded_gridded_data",
+    "year": 2023,
+    "days": 365,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CWS2M%2CPS%2CALLSKY_SFC_SW_DWN%2CPRECTOTCORR&community=AG&longitude=113.976&latitude=34.719&start=20230101&end=20231231&format=JSON",
+    "raw_file": "data/raw/nasa_power_HA_2023.json",
+    "radiation_original_unit": "MJ/m^2/day",
+    "solar_scale": 1,
+    "min_temperature_c": -10.02,
+    "subzero_days": 31,
+    "soil_status": "complete_gridded_profile",
+    "blackwater_status": "local_measurements_missing",
+    "greywater_status": "local_measurements_missing",
+    "plants_status": "FAO_root_reference_generic_physiology",
+    "soil_coverage_quality": "at_least_half_common_valid",
+    "minimum_common_valid_fraction": 0.6041666666666666,
+    "subzero_definition": "NASA daily mean T2M < 0 C; not Tmin",
+    "design": {
+      "hydraulic_classes": [
+        "sandy_loam",
+        "loam",
+        "clay_loam"
+      ],
+      "plant_reference_groups": [
+        "lettuce",
+        "spinach",
+        "cabbage",
+        "tomato",
+        "turf_grass",
+        "conifer"
+      ],
+      "tn_design_mg_l": [
+        20,
+        30,
+        40
+      ],
+      "hydraulic_loading_l_m2_d": [
+        10,
+        20,
+        40
+      ],
+      "active_soil_tn_fractions": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "blackwater_scenario_shares": {
+        "water": 0.2,
+        "nitrogen": 0.85,
+        "cod": 0.7
+      },
+      "scope": "Factorial reference scenarios, not a unique province assignment"
+    }
+  },
+  {
+    "code": "HB",
+    "name_zh": "湖北",
+    "name_en": "Hubei",
+    "reference_area": "Huangpi",
+    "latitude": 30.881,
+    "longitude": 114.375,
+    "wastewater_region": "central_south",
+    "site_status": "modeler_selected_reference_point",
+    "wastewater_assignment": "regional_proxy_not_local_measurement",
+    "climate_status": "downloaded_gridded_data",
+    "year": 2023,
+    "days": 365,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CWS2M%2CPS%2CALLSKY_SFC_SW_DWN%2CPRECTOTCORR&community=AG&longitude=114.375&latitude=30.881&start=20230101&end=20231231&format=JSON",
+    "raw_file": "data/raw/nasa_power_HB_2023.json",
+    "radiation_original_unit": "MJ/m^2/day",
+    "solar_scale": 1,
+    "min_temperature_c": -5.11,
+    "subzero_days": 13,
+    "soil_status": "complete_gridded_profile",
+    "blackwater_status": "review_reports_province_stream_values_not_reference_site_measurements",
+    "greywater_status": "review_reports_province_stream_values_not_reference_site_measurements",
+    "plants_status": "FAO_root_reference_generic_physiology",
+    "soil_coverage_quality": "low_valid_fraction",
+    "minimum_common_valid_fraction": 0.3263888888888889,
+    "subzero_definition": "NASA daily mean T2M < 0 C; not Tmin",
+    "design": {
+      "hydraulic_classes": [
+        "sandy_loam",
+        "loam",
+        "clay_loam"
+      ],
+      "plant_reference_groups": [
+        "lettuce",
+        "spinach",
+        "cabbage",
+        "tomato",
+        "turf_grass",
+        "conifer"
+      ],
+      "tn_design_mg_l": [
+        20,
+        30,
+        40
+      ],
+      "hydraulic_loading_l_m2_d": [
+        10,
+        20,
+        40
+      ],
+      "active_soil_tn_fractions": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "blackwater_scenario_shares": {
+        "water": 0.2,
+        "nitrogen": 0.85,
+        "cod": 0.7
+      },
+      "scope": "Factorial reference scenarios, not a unique province assignment"
+    }
+  },
+  {
+    "code": "HE",
+    "name_zh": "河北",
+    "name_en": "Hebei",
+    "reference_area": "Zhengding",
+    "latitude": 38.145,
+    "longitude": 114.568,
+    "wastewater_region": "north",
+    "site_status": "modeler_selected_reference_point",
+    "wastewater_assignment": "regional_proxy_not_local_measurement",
+    "climate_status": "downloaded_gridded_data",
+    "year": 2023,
+    "days": 365,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CWS2M%2CPS%2CALLSKY_SFC_SW_DWN%2CPRECTOTCORR&community=AG&longitude=114.568&latitude=38.145&start=20230101&end=20231231&format=JSON",
+    "raw_file": "data/raw/nasa_power_HE_2023.json",
+    "radiation_original_unit": "MJ/m^2/day",
+    "solar_scale": 1,
+    "min_temperature_c": -14.26,
+    "subzero_days": 52,
+    "soil_status": "complete_gridded_profile",
+    "blackwater_status": "local_measurements_missing",
+    "greywater_status": "local_measurements_missing",
+    "plants_status": "FAO_root_reference_generic_physiology",
+    "soil_coverage_quality": "low_valid_fraction",
+    "minimum_common_valid_fraction": 0.08333333333333333,
+    "subzero_definition": "NASA daily mean T2M < 0 C; not Tmin",
+    "design": {
+      "hydraulic_classes": [
+        "sandy_loam",
+        "loam",
+        "clay_loam"
+      ],
+      "plant_reference_groups": [
+        "lettuce",
+        "spinach",
+        "cabbage",
+        "tomato",
+        "turf_grass",
+        "conifer"
+      ],
+      "tn_design_mg_l": [
+        20,
+        30,
+        40
+      ],
+      "hydraulic_loading_l_m2_d": [
+        10,
+        20,
+        40
+      ],
+      "active_soil_tn_fractions": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "blackwater_scenario_shares": {
+        "water": 0.2,
+        "nitrogen": 0.85,
+        "cod": 0.7
+      },
+      "scope": "Factorial reference scenarios, not a unique province assignment"
+    }
+  },
+  {
+    "code": "HI",
+    "name_zh": "海南",
+    "name_en": "Hainan",
+    "reference_area": "Dingan",
+    "latitude": 19.681,
+    "longitude": 110.359,
+    "wastewater_region": "southeast",
+    "site_status": "modeler_selected_reference_point",
+    "wastewater_assignment": "regional_proxy_not_local_measurement",
+    "climate_status": "downloaded_gridded_data",
+    "year": 2023,
+    "days": 365,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CWS2M%2CPS%2CALLSKY_SFC_SW_DWN%2CPRECTOTCORR&community=AG&longitude=110.359&latitude=19.681&start=20230101&end=20231231&format=JSON",
+    "raw_file": "data/raw/nasa_power_HI_2023.json",
+    "radiation_original_unit": "MJ/m^2/day",
+    "solar_scale": 1,
+    "min_temperature_c": 13.88,
+    "subzero_days": 0,
+    "soil_status": "complete_gridded_profile",
+    "blackwater_status": "local_measurements_missing",
+    "greywater_status": "local_measurements_missing",
+    "plants_status": "FAO_root_reference_generic_physiology",
+    "soil_coverage_quality": "at_least_half_common_valid",
+    "minimum_common_valid_fraction": 0.7847222222222222,
+    "subzero_definition": "NASA daily mean T2M < 0 C; not Tmin",
+    "design": {
+      "hydraulic_classes": [
+        "sandy_loam",
+        "loam",
+        "clay_loam"
+      ],
+      "plant_reference_groups": [
+        "lettuce",
+        "spinach",
+        "cabbage",
+        "tomato",
+        "turf_grass",
+        "conifer"
+      ],
+      "tn_design_mg_l": [
+        20,
+        30,
+        40
+      ],
+      "hydraulic_loading_l_m2_d": [
+        10,
+        20,
+        40
+      ],
+      "active_soil_tn_fractions": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "blackwater_scenario_shares": {
+        "water": 0.2,
+        "nitrogen": 0.85,
+        "cod": 0.7
+      },
+      "scope": "Factorial reference scenarios, not a unique province assignment"
+    }
+  },
+  {
+    "code": "HK",
+    "name_zh": "香港",
+    "name_en": "Hong Kong",
+    "reference_area": "Kam Tin reference point",
+    "latitude": 22.441,
+    "longitude": 114.063,
+    "wastewater_region": "southeast",
+    "site_status": "modeler_selected_reference_point",
+    "wastewater_assignment": "regional_proxy_not_local_measurement",
+    "climate_status": "downloaded_gridded_data",
+    "year": 2023,
+    "days": 365,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CWS2M%2CPS%2CALLSKY_SFC_SW_DWN%2CPRECTOTCORR&community=AG&longitude=114.063&latitude=22.441&start=20230101&end=20231231&format=JSON",
+    "raw_file": "data/raw/nasa_power_HK_2023.json",
+    "radiation_original_unit": "MJ/m^2/day",
+    "solar_scale": 1,
+    "min_temperature_c": 10.71,
+    "subzero_days": 0,
+    "soil_status": "complete_gridded_profile",
+    "blackwater_status": "local_measurements_missing",
+    "greywater_status": "local_measurements_missing",
+    "plants_status": "FAO_root_reference_generic_physiology",
+    "soil_coverage_quality": "at_least_half_common_valid",
+    "minimum_common_valid_fraction": 0.5,
+    "subzero_definition": "NASA daily mean T2M < 0 C; not Tmin",
+    "design": {
+      "hydraulic_classes": [
+        "sandy_loam",
+        "loam",
+        "clay_loam"
+      ],
+      "plant_reference_groups": [
+        "lettuce",
+        "spinach",
+        "cabbage",
+        "tomato",
+        "turf_grass",
+        "conifer"
+      ],
+      "tn_design_mg_l": [
+        20,
+        30,
+        40
+      ],
+      "hydraulic_loading_l_m2_d": [
+        10,
+        20,
+        40
+      ],
+      "active_soil_tn_fractions": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "blackwater_scenario_shares": {
+        "water": 0.2,
+        "nitrogen": 0.85,
+        "cod": 0.7
+      },
+      "scope": "Factorial reference scenarios, not a unique province assignment"
+    }
+  },
+  {
+    "code": "HL",
+    "name_zh": "黑龙江",
+    "name_en": "Heilongjiang",
+    "reference_area": "Wuchang",
+    "latitude": 44.922,
+    "longitude": 127.16,
+    "wastewater_region": "northeast",
+    "site_status": "modeler_selected_reference_point",
+    "wastewater_assignment": "regional_proxy_not_local_measurement",
+    "climate_status": "downloaded_gridded_data",
+    "year": 2023,
+    "days": 365,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CWS2M%2CPS%2CALLSKY_SFC_SW_DWN%2CPRECTOTCORR&community=AG&longitude=127.16&latitude=44.922&start=20230101&end=20231231&format=JSON",
+    "raw_file": "data/raw/nasa_power_HL_2023.json",
+    "radiation_original_unit": "MJ/m^2/day",
+    "solar_scale": 1,
+    "min_temperature_c": -28.95,
+    "subzero_days": 134,
+    "soil_status": "complete_gridded_profile",
+    "blackwater_status": "local_measurements_missing",
+    "greywater_status": "local_measurements_missing",
+    "plants_status": "FAO_root_reference_generic_physiology",
+    "soil_coverage_quality": "low_valid_fraction",
+    "minimum_common_valid_fraction": 0.11805555555555555,
+    "subzero_definition": "NASA daily mean T2M < 0 C; not Tmin",
+    "design": {
+      "hydraulic_classes": [
+        "sandy_loam",
+        "loam",
+        "clay_loam"
+      ],
+      "plant_reference_groups": [
+        "lettuce",
+        "spinach",
+        "cabbage",
+        "tomato",
+        "turf_grass",
+        "conifer"
+      ],
+      "tn_design_mg_l": [
+        20,
+        30,
+        40
+      ],
+      "hydraulic_loading_l_m2_d": [
+        10,
+        20,
+        40
+      ],
+      "active_soil_tn_fractions": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "blackwater_scenario_shares": {
+        "water": 0.2,
+        "nitrogen": 0.85,
+        "cod": 0.7
+      },
+      "scope": "Factorial reference scenarios, not a unique province assignment"
+    }
+  },
+  {
+    "code": "HN",
+    "name_zh": "湖南",
+    "name_en": "Hunan",
+    "reference_area": "Changsha County",
+    "latitude": 28.246,
+    "longitude": 113.081,
+    "wastewater_region": "central_south",
+    "site_status": "modeler_selected_reference_point",
+    "wastewater_assignment": "regional_proxy_not_local_measurement",
+    "climate_status": "downloaded_gridded_data",
+    "year": 2023,
+    "days": 365,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CWS2M%2CPS%2CALLSKY_SFC_SW_DWN%2CPRECTOTCORR&community=AG&longitude=113.081&latitude=28.246&start=20230101&end=20231231&format=JSON",
+    "raw_file": "data/raw/nasa_power_HN_2023.json",
+    "radiation_original_unit": "MJ/m^2/day",
+    "solar_scale": 1,
+    "min_temperature_c": -0.74,
+    "subzero_days": 1,
+    "soil_status": "complete_gridded_profile",
+    "blackwater_status": "local_measurements_missing",
+    "greywater_status": "local_measurements_missing",
+    "plants_status": "FAO_root_reference_generic_physiology",
+    "soil_coverage_quality": "low_valid_fraction",
+    "minimum_common_valid_fraction": 0.13194444444444445,
+    "subzero_definition": "NASA daily mean T2M < 0 C; not Tmin",
+    "design": {
+      "hydraulic_classes": [
+        "sandy_loam",
+        "loam",
+        "clay_loam"
+      ],
+      "plant_reference_groups": [
+        "lettuce",
+        "spinach",
+        "cabbage",
+        "tomato",
+        "turf_grass",
+        "conifer"
+      ],
+      "tn_design_mg_l": [
+        20,
+        30,
+        40
+      ],
+      "hydraulic_loading_l_m2_d": [
+        10,
+        20,
+        40
+      ],
+      "active_soil_tn_fractions": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "blackwater_scenario_shares": {
+        "water": 0.2,
+        "nitrogen": 0.85,
+        "cod": 0.7
+      },
+      "scope": "Factorial reference scenarios, not a unique province assignment"
+    }
+  },
+  {
+    "code": "JL",
+    "name_zh": "吉林",
+    "name_en": "Jilin",
+    "reference_area": "Yitong",
+    "latitude": 43.348,
+    "longitude": 125.3,
+    "wastewater_region": "northeast",
+    "site_status": "modeler_selected_reference_point",
+    "wastewater_assignment": "regional_proxy_not_local_measurement",
+    "climate_status": "downloaded_gridded_data",
+    "year": 2023,
+    "days": 365,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CWS2M%2CPS%2CALLSKY_SFC_SW_DWN%2CPRECTOTCORR&community=AG&longitude=125.3&latitude=43.348&start=20230101&end=20231231&format=JSON",
+    "raw_file": "data/raw/nasa_power_JL_2023.json",
+    "radiation_original_unit": "MJ/m^2/day",
+    "solar_scale": 1,
+    "min_temperature_c": -25.13,
+    "subzero_days": 126,
+    "soil_status": "complete_gridded_profile",
+    "blackwater_status": "local_measurements_missing",
+    "greywater_status": "local_measurements_missing",
+    "plants_status": "FAO_root_reference_generic_physiology",
+    "soil_coverage_quality": "low_valid_fraction",
+    "minimum_common_valid_fraction": 0.3194444444444444,
+    "subzero_definition": "NASA daily mean T2M < 0 C; not Tmin",
+    "design": {
+      "hydraulic_classes": [
+        "sandy_loam",
+        "loam",
+        "clay_loam"
+      ],
+      "plant_reference_groups": [
+        "lettuce",
+        "spinach",
+        "cabbage",
+        "tomato",
+        "turf_grass",
+        "conifer"
+      ],
+      "tn_design_mg_l": [
+        20,
+        30,
+        40
+      ],
+      "hydraulic_loading_l_m2_d": [
+        10,
+        20,
+        40
+      ],
+      "active_soil_tn_fractions": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "blackwater_scenario_shares": {
+        "water": 0.2,
+        "nitrogen": 0.85,
+        "cod": 0.7
+      },
+      "scope": "Factorial reference scenarios, not a unique province assignment"
+    }
+  },
+  {
+    "code": "JS",
+    "name_zh": "江苏",
+    "name_en": "Jiangsu",
+    "reference_area": "Jurong",
+    "latitude": 31.944,
+    "longitude": 119.165,
+    "wastewater_region": "southeast",
+    "site_status": "modeler_selected_reference_point",
+    "wastewater_assignment": "regional_proxy_not_local_measurement",
+    "climate_status": "downloaded_gridded_data",
+    "year": 2023,
+    "days": 365,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CWS2M%2CPS%2CALLSKY_SFC_SW_DWN%2CPRECTOTCORR&community=AG&longitude=119.165&latitude=31.944&start=20230101&end=20231231&format=JSON",
+    "raw_file": "data/raw/nasa_power_JS_2023.json",
+    "radiation_original_unit": "MJ/m^2/day",
+    "solar_scale": 1,
+    "min_temperature_c": -6.23,
+    "subzero_days": 15,
+    "soil_status": "complete_gridded_profile",
+    "blackwater_status": "review_reports_province_stream_values_not_reference_site_measurements",
+    "greywater_status": "local_measurements_missing",
+    "plants_status": "FAO_root_reference_generic_physiology",
+    "soil_coverage_quality": "low_valid_fraction",
+    "minimum_common_valid_fraction": 0.1527777777777778,
+    "subzero_definition": "NASA daily mean T2M < 0 C; not Tmin",
+    "design": {
+      "hydraulic_classes": [
+        "sandy_loam",
+        "loam",
+        "clay_loam"
+      ],
+      "plant_reference_groups": [
+        "lettuce",
+        "spinach",
+        "cabbage",
+        "tomato",
+        "turf_grass",
+        "conifer"
+      ],
+      "tn_design_mg_l": [
+        20,
+        30,
+        40
+      ],
+      "hydraulic_loading_l_m2_d": [
+        10,
+        20,
+        40
+      ],
+      "active_soil_tn_fractions": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "blackwater_scenario_shares": {
+        "water": 0.2,
+        "nitrogen": 0.85,
+        "cod": 0.7
+      },
+      "scope": "Factorial reference scenarios, not a unique province assignment"
+    }
+  },
+  {
+    "code": "JX",
+    "name_zh": "江西",
+    "name_en": "Jiangxi",
+    "reference_area": "Jinxian",
+    "latitude": 28.377,
+    "longitude": 116.24,
+    "wastewater_region": "central_south",
+    "site_status": "modeler_selected_reference_point",
+    "wastewater_assignment": "regional_proxy_not_local_measurement",
+    "climate_status": "downloaded_gridded_data",
+    "year": 2023,
+    "days": 365,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CWS2M%2CPS%2CALLSKY_SFC_SW_DWN%2CPRECTOTCORR&community=AG&longitude=116.24&latitude=28.377&start=20230101&end=20231231&format=JSON",
+    "raw_file": "data/raw/nasa_power_JX_2023.json",
+    "radiation_original_unit": "MJ/m^2/day",
+    "solar_scale": 1,
+    "min_temperature_c": -1.78,
+    "subzero_days": 3,
+    "soil_status": "complete_gridded_profile",
+    "blackwater_status": "review_reports_province_stream_values_not_reference_site_measurements",
+    "greywater_status": "review_reports_province_stream_values_not_reference_site_measurements",
+    "plants_status": "FAO_root_reference_generic_physiology",
+    "soil_coverage_quality": "low_valid_fraction",
+    "minimum_common_valid_fraction": 0.4652777777777778,
+    "subzero_definition": "NASA daily mean T2M < 0 C; not Tmin",
+    "design": {
+      "hydraulic_classes": [
+        "sandy_loam",
+        "loam",
+        "clay_loam"
+      ],
+      "plant_reference_groups": [
+        "lettuce",
+        "spinach",
+        "cabbage",
+        "tomato",
+        "turf_grass",
+        "conifer"
+      ],
+      "tn_design_mg_l": [
+        20,
+        30,
+        40
+      ],
+      "hydraulic_loading_l_m2_d": [
+        10,
+        20,
+        40
+      ],
+      "active_soil_tn_fractions": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "blackwater_scenario_shares": {
+        "water": 0.2,
+        "nitrogen": 0.85,
+        "cod": 0.7
+      },
+      "scope": "Factorial reference scenarios, not a unique province assignment"
+    }
+  },
+  {
+    "code": "LN",
+    "name_zh": "辽宁",
+    "name_en": "Liaoning",
+    "reference_area": "Xinmin",
+    "latitude": 41.99,
+    "longitude": 122.82,
+    "wastewater_region": "northeast",
+    "site_status": "modeler_selected_reference_point",
+    "wastewater_assignment": "regional_proxy_not_local_measurement",
+    "climate_status": "downloaded_gridded_data",
+    "year": 2023,
+    "days": 365,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CWS2M%2CPS%2CALLSKY_SFC_SW_DWN%2CPRECTOTCORR&community=AG&longitude=122.82&latitude=41.99&start=20230101&end=20231231&format=JSON",
+    "raw_file": "data/raw/nasa_power_LN_2023.json",
+    "radiation_original_unit": "MJ/m^2/day",
+    "solar_scale": 1,
+    "min_temperature_c": -22.37,
+    "subzero_days": 116,
+    "soil_status": "complete_gridded_profile",
+    "blackwater_status": "local_measurements_missing",
+    "greywater_status": "local_measurements_missing",
+    "plants_status": "FAO_root_reference_generic_physiology",
+    "soil_coverage_quality": "low_valid_fraction",
+    "minimum_common_valid_fraction": 0.125,
+    "subzero_definition": "NASA daily mean T2M < 0 C; not Tmin",
+    "design": {
+      "hydraulic_classes": [
+        "sandy_loam",
+        "loam",
+        "clay_loam"
+      ],
+      "plant_reference_groups": [
+        "lettuce",
+        "spinach",
+        "cabbage",
+        "tomato",
+        "turf_grass",
+        "conifer"
+      ],
+      "tn_design_mg_l": [
+        20,
+        30,
+        40
+      ],
+      "hydraulic_loading_l_m2_d": [
+        10,
+        20,
+        40
+      ],
+      "active_soil_tn_fractions": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "blackwater_scenario_shares": {
+        "water": 0.2,
+        "nitrogen": 0.85,
+        "cod": 0.7
+      },
+      "scope": "Factorial reference scenarios, not a unique province assignment"
+    }
+  },
+  {
+    "code": "MO",
+    "name_zh": "澳门",
+    "name_en": "Macao",
+    "reference_area": "Coloane reference point",
+    "latitude": 22.119,
+    "longitude": 113.559,
+    "wastewater_region": "southeast",
+    "site_status": "modeler_selected_reference_point",
+    "wastewater_assignment": "regional_proxy_not_local_measurement",
+    "climate_status": "downloaded_gridded_data",
+    "year": 2023,
+    "days": 365,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CWS2M%2CPS%2CALLSKY_SFC_SW_DWN%2CPRECTOTCORR&community=AG&longitude=113.559&latitude=22.119&start=20230101&end=20231231&format=JSON",
+    "raw_file": "data/raw/nasa_power_MO_2023.json",
+    "radiation_original_unit": "MJ/m^2/day",
+    "solar_scale": 1,
+    "min_temperature_c": 13.43,
+    "subzero_days": 0,
+    "soil_status": "complete_gridded_profile",
+    "blackwater_status": "local_measurements_missing",
+    "greywater_status": "local_measurements_missing",
+    "plants_status": "FAO_root_reference_generic_physiology",
+    "soil_coverage_quality": "low_valid_fraction",
+    "minimum_common_valid_fraction": 0.2777777777777778,
+    "subzero_definition": "NASA daily mean T2M < 0 C; not Tmin",
+    "design": {
+      "hydraulic_classes": [
+        "sandy_loam",
+        "loam",
+        "clay_loam"
+      ],
+      "plant_reference_groups": [
+        "lettuce",
+        "spinach",
+        "cabbage",
+        "tomato",
+        "turf_grass",
+        "conifer"
+      ],
+      "tn_design_mg_l": [
+        20,
+        30,
+        40
+      ],
+      "hydraulic_loading_l_m2_d": [
+        10,
+        20,
+        40
+      ],
+      "active_soil_tn_fractions": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "blackwater_scenario_shares": {
+        "water": 0.2,
+        "nitrogen": 0.85,
+        "cod": 0.7
+      },
+      "scope": "Factorial reference scenarios, not a unique province assignment"
+    }
+  },
+  {
+    "code": "NM",
+    "name_zh": "内蒙古",
+    "name_en": "Inner Mongolia",
+    "reference_area": "Horinger",
+    "latitude": 40.381,
+    "longitude": 111.821,
+    "wastewater_region": "northeast",
+    "site_status": "modeler_selected_reference_point",
+    "wastewater_assignment": "regional_proxy_not_local_measurement",
+    "climate_status": "downloaded_gridded_data",
+    "year": 2023,
+    "days": 365,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CWS2M%2CPS%2CALLSKY_SFC_SW_DWN%2CPRECTOTCORR&community=AG&longitude=111.821&latitude=40.381&start=20230101&end=20231231&format=JSON",
+    "raw_file": "data/raw/nasa_power_NM_2023.json",
+    "radiation_original_unit": "MJ/m^2/day",
+    "solar_scale": 1,
+    "min_temperature_c": -23.55,
+    "subzero_days": 122,
+    "soil_status": "complete_gridded_profile",
+    "blackwater_status": "local_measurements_missing",
+    "greywater_status": "local_measurements_missing",
+    "plants_status": "FAO_root_reference_generic_physiology",
+    "soil_coverage_quality": "at_least_half_common_valid",
+    "minimum_common_valid_fraction": 0.6111111111111112,
+    "subzero_definition": "NASA daily mean T2M < 0 C; not Tmin",
+    "design": {
+      "hydraulic_classes": [
+        "sandy_loam",
+        "loam",
+        "clay_loam"
+      ],
+      "plant_reference_groups": [
+        "lettuce",
+        "spinach",
+        "cabbage",
+        "tomato",
+        "turf_grass",
+        "conifer"
+      ],
+      "tn_design_mg_l": [
+        20,
+        30,
+        40
+      ],
+      "hydraulic_loading_l_m2_d": [
+        10,
+        20,
+        40
+      ],
+      "active_soil_tn_fractions": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "blackwater_scenario_shares": {
+        "water": 0.2,
+        "nitrogen": 0.85,
+        "cod": 0.7
+      },
+      "scope": "Factorial reference scenarios, not a unique province assignment"
+    }
+  },
+  {
+    "code": "NX",
+    "name_zh": "宁夏",
+    "name_en": "Ningxia",
+    "reference_area": "Yongning",
+    "latitude": 38.277,
+    "longitude": 106.253,
+    "wastewater_region": "northwest",
+    "site_status": "modeler_selected_reference_point",
+    "wastewater_assignment": "regional_proxy_not_local_measurement",
+    "climate_status": "downloaded_gridded_data",
+    "year": 2023,
+    "days": 365,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CWS2M%2CPS%2CALLSKY_SFC_SW_DWN%2CPRECTOTCORR&community=AG&longitude=106.253&latitude=38.277&start=20230101&end=20231231&format=JSON",
+    "raw_file": "data/raw/nasa_power_NX_2023.json",
+    "radiation_original_unit": "MJ/m^2/day",
+    "solar_scale": 1,
+    "min_temperature_c": -16.6,
+    "subzero_days": 91,
+    "soil_status": "complete_gridded_profile",
+    "blackwater_status": "local_measurements_missing",
+    "greywater_status": "local_measurements_missing",
+    "plants_status": "FAO_root_reference_generic_physiology",
+    "soil_coverage_quality": "low_valid_fraction",
+    "minimum_common_valid_fraction": 0.4097222222222222,
+    "subzero_definition": "NASA daily mean T2M < 0 C; not Tmin",
+    "design": {
+      "hydraulic_classes": [
+        "sandy_loam",
+        "loam",
+        "clay_loam"
+      ],
+      "plant_reference_groups": [
+        "lettuce",
+        "spinach",
+        "cabbage",
+        "tomato",
+        "turf_grass",
+        "conifer"
+      ],
+      "tn_design_mg_l": [
+        20,
+        30,
+        40
+      ],
+      "hydraulic_loading_l_m2_d": [
+        10,
+        20,
+        40
+      ],
+      "active_soil_tn_fractions": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "blackwater_scenario_shares": {
+        "water": 0.2,
+        "nitrogen": 0.85,
+        "cod": 0.7
+      },
+      "scope": "Factorial reference scenarios, not a unique province assignment"
+    }
+  },
+  {
+    "code": "QH",
+    "name_zh": "青海",
+    "name_en": "Qinghai",
+    "reference_area": "Huangzhong",
+    "latitude": 36.5,
+    "longitude": 101.57,
+    "wastewater_region": "northwest",
+    "site_status": "modeler_selected_reference_point",
+    "wastewater_assignment": "regional_proxy_not_local_measurement",
+    "climate_status": "downloaded_gridded_data",
+    "year": 2023,
+    "days": 365,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CWS2M%2CPS%2CALLSKY_SFC_SW_DWN%2CPRECTOTCORR&community=AG&longitude=101.57&latitude=36.5&start=20230101&end=20231231&format=JSON",
+    "raw_file": "data/raw/nasa_power_QH_2023.json",
+    "radiation_original_unit": "MJ/m^2/day",
+    "solar_scale": 1,
+    "min_temperature_c": -14.98,
+    "subzero_days": 111,
+    "soil_status": "complete_gridded_profile",
+    "blackwater_status": "local_measurements_missing",
+    "greywater_status": "local_measurements_missing",
+    "plants_status": "FAO_root_reference_generic_physiology",
+    "soil_coverage_quality": "at_least_half_common_valid",
+    "minimum_common_valid_fraction": 0.8888888888888888,
+    "subzero_definition": "NASA daily mean T2M < 0 C; not Tmin",
+    "design": {
+      "hydraulic_classes": [
+        "sandy_loam",
+        "loam",
+        "clay_loam"
+      ],
+      "plant_reference_groups": [
+        "lettuce",
+        "spinach",
+        "cabbage",
+        "tomato",
+        "turf_grass",
+        "conifer"
+      ],
+      "tn_design_mg_l": [
+        20,
+        30,
+        40
+      ],
+      "hydraulic_loading_l_m2_d": [
+        10,
+        20,
+        40
+      ],
+      "active_soil_tn_fractions": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "blackwater_scenario_shares": {
+        "water": 0.2,
+        "nitrogen": 0.85,
+        "cod": 0.7
+      },
+      "scope": "Factorial reference scenarios, not a unique province assignment"
+    }
+  },
+  {
+    "code": "SC",
+    "name_zh": "四川",
+    "name_en": "Sichuan",
+    "reference_area": "Pixian",
+    "latitude": 30.811,
+    "longitude": 103.902,
+    "wastewater_region": "southwest",
+    "site_status": "modeler_selected_reference_point",
+    "wastewater_assignment": "regional_proxy_not_local_measurement",
+    "climate_status": "downloaded_gridded_data",
+    "year": 2023,
+    "days": 365,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CWS2M%2CPS%2CALLSKY_SFC_SW_DWN%2CPRECTOTCORR&community=AG&longitude=103.902&latitude=30.811&start=20230101&end=20231231&format=JSON",
+    "raw_file": "data/raw/nasa_power_SC_2023.json",
+    "radiation_original_unit": "MJ/m^2/day",
+    "solar_scale": 1,
+    "min_temperature_c": -2.97,
+    "subzero_days": 8,
+    "soil_status": "complete_gridded_profile",
+    "blackwater_status": "local_measurements_missing",
+    "greywater_status": "review_reports_province_stream_values_not_reference_site_measurements",
+    "plants_status": "FAO_root_reference_generic_physiology",
+    "soil_coverage_quality": "low_valid_fraction",
+    "minimum_common_valid_fraction": 0.4027777777777778,
+    "subzero_definition": "NASA daily mean T2M < 0 C; not Tmin",
+    "design": {
+      "hydraulic_classes": [
+        "sandy_loam",
+        "loam",
+        "clay_loam"
+      ],
+      "plant_reference_groups": [
+        "lettuce",
+        "spinach",
+        "cabbage",
+        "tomato",
+        "turf_grass",
+        "conifer"
+      ],
+      "tn_design_mg_l": [
+        20,
+        30,
+        40
+      ],
+      "hydraulic_loading_l_m2_d": [
+        10,
+        20,
+        40
+      ],
+      "active_soil_tn_fractions": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "blackwater_scenario_shares": {
+        "water": 0.2,
+        "nitrogen": 0.85,
+        "cod": 0.7
+      },
+      "scope": "Factorial reference scenarios, not a unique province assignment"
+    }
+  },
+  {
+    "code": "SD",
+    "name_zh": "山东",
+    "name_en": "Shandong",
+    "reference_area": "Shouguang",
+    "latitude": 36.855,
+    "longitude": 118.791,
+    "wastewater_region": "north",
+    "site_status": "modeler_selected_reference_point",
+    "wastewater_assignment": "regional_proxy_not_local_measurement",
+    "climate_status": "downloaded_gridded_data",
+    "year": 2023,
+    "days": 365,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CWS2M%2CPS%2CALLSKY_SFC_SW_DWN%2CPRECTOTCORR&community=AG&longitude=118.791&latitude=36.855&start=20230101&end=20231231&format=JSON",
+    "raw_file": "data/raw/nasa_power_SD_2023.json",
+    "radiation_original_unit": "MJ/m^2/day",
+    "solar_scale": 1,
+    "min_temperature_c": -12.81,
+    "subzero_days": 45,
+    "soil_status": "complete_gridded_profile",
+    "blackwater_status": "local_measurements_missing",
+    "greywater_status": "review_reports_province_stream_values_not_reference_site_measurements",
+    "plants_status": "FAO_root_reference_generic_physiology",
+    "soil_coverage_quality": "low_valid_fraction",
+    "minimum_common_valid_fraction": 0.3958333333333333,
+    "subzero_definition": "NASA daily mean T2M < 0 C; not Tmin",
+    "design": {
+      "hydraulic_classes": [
+        "sandy_loam",
+        "loam",
+        "clay_loam"
+      ],
+      "plant_reference_groups": [
+        "lettuce",
+        "spinach",
+        "cabbage",
+        "tomato",
+        "turf_grass",
+        "conifer"
+      ],
+      "tn_design_mg_l": [
+        20,
+        30,
+        40
+      ],
+      "hydraulic_loading_l_m2_d": [
+        10,
+        20,
+        40
+      ],
+      "active_soil_tn_fractions": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "blackwater_scenario_shares": {
+        "water": 0.2,
+        "nitrogen": 0.85,
+        "cod": 0.7
+      },
+      "scope": "Factorial reference scenarios, not a unique province assignment"
+    }
+  },
+  {
+    "code": "SH",
+    "name_zh": "上海",
+    "name_en": "Shanghai",
+    "reference_area": "Chongming",
+    "latitude": 31.621,
+    "longitude": 121.397,
+    "wastewater_region": "southeast",
+    "site_status": "modeler_selected_reference_point",
+    "wastewater_assignment": "regional_proxy_not_local_measurement",
+    "climate_status": "downloaded_gridded_data",
+    "year": 2023,
+    "days": 365,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CWS2M%2CPS%2CALLSKY_SFC_SW_DWN%2CPRECTOTCORR&community=AG&longitude=121.397&latitude=31.621&start=20230101&end=20231231&format=JSON",
+    "raw_file": "data/raw/nasa_power_SH_2023.json",
+    "radiation_original_unit": "MJ/m^2/day",
+    "solar_scale": 1,
+    "min_temperature_c": -3.3,
+    "subzero_days": 8,
+    "soil_status": "complete_gridded_profile",
+    "blackwater_status": "local_measurements_missing",
+    "greywater_status": "local_measurements_missing",
+    "plants_status": "FAO_root_reference_generic_physiology",
+    "soil_coverage_quality": "low_valid_fraction",
+    "minimum_common_valid_fraction": 0.11805555555555555,
+    "subzero_definition": "NASA daily mean T2M < 0 C; not Tmin",
+    "design": {
+      "hydraulic_classes": [
+        "sandy_loam",
+        "loam",
+        "clay_loam"
+      ],
+      "plant_reference_groups": [
+        "lettuce",
+        "spinach",
+        "cabbage",
+        "tomato",
+        "turf_grass",
+        "conifer"
+      ],
+      "tn_design_mg_l": [
+        20,
+        30,
+        40
+      ],
+      "hydraulic_loading_l_m2_d": [
+        10,
+        20,
+        40
+      ],
+      "active_soil_tn_fractions": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "blackwater_scenario_shares": {
+        "water": 0.2,
+        "nitrogen": 0.85,
+        "cod": 0.7
+      },
+      "scope": "Factorial reference scenarios, not a unique province assignment"
+    }
+  },
+  {
+    "code": "SN",
+    "name_zh": "陕西",
+    "name_en": "Shaanxi",
+    "reference_area": "Yangling",
+    "latitude": 34.273,
+    "longitude": 108.083,
+    "wastewater_region": "northwest",
+    "site_status": "modeler_selected_reference_point",
+    "wastewater_assignment": "regional_proxy_not_local_measurement",
+    "climate_status": "downloaded_gridded_data",
+    "year": 2023,
+    "days": 365,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CWS2M%2CPS%2CALLSKY_SFC_SW_DWN%2CPRECTOTCORR&community=AG&longitude=108.083&latitude=34.273&start=20230101&end=20231231&format=JSON",
+    "raw_file": "data/raw/nasa_power_SN_2023.json",
+    "radiation_original_unit": "MJ/m^2/day",
+    "solar_scale": 1,
+    "min_temperature_c": -7.63,
+    "subzero_days": 29,
+    "soil_status": "complete_gridded_profile",
+    "blackwater_status": "local_measurements_missing",
+    "greywater_status": "local_measurements_missing",
+    "plants_status": "FAO_root_reference_generic_physiology",
+    "soil_coverage_quality": "low_valid_fraction",
+    "minimum_common_valid_fraction": 0.1736111111111111,
+    "subzero_definition": "NASA daily mean T2M < 0 C; not Tmin",
+    "design": {
+      "hydraulic_classes": [
+        "sandy_loam",
+        "loam",
+        "clay_loam"
+      ],
+      "plant_reference_groups": [
+        "lettuce",
+        "spinach",
+        "cabbage",
+        "tomato",
+        "turf_grass",
+        "conifer"
+      ],
+      "tn_design_mg_l": [
+        20,
+        30,
+        40
+      ],
+      "hydraulic_loading_l_m2_d": [
+        10,
+        20,
+        40
+      ],
+      "active_soil_tn_fractions": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "blackwater_scenario_shares": {
+        "water": 0.2,
+        "nitrogen": 0.85,
+        "cod": 0.7
+      },
+      "scope": "Factorial reference scenarios, not a unique province assignment"
+    }
+  },
+  {
+    "code": "SX",
+    "name_zh": "山西",
+    "name_en": "Shanxi",
+    "reference_area": "Qingxu",
+    "latitude": 37.607,
+    "longitude": 112.358,
+    "wastewater_region": "north",
+    "site_status": "modeler_selected_reference_point",
+    "wastewater_assignment": "regional_proxy_not_local_measurement",
+    "climate_status": "downloaded_gridded_data",
+    "year": 2023,
+    "days": 365,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CWS2M%2CPS%2CALLSKY_SFC_SW_DWN%2CPRECTOTCORR&community=AG&longitude=112.358&latitude=37.607&start=20230101&end=20231231&format=JSON",
+    "raw_file": "data/raw/nasa_power_SX_2023.json",
+    "radiation_original_unit": "MJ/m^2/day",
+    "solar_scale": 1,
+    "min_temperature_c": -18.05,
+    "subzero_days": 76,
+    "soil_status": "complete_gridded_profile",
+    "blackwater_status": "local_measurements_missing",
+    "greywater_status": "local_measurements_missing",
+    "plants_status": "FAO_root_reference_generic_physiology",
+    "soil_coverage_quality": "low_valid_fraction",
+    "minimum_common_valid_fraction": 0.2986111111111111,
+    "subzero_definition": "NASA daily mean T2M < 0 C; not Tmin",
+    "design": {
+      "hydraulic_classes": [
+        "sandy_loam",
+        "loam",
+        "clay_loam"
+      ],
+      "plant_reference_groups": [
+        "lettuce",
+        "spinach",
+        "cabbage",
+        "tomato",
+        "turf_grass",
+        "conifer"
+      ],
+      "tn_design_mg_l": [
+        20,
+        30,
+        40
+      ],
+      "hydraulic_loading_l_m2_d": [
+        10,
+        20,
+        40
+      ],
+      "active_soil_tn_fractions": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "blackwater_scenario_shares": {
+        "water": 0.2,
+        "nitrogen": 0.85,
+        "cod": 0.7
+      },
+      "scope": "Factorial reference scenarios, not a unique province assignment"
+    }
+  },
+  {
+    "code": "TJ",
+    "name_zh": "天津",
+    "name_en": "Tianjin",
+    "reference_area": "Jizhou",
+    "latitude": 40.05,
+    "longitude": 117.4,
+    "wastewater_region": "north",
+    "site_status": "modeler_selected_reference_point",
+    "wastewater_assignment": "regional_proxy_not_local_measurement",
+    "climate_status": "downloaded_gridded_data",
+    "year": 2023,
+    "days": 365,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CWS2M%2CPS%2CALLSKY_SFC_SW_DWN%2CPRECTOTCORR&community=AG&longitude=117.4&latitude=40.05&start=20230101&end=20231231&format=JSON",
+    "raw_file": "data/raw/nasa_power_TJ_2023.json",
+    "radiation_original_unit": "MJ/m^2/day",
+    "solar_scale": 1,
+    "min_temperature_c": -16.0,
+    "subzero_days": 86,
+    "soil_status": "complete_gridded_profile",
+    "blackwater_status": "local_measurements_missing",
+    "greywater_status": "local_measurements_missing",
+    "plants_status": "FAO_root_reference_generic_physiology",
+    "soil_coverage_quality": "low_valid_fraction",
+    "minimum_common_valid_fraction": 0.3472222222222222,
+    "subzero_definition": "NASA daily mean T2M < 0 C; not Tmin",
+    "design": {
+      "hydraulic_classes": [
+        "sandy_loam",
+        "loam",
+        "clay_loam"
+      ],
+      "plant_reference_groups": [
+        "lettuce",
+        "spinach",
+        "cabbage",
+        "tomato",
+        "turf_grass",
+        "conifer"
+      ],
+      "tn_design_mg_l": [
+        20,
+        30,
+        40
+      ],
+      "hydraulic_loading_l_m2_d": [
+        10,
+        20,
+        40
+      ],
+      "active_soil_tn_fractions": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "blackwater_scenario_shares": {
+        "water": 0.2,
+        "nitrogen": 0.85,
+        "cod": 0.7
+      },
+      "scope": "Factorial reference scenarios, not a unique province assignment"
+    }
+  },
+  {
+    "code": "TW",
+    "name_zh": "台湾",
+    "name_en": "Taiwan",
+    "reference_area": "Yilan reference point",
+    "latitude": 24.753,
+    "longitude": 121.749,
+    "wastewater_region": "southeast",
+    "site_status": "modeler_selected_reference_point",
+    "wastewater_assignment": "regional_proxy_not_local_measurement",
+    "climate_status": "downloaded_gridded_data",
+    "year": 2023,
+    "days": 365,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CWS2M%2CPS%2CALLSKY_SFC_SW_DWN%2CPRECTOTCORR&community=AG&longitude=121.749&latitude=24.753&start=20230101&end=20231231&format=JSON",
+    "raw_file": "data/raw/nasa_power_TW_2023.json",
+    "radiation_original_unit": "MJ/m^2/day",
+    "solar_scale": 1,
+    "min_temperature_c": 11.47,
+    "subzero_days": 0,
+    "soil_status": "complete_gridded_profile",
+    "blackwater_status": "local_measurements_missing",
+    "greywater_status": "local_measurements_missing",
+    "plants_status": "FAO_root_reference_generic_physiology",
+    "soil_coverage_quality": "at_least_half_common_valid",
+    "minimum_common_valid_fraction": 0.5069444444444444,
+    "subzero_definition": "NASA daily mean T2M < 0 C; not Tmin",
+    "design": {
+      "hydraulic_classes": [
+        "sandy_loam",
+        "loam",
+        "clay_loam"
+      ],
+      "plant_reference_groups": [
+        "lettuce",
+        "spinach",
+        "cabbage",
+        "tomato",
+        "turf_grass",
+        "conifer"
+      ],
+      "tn_design_mg_l": [
+        20,
+        30,
+        40
+      ],
+      "hydraulic_loading_l_m2_d": [
+        10,
+        20,
+        40
+      ],
+      "active_soil_tn_fractions": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "blackwater_scenario_shares": {
+        "water": 0.2,
+        "nitrogen": 0.85,
+        "cod": 0.7
+      },
+      "scope": "Factorial reference scenarios, not a unique province assignment"
+    }
+  },
+  {
+    "code": "XJ",
+    "name_zh": "新疆",
+    "name_en": "Xinjiang",
+    "reference_area": "Changji",
+    "latitude": 44.014,
+    "longitude": 87.308,
+    "wastewater_region": "northwest",
+    "site_status": "modeler_selected_reference_point",
+    "wastewater_assignment": "regional_proxy_not_local_measurement",
+    "climate_status": "downloaded_gridded_data",
+    "year": 2023,
+    "days": 365,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CWS2M%2CPS%2CALLSKY_SFC_SW_DWN%2CPRECTOTCORR&community=AG&longitude=87.308&latitude=44.014&start=20230101&end=20231231&format=JSON",
+    "raw_file": "data/raw/nasa_power_XJ_2023.json",
+    "radiation_original_unit": "MJ/m^2/day",
+    "solar_scale": 1,
+    "min_temperature_c": -16.59,
+    "subzero_days": 74,
+    "soil_status": "complete_gridded_profile",
+    "blackwater_status": "local_measurements_missing",
+    "greywater_status": "local_measurements_missing",
+    "plants_status": "FAO_root_reference_generic_physiology",
+    "soil_coverage_quality": "low_valid_fraction",
+    "minimum_common_valid_fraction": 0.0763888888888889,
+    "subzero_definition": "NASA daily mean T2M < 0 C; not Tmin",
+    "design": {
+      "hydraulic_classes": [
+        "sandy_loam",
+        "loam",
+        "clay_loam"
+      ],
+      "plant_reference_groups": [
+        "lettuce",
+        "spinach",
+        "cabbage",
+        "tomato",
+        "turf_grass",
+        "conifer"
+      ],
+      "tn_design_mg_l": [
+        20,
+        30,
+        40
+      ],
+      "hydraulic_loading_l_m2_d": [
+        10,
+        20,
+        40
+      ],
+      "active_soil_tn_fractions": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "blackwater_scenario_shares": {
+        "water": 0.2,
+        "nitrogen": 0.85,
+        "cod": 0.7
+      },
+      "scope": "Factorial reference scenarios, not a unique province assignment"
+    }
+  },
+  {
+    "code": "XZ",
+    "name_zh": "西藏",
+    "name_en": "Tibet",
+    "reference_area": "Quxu",
+    "latitude": 29.359,
+    "longitude": 90.743,
+    "wastewater_region": "southwest",
+    "site_status": "modeler_selected_reference_point",
+    "wastewater_assignment": "regional_proxy_not_local_measurement",
+    "climate_status": "downloaded_gridded_data",
+    "year": 2023,
+    "days": 365,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CWS2M%2CPS%2CALLSKY_SFC_SW_DWN%2CPRECTOTCORR&community=AG&longitude=90.743&latitude=29.359&start=20230101&end=20231231&format=JSON",
+    "raw_file": "data/raw/nasa_power_XZ_2023.json",
+    "radiation_original_unit": "MJ/m^2/day",
+    "solar_scale": 1,
+    "min_temperature_c": -10.47,
+    "subzero_days": 140,
+    "soil_status": "complete_gridded_profile",
+    "blackwater_status": "local_measurements_missing",
+    "greywater_status": "local_measurements_missing",
+    "plants_status": "FAO_root_reference_generic_physiology",
+    "soil_coverage_quality": "at_least_half_common_valid",
+    "minimum_common_valid_fraction": 0.8263888888888888,
+    "subzero_definition": "NASA daily mean T2M < 0 C; not Tmin",
+    "design": {
+      "hydraulic_classes": [
+        "sandy_loam",
+        "loam",
+        "clay_loam"
+      ],
+      "plant_reference_groups": [
+        "lettuce",
+        "spinach",
+        "cabbage",
+        "tomato",
+        "turf_grass",
+        "conifer"
+      ],
+      "tn_design_mg_l": [
+        20,
+        30,
+        40
+      ],
+      "hydraulic_loading_l_m2_d": [
+        10,
+        20,
+        40
+      ],
+      "active_soil_tn_fractions": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "blackwater_scenario_shares": {
+        "water": 0.2,
+        "nitrogen": 0.85,
+        "cod": 0.7
+      },
+      "scope": "Factorial reference scenarios, not a unique province assignment"
+    }
+  },
+  {
+    "code": "YN",
+    "name_zh": "云南",
+    "name_en": "Yunnan",
+    "reference_area": "Anning",
+    "latitude": 24.922,
+    "longitude": 102.485,
+    "wastewater_region": "southwest",
+    "site_status": "modeler_selected_reference_point",
+    "wastewater_assignment": "regional_proxy_not_local_measurement",
+    "climate_status": "downloaded_gridded_data",
+    "year": 2023,
+    "days": 365,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CWS2M%2CPS%2CALLSKY_SFC_SW_DWN%2CPRECTOTCORR&community=AG&longitude=102.485&latitude=24.922&start=20230101&end=20231231&format=JSON",
+    "raw_file": "data/raw/nasa_power_YN_2023.json",
+    "radiation_original_unit": "MJ/m^2/day",
+    "solar_scale": 1,
+    "min_temperature_c": 3.73,
+    "subzero_days": 0,
+    "soil_status": "complete_gridded_profile",
+    "blackwater_status": "local_measurements_missing",
+    "greywater_status": "local_measurements_missing",
+    "plants_status": "FAO_root_reference_generic_physiology",
+    "soil_coverage_quality": "low_valid_fraction",
+    "minimum_common_valid_fraction": 0.22916666666666666,
+    "subzero_definition": "NASA daily mean T2M < 0 C; not Tmin",
+    "design": {
+      "hydraulic_classes": [
+        "sandy_loam",
+        "loam",
+        "clay_loam"
+      ],
+      "plant_reference_groups": [
+        "lettuce",
+        "spinach",
+        "cabbage",
+        "tomato",
+        "turf_grass",
+        "conifer"
+      ],
+      "tn_design_mg_l": [
+        20,
+        30,
+        40
+      ],
+      "hydraulic_loading_l_m2_d": [
+        10,
+        20,
+        40
+      ],
+      "active_soil_tn_fractions": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "blackwater_scenario_shares": {
+        "water": 0.2,
+        "nitrogen": 0.85,
+        "cod": 0.7
+      },
+      "scope": "Factorial reference scenarios, not a unique province assignment"
+    }
+  },
+  {
+    "code": "ZJ",
+    "name_zh": "浙江",
+    "name_en": "Zhejiang",
+    "reference_area": "Deqing",
+    "latitude": 30.539,
+    "longitude": 119.977,
+    "wastewater_region": "southeast",
+    "site_status": "modeler_selected_reference_point",
+    "wastewater_assignment": "regional_proxy_not_local_measurement",
+    "climate_status": "downloaded_gridded_data",
+    "year": 2023,
+    "days": 365,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CWS2M%2CPS%2CALLSKY_SFC_SW_DWN%2CPRECTOTCORR&community=AG&longitude=119.977&latitude=30.539&start=20230101&end=20231231&format=JSON",
+    "raw_file": "data/raw/nasa_power_ZJ_2023.json",
+    "radiation_original_unit": "MJ/m^2/day",
+    "solar_scale": 1,
+    "min_temperature_c": -5.17,
+    "subzero_days": 13,
+    "soil_status": "complete_gridded_profile",
+    "blackwater_status": "review_reports_province_stream_values_not_reference_site_measurements",
+    "greywater_status": "local_measurements_missing",
+    "plants_status": "FAO_root_reference_generic_physiology",
+    "soil_coverage_quality": "low_valid_fraction",
+    "minimum_common_valid_fraction": 0.3263888888888889,
+    "subzero_definition": "NASA daily mean T2M < 0 C; not Tmin",
+    "design": {
+      "hydraulic_classes": [
+        "sandy_loam",
+        "loam",
+        "clay_loam"
+      ],
+      "plant_reference_groups": [
+        "lettuce",
+        "spinach",
+        "cabbage",
+        "tomato",
+        "turf_grass",
+        "conifer"
+      ],
+      "tn_design_mg_l": [
+        20,
+        30,
+        40
+      ],
+      "hydraulic_loading_l_m2_d": [
+        10,
+        20,
+        40
+      ],
+      "active_soil_tn_fractions": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "blackwater_scenario_shares": {
+        "water": 0.2,
+        "nitrogen": 0.85,
+        "cod": 0.7
+      },
+      "scope": "Factorial reference scenarios, not a unique province assignment"
+    }
+  }
+]

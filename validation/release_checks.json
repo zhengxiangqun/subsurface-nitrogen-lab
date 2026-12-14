@@ -1,0 +1,97 @@
+{
+  "execution_date": "2026-12-15",
+  "timezone": "Asia/Shanghai",
+  "tests": {
+    "chinese_backend": {
+      "tests": 95,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "english_backend": {
+      "tests": 110,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "data_and_units": {
+      "tests": 38,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "frontend_tests": {
+    "chinese": 13,
+    "english": 14,
+    "failures": 0
+  },
+  "english_backend_line_coverage_percent": 90.75043630017451,
+  "coverage_scope": "Line coverage, not branch or physical-process certification",
+  "annual_scenarios": 23760,
+  "process_days": 8672400,
+  "process_function_executions": 216810000,
+  "spatial_days": 223380,
+  "spatial_substeps": 959227,
+  "translation": {
+    "days": 365,
+    "functions": 25,
+    "outputs": 134,
+    "max_abs_numeric_difference": 0.0,
+    "passed": true,
+    "scope": "Translation parity of the same process equations; not an independent physical reference"
+  },
+  "et0": true,
+  "mirofish": {
+    "rounds": 2,
+    "roles_per_round": 3,
+    "component": "configured LLMClient",
+    "advisory_only": true,
+    "physical_solver": false,
+    "synthetic_stress_cases": 21
+  },
+  "native_reference_checks": {
+    "stages": 8,
+    "status": "passed",
+    "scope": "HYDRUS/DSSAT/ADM1 rerun; DNDC existing official results checked; four-original-solver coupling not claimed"
+  },
+  "reviewer": {
+    "independence": "same-family",
+    "acceptance": "provisional"
+  },
+  "empirical_validation": false,
+  "numerical_scope": "Implementation, independent scalar/analytic references, conservation and convergence; provincial observations/plant calibration incomplete",
+  "source_sha256": {
+    "backend/app.py": "51a78bd62d2530adf350601fe5a8a7eb9a87aedf13a89956e1a5f460608c0597",
+    "backend/data_io.py": "77816b1489ebbaf7c01081d4deb2261b9c60d5c0626df1ae81325d1f0ebccfa9",
+    "backend/default_model.py": "5ec2a9b7314b3559026d028cced3dfd55448a42778503568de8a91395ef68927",
+    "backend/engine.py": "91d31467f3272710364baf2aba83576176678adf6bbf89da1b19f73762ef80a3",
+    "backend/expressions.py": "64eb8a7862a09fab78a6af7cb53fcce206f868c6c8f61259657cd1672b92d7da",
+    "backend/isolation.py": "7fdc541f0b228408d2e36af40e6687f4f19555a3b44a7dce704ce7f5cf6a99a0",
+    "backend/spatial.py": "a104834fc72c30b575aa391b1da20c0a7c6c92ba06199e8a0b27cbec85fa7aba",
+    "backend/spatial_api.py": "49cce799bc8f69bc01805231144896153d0f91c02a8b8a1eafafc6949c110690",
+    "backend/theory.py": "910c78426d8b17afa452125f23a1a30059ebe46d715a03e6095a7a5ded9337da",
+    "backend/__init__.py": "8b6a93182298bdd1bee2a8f737176b6153f9f7f422792e31b62af9ef58f5ed98",
+    "frontend/src/App.tsx": "2534f6dc3f629a29e5e439f9b09be23e78c330c7eed8e45d31c616fbbb2c0fe0",
+    "frontend/src/dagre.d.ts": "7a7d26284e823125cf5dedf1137f8db8e576e564a6fd2c9631bee2d140980f26",
+    "frontend/src/Graph.tsx": "25f1dbbb4d9bf25bbf608926b51d8f07a22ec8fab27e2274f30b6186ed3ae314",
+    "frontend/src/layout.ts": "07237506466e3ed12dadc92edb6b7633ed78ab91bee7ae48dcf1a4794d86d2e2",
+    "frontend/src/main.tsx": "cca91a0f9ff05cd17b20d23197bf564f48591142b6fb921c8562fd52d4a5c96c",
+    "frontend/src/Scene.tsx": "c4d5a511eb782c45e707b3b1449308316e60ea37931fbf9cddfbf368d1ebf132",
+    "frontend/src/spatial.css": "f43fa00d82250754d1f065fc1432850ee53962549c71395668b189e4d3fd9079",
+    "frontend/src/SpatialView.tsx": "42cb21f1b7a2f3f75a6e80ef27c3f7e07267f2327df7d342ce6b61b3a7b5d678",
+    "frontend/src/spatial_wiring.ts": "580f650e811c888e1d96917a8b741a1c997fc3c962c24085f26ffda7eee8fd96",
+    "frontend/src/style.css": "5e1470e3d646102bb7cd9eac8ce0cb27a523e37211ad612f9f43038042a62abd",
+    "frontend/src/types.ts": "321494b5939c2a949c5a3f1f801fe0df86ae57f1de1fec4659a827cc75e37b9c",
+    "frontend/src/wiring.ts": "3e41324a47d5c3139f94fa8804cb7aea0f8992ca53678de00ecbf284960a914b",
+    "tests/conftest.py": "69a53b2cec0798614f29d4a59734838b11dffdac7ef2750c6c78166ca64c9492",
+    "tests/test_boundary_integrity.py": "4ce82c26fd9f1ce9d2233b9c8588fbb929e0ec5a755c51fc992db9015170c87d",
+    "tests/test_data_api.py": "f656bb25f12c23bfea9e9b18f67e970cf10f8558823e2e22dd07d55c362ab60f",
+    "tests/test_engine.py": "750646f0857c1116a9eb5e4b565f1b0eef79c5f0abdbdcab6d956de9552be116",
+    "tests/test_isolation.py": "8ef1df2a0d7986a5719cb4919c630b1801eab4896670c9eb41f15365e5370c33",
+    "tests/test_process_references.py": "330d2f11ef5294b43434ab608c6fcbe2f34ffac5874dc5822b330ea04cd1ce4d",
+    "tests/test_spatial.py": "c976176724119eb4dbe33a71c1c6efe79079fad1a755c035e64fc2035f606532",
+    "tests/test_spatial_api.py": "392cc4d62be1297c831f0901812b537dd92415d6c5f0b50225ab0fcafbf39f7b",
+    "tests/test_trajectory.py": "fc5123ea13c1dc4535d6baeb73dea5b50ba1e579d9f1475a3888b23bceb13dd2"
+  }
+}

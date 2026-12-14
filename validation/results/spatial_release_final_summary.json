@@ -1,0 +1,13 @@
+{
+  "total": 612,
+  "completed": 612,
+  "passed": 612,
+  "failed": 0,
+  "seconds": 68.85529919999681,
+  "regions": 34,
+  "spatial_days": 223380,
+  "substeps": 959227,
+  "max_daily_n_residual": 9.237055564881302e-14,
+  "all_passed": true,
+  "scope": "34 reference climates x 3 hydraulic reference classes x 6 plant parameterizations at 20 L/m2/d and 30 mg N/L; same actual effluent and clock, separate spatial soil volume"
+}

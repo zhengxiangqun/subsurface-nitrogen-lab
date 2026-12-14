@@ -1,0 +1,15 @@
+{
+  "total": 16524,
+  "completed": 16524,
+  "passed": 16524,
+  "failed": 0,
+  "elapsed_seconds": 1061.9438900000023,
+  "scope": "implementation_and_numerical_scenario_validation_not_field_calibration",
+  "regions": 34,
+  "function_calls": 150781500,
+  "max_n_error": 5.17808018685173e-13,
+  "max_water_error": 0.0,
+  "data_warning": "34 selected grid points, not province means; black/grey separation, hydraulic classes and plant physiology include reference assumptions; no freeze/thaw or field calibration.",
+  "ground_truth_type": "simulation_only_and_independent_arithmetic_checks",
+  "all_passed": true
+}

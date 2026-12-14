@@ -1,0 +1,68 @@
+[
+  {
+    "config": {
+      "width": 4.0,
+      "depth": 2.4,
+      "nx": 40,
+      "nz": 24,
+      "theta": 0.3,
+      "pipe_depth": 0.3,
+      "source_sigma": 0.12,
+      "diffusivity": 0.003,
+      "dispersivity": 0.05,
+      "retardation": 3.0,
+      "root_depth": 0.6,
+      "hydrolysis": "0.02*2**((temperature_c-20)/10)",
+      "nitrification": "0.04*2**((temperature_c-20)/10)",
+      "denitrification": "0.006*2**((temperature_c-20)/10)",
+      "uptake": "0.01*max(0,season_activity)",
+      "reaction_order": "hydrolysis,nitrification,denitrification,uptake"
+    },
+    "dependencies": {
+      "hydrolysis": [
+        "temperature_c"
+      ],
+      "nitrification": [
+        "temperature_c"
+      ],
+      "denitrification": [
+        "temperature_c"
+      ],
+      "uptake": [
+        "season_activity"
+      ]
+    }
+  },
+  {
+    "config": {
+      "width": 4.0,
+      "depth": 2.4,
+      "nx": 40,
+      "nz": 24,
+      "theta": 0.3,
+      "pipe_depth": 0.3,
+      "source_sigma": 0.12,
+      "diffusivity": 0.003,
+      "dispersivity": 0.05,
+      "retardation": 3.0,
+      "root_depth": 0.6,
+      "hydrolysis": ".02*season_activity",
+      "nitrification": ".001*day",
+      "denitrification": "0",
+      "uptake": "0.01*max(0,season_activity)",
+      "reaction_order": "hydrolysis,nitrification,denitrification,uptake"
+    },
+    "dependencies": {
+      "hydrolysis": [
+        "season_activity"
+      ],
+      "nitrification": [
+        "day"
+      ],
+      "denitrification": [],
+      "uptake": [
+        "season_activity"
+      ]
+    }
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "total": 324,
+  "passed": 324,
+  "failed": 0,
+  "function_calls": 2956500,
+  "all_passed": true,
+  "scope": "Two provinces with paired streams; assumed flow shares .1/.2/.4; no nitrate data, so TN-NH4 treated as organic N by declared approximation; unpaired records not synthesized into pairs",
+  "empirical_validation": false
+}

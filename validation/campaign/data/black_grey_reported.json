@@ -1,0 +1,73 @@
+{
+  "source": "https://zlxb.zafu.edu.cn/article/doi/10.11833/j.issn.2095-0756.20260114",
+  "location": "Table 1",
+  "units": "mg/L",
+  "grade": "review_table_reported_values_not_provincial_mean_or_original_sample_database",
+  "original_articles_full_text_verified": false,
+  "records": [
+    {
+      "region": "JX",
+      "stream": "black",
+      "cod": 626.5,
+      "nh": 112.6,
+      "tn": 183.6,
+      "original_doi": "10.11870/cjlyzyyhj202403014"
+    },
+    {
+      "region": "JX",
+      "stream": "grey",
+      "cod": 487.5,
+      "nh": 19.4,
+      "tn": 33.9,
+      "original_doi": "10.11870/cjlyzyyhj202403014"
+    },
+    {
+      "region": "HB",
+      "stream": "black",
+      "cod": 1042.0,
+      "nh": 97.4,
+      "tn": 158.4,
+      "original_doi": "10.3969/j.issn.1673-1212.2024.01.008"
+    },
+    {
+      "region": "HB",
+      "stream": "grey",
+      "cod": 549.0,
+      "nh": 6.0,
+      "tn": 21.2,
+      "original_doi": "10.3969/j.issn.1673-1212.2024.01.008"
+    },
+    {
+      "region": "JS",
+      "stream": "black",
+      "cod": 957.0,
+      "nh": 123.0,
+      "tn": 411.3,
+      "original_doi": "10.3969/j.issn.1001-0505.2022.03.020"
+    },
+    {
+      "region": "ZJ",
+      "stream": "black",
+      "cod": 1042.5,
+      "nh": null,
+      "tn": 187.5,
+      "original_doi": "10.15985/j.cnki.1001-3865.2017.10.017"
+    },
+    {
+      "region": "SC",
+      "stream": "grey",
+      "cod": 135.0,
+      "nh": 7.2,
+      "tn": 8.7,
+      "original_doi": "10.13205/j.hjgc.201808033"
+    },
+    {
+      "region": "SD",
+      "stream": "grey",
+      "cod": 504.4,
+      "nh": 3.1,
+      "tn": 14.5,
+      "original_doi": null
+    }
+  ]
+}
