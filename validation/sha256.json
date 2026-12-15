@@ -3,7 +3,7 @@
   "check_assets.py": "4ccd95f4036780b8491400ae1ae144c35fca7d28d32c8604968c76453f608cea",
   "environment-lock.txt": "76d7681581f086b8d41107f05c9bdb1ef1562537d78fe985f2cb0ebbb10cf19f",
   "README.md": "de7c5f1104b5d0622d4d69dcc48e2bea917ffb448fc1eae4dd39c21143bf03e8",
-  "release_checks.json": "9e899748bd3728cb22e92e80124e0a6303d34683e8e243c9524fccc36c3c8d1e",
+  "release_checks.json": "f289d2d210d510e31d4fd0df0161991ee4b387dede2c49de5d09b35218689f13",
   "requirements.txt": "720b3468f9d0244aaac773358c7b9b55383dc661a86540dc75cf274a611e8fa5",
   "validate_coupling.py": "5185a1b4afe0aeb62c280596a0aeb8a54726f6ef158f90c9b203c4291e0c0ce2",
   "campaign/black_grey.py": "5079e4b2632d2eb5bf7d57edf068e340875fbfc9d0675a5401c6edbfccdd60e3",

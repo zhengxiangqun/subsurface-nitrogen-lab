@@ -40,7 +40,7 @@
     "frontend/src/Graph.tsx": "25f1dbbb4d9bf25bbf608926b51d8f07a22ec8fab27e2274f30b6186ed3ae314",
     "frontend/src/main.tsx": "cca91a0f9ff05cd17b20d23197bf564f48591142b6fb921c8562fd52d4a5c96c",
     "frontend/src/Scene.tsx": "c4d5a511eb782c45e707b3b1449308316e60ea37931fbf9cddfbf368d1ebf132",
-    "frontend/src/SpatialView.tsx": "35cd9b97ccd4c819a51af5e36e6914b71f021b04c7955e21cc7c785764d5e07d",
+    "frontend/src/SpatialView.tsx": "740eaf207e28c295073c5636c136abc4f5532598d7b3dc3bfd6ef00485ab90ef",
     "frontend/src/spatial.css": "f43fa00d82250754d1f065fc1432850ee53962549c71395668b189e4d3fd9079",
     "frontend/src/style.css": "5e1470e3d646102bb7cd9eac8ce0cb27a523e37211ad612f9f43038042a62abd",
     "tests/conftest.py": "69a53b2cec0798614f29d4a59734838b11dffdac7ef2750c6c78166ca64c9492",
