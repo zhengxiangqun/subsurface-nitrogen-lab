@@ -1,0 +1,3407 @@
+[
+  {
+    "source": "q_l_d * tn_mg_l / 1000",
+    "latex": "\\mathrm{feed}_{\\mathrm{n}}=\\frac{Q\\cdot C_{\\mathrm{TN}}}{1000}",
+    "variables": [
+      {
+        "key": "feed_n",
+        "latex": "\\mathrm{feed}_{\\mathrm{n}}"
+      },
+      {
+        "key": "q_l_d",
+        "latex": "Q"
+      },
+      {
+        "key": "tn_mg_l",
+        "latex": "C_{\\mathrm{TN}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "feed_n * p_black_n_share",
+    "latex": "\\mathrm{black}_{\\mathrm{n}}=\\mathrm{feed}_{\\mathrm{n}}\\cdot \\mathrm{p}_{\\mathrm{black},\\,\\mathrm{n},\\,\\mathrm{share}}",
+    "variables": [
+      {
+        "key": "black_n",
+        "latex": "\\mathrm{black}_{\\mathrm{n}}"
+      },
+      {
+        "key": "feed_n",
+        "latex": "\\mathrm{feed}_{\\mathrm{n}}"
+      },
+      {
+        "key": "p_black_n_share",
+        "latex": "\\mathrm{p}_{\\mathrm{black},\\,\\mathrm{n},\\,\\mathrm{share}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "feed_n - black_n",
+    "latex": "\\mathrm{grey}_{\\mathrm{n}}=\\mathrm{feed}_{\\mathrm{n}}-\\mathrm{black}_{\\mathrm{n}}",
+    "variables": [
+      {
+        "key": "black_n",
+        "latex": "\\mathrm{black}_{\\mathrm{n}}"
+      },
+      {
+        "key": "feed_n",
+        "latex": "\\mathrm{feed}_{\\mathrm{n}}"
+      },
+      {
+        "key": "grey_n",
+        "latex": "\\mathrm{grey}_{\\mathrm{n}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "q_l_d * p_black_q_share",
+    "latex": "\\mathrm{black}_{\\mathrm{q}}=Q\\cdot \\mathrm{p}_{\\mathrm{black},\\,\\mathrm{q},\\,\\mathrm{share}}",
+    "variables": [
+      {
+        "key": "black_q",
+        "latex": "\\mathrm{black}_{\\mathrm{q}}"
+      },
+      {
+        "key": "p_black_q_share",
+        "latex": "\\mathrm{p}_{\\mathrm{black},\\,\\mathrm{q},\\,\\mathrm{share}}"
+      },
+      {
+        "key": "q_l_d",
+        "latex": "Q"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "q_l_d * cod_mg_l / 1000 * p_black_cod_share",
+    "latex": "\\mathrm{black}_{\\mathrm{cod}}=\\frac{Q\\cdot C_{\\mathrm{COD}}}{1000}\\cdot \\mathrm{p}_{\\mathrm{black},\\,\\mathrm{cod},\\,\\mathrm{share}}",
+    "variables": [
+      {
+        "key": "black_cod",
+        "latex": "\\mathrm{black}_{\\mathrm{cod}}"
+      },
+      {
+        "key": "cod_mg_l",
+        "latex": "C_{\\mathrm{COD}}"
+      },
+      {
+        "key": "p_black_cod_share",
+        "latex": "\\mathrm{p}_{\\mathrm{black},\\,\\mathrm{cod},\\,\\mathrm{share}}"
+      },
+      {
+        "key": "q_l_d",
+        "latex": "Q"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "grey_n * p_grey_org_frac",
+    "latex": "\\mathrm{grey}_{\\mathrm{org}}=\\mathrm{grey}_{\\mathrm{n}}\\cdot \\mathrm{p}_{\\mathrm{grey},\\,\\mathrm{org},\\,\\mathrm{frac}}",
+    "variables": [
+      {
+        "key": "grey_n",
+        "latex": "\\mathrm{grey}_{\\mathrm{n}}"
+      },
+      {
+        "key": "grey_org",
+        "latex": "\\mathrm{grey}_{\\mathrm{org}}"
+      },
+      {
+        "key": "p_grey_org_frac",
+        "latex": "\\mathrm{p}_{\\mathrm{grey},\\,\\mathrm{org},\\,\\mathrm{frac}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "grey_n - grey_org",
+    "latex": "\\mathrm{grey}_{\\mathrm{nh}}=\\mathrm{grey}_{\\mathrm{n}}-\\mathrm{grey}_{\\mathrm{org}}",
+    "variables": [
+      {
+        "key": "grey_n",
+        "latex": "\\mathrm{grey}_{\\mathrm{n}}"
+      },
+      {
+        "key": "grey_nh",
+        "latex": "\\mathrm{grey}_{\\mathrm{nh}}"
+      },
+      {
+        "key": "grey_org",
+        "latex": "\\mathrm{grey}_{\\mathrm{org}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "p_q10 ** ((temperature_c - 20) / 10)",
+    "latex": "\\mathrm{t}_{\\mathrm{factor}}=\\mathrm{p}_{\\mathrm{q10}}^{\\frac{T-20}{10}}",
+    "variables": [
+      {
+        "key": "p_q10",
+        "latex": "\\mathrm{p}_{\\mathrm{q10}}"
+      },
+      {
+        "key": "t_factor",
+        "latex": "\\mathrm{t}_{\\mathrm{factor}}"
+      },
+      {
+        "key": "temperature_c",
+        "latex": "T"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "(st_tank1_org + black_n * p_black_org_frac) * p_settle_frac",
+    "latex": "\\mathrm{settle}_{\\mathrm{1}}=\\left(\\mathrm{st}_{\\mathrm{tank1},\\,\\mathrm{org}}+\\mathrm{black}_{\\mathrm{n}}\\cdot \\mathrm{p}_{\\mathrm{black},\\,\\mathrm{org},\\,\\mathrm{frac}}\\right)\\cdot \\mathrm{p}_{\\mathrm{settle},\\,\\mathrm{frac}}",
+    "variables": [
+      {
+        "key": "black_n",
+        "latex": "\\mathrm{black}_{\\mathrm{n}}"
+      },
+      {
+        "key": "p_black_org_frac",
+        "latex": "\\mathrm{p}_{\\mathrm{black},\\,\\mathrm{org},\\,\\mathrm{frac}}"
+      },
+      {
+        "key": "p_settle_frac",
+        "latex": "\\mathrm{p}_{\\mathrm{settle},\\,\\mathrm{frac}}"
+      },
+      {
+        "key": "settle_1",
+        "latex": "\\mathrm{settle}_{\\mathrm{1}}"
+      },
+      {
+        "key": "st_tank1_org",
+        "latex": "\\mathrm{st}_{\\mathrm{tank1},\\,\\mathrm{org}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "st_tank1_org + black_n * p_black_org_frac - settle_1",
+    "latex": "\\mathrm{org}_{\\mathrm{available},\\,\\mathrm{1}}=\\mathrm{st}_{\\mathrm{tank1},\\,\\mathrm{org}}+\\mathrm{black}_{\\mathrm{n}}\\cdot \\mathrm{p}_{\\mathrm{black},\\,\\mathrm{org},\\,\\mathrm{frac}}-\\mathrm{settle}_{\\mathrm{1}}",
+    "variables": [
+      {
+        "key": "black_n",
+        "latex": "\\mathrm{black}_{\\mathrm{n}}"
+      },
+      {
+        "key": "org_available_1",
+        "latex": "\\mathrm{org}_{\\mathrm{available},\\,\\mathrm{1}}"
+      },
+      {
+        "key": "p_black_org_frac",
+        "latex": "\\mathrm{p}_{\\mathrm{black},\\,\\mathrm{org},\\,\\mathrm{frac}}"
+      },
+      {
+        "key": "settle_1",
+        "latex": "\\mathrm{settle}_{\\mathrm{1}}"
+      },
+      {
+        "key": "st_tank1_org",
+        "latex": "\\mathrm{st}_{\\mathrm{tank1},\\,\\mathrm{org}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "st_tank1_nh + black_n * (1 - p_black_org_frac)",
+    "latex": "\\mathrm{nh}_{\\mathrm{available},\\,\\mathrm{1}}=\\mathrm{st}_{\\mathrm{tank1},\\,\\mathrm{nh}}+\\mathrm{black}_{\\mathrm{n}}\\cdot \\left(1-\\mathrm{p}_{\\mathrm{black},\\,\\mathrm{org},\\,\\mathrm{frac}}\\right)",
+    "variables": [
+      {
+        "key": "black_n",
+        "latex": "\\mathrm{black}_{\\mathrm{n}}"
+      },
+      {
+        "key": "nh_available_1",
+        "latex": "\\mathrm{nh}_{\\mathrm{available},\\,\\mathrm{1}}"
+      },
+      {
+        "key": "p_black_org_frac",
+        "latex": "\\mathrm{p}_{\\mathrm{black},\\,\\mathrm{org},\\,\\mathrm{frac}}"
+      },
+      {
+        "key": "st_tank1_nh",
+        "latex": "\\mathrm{st}_{\\mathrm{tank1},\\,\\mathrm{nh}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "st_tank1_cod + black_cod",
+    "latex": "\\mathrm{cod}_{\\mathrm{available},\\,\\mathrm{1}}=\\mathrm{st}_{\\mathrm{tank1},\\,\\mathrm{cod}}+\\mathrm{black}_{\\mathrm{cod}}",
+    "variables": [
+      {
+        "key": "black_cod",
+        "latex": "\\mathrm{black}_{\\mathrm{cod}}"
+      },
+      {
+        "key": "cod_available_1",
+        "latex": "\\mathrm{cod}_{\\mathrm{available},\\,\\mathrm{1}}"
+      },
+      {
+        "key": "st_tank1_cod",
+        "latex": "\\mathrm{st}_{\\mathrm{tank1},\\,\\mathrm{cod}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "org_available_1 * (1 - exp(-p_hydrolysis * t_factor))",
+    "latex": "\\mathrm{hydrolyzed}_{\\mathrm{1}}=\\mathrm{org}_{\\mathrm{available},\\,\\mathrm{1}}\\cdot \\left(1-e^{-\\mathrm{p}_{\\mathrm{hydrolysis}}\\cdot \\mathrm{t}_{\\mathrm{factor}}}\\right)",
+    "variables": [
+      {
+        "key": "hydrolyzed_1",
+        "latex": "\\mathrm{hydrolyzed}_{\\mathrm{1}}"
+      },
+      {
+        "key": "org_available_1",
+        "latex": "\\mathrm{org}_{\\mathrm{available},\\,\\mathrm{1}}"
+      },
+      {
+        "key": "p_hydrolysis",
+        "latex": "\\mathrm{p}_{\\mathrm{hydrolysis}}"
+      },
+      {
+        "key": "t_factor",
+        "latex": "\\mathrm{t}_{\\mathrm{factor}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "org_available_1 - hydrolyzed_1",
+    "latex": "\\mathrm{org}_{\\mathrm{reacted},\\,\\mathrm{1}}=\\mathrm{org}_{\\mathrm{available},\\,\\mathrm{1}}-\\mathrm{hydrolyzed}_{\\mathrm{1}}",
+    "variables": [
+      {
+        "key": "hydrolyzed_1",
+        "latex": "\\mathrm{hydrolyzed}_{\\mathrm{1}}"
+      },
+      {
+        "key": "org_available_1",
+        "latex": "\\mathrm{org}_{\\mathrm{available},\\,\\mathrm{1}}"
+      },
+      {
+        "key": "org_reacted_1",
+        "latex": "\\mathrm{org}_{\\mathrm{reacted},\\,\\mathrm{1}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "nh_available_1 + hydrolyzed_1",
+    "latex": "\\mathrm{nh}_{\\mathrm{reacted},\\,\\mathrm{1}}=\\mathrm{nh}_{\\mathrm{available},\\,\\mathrm{1}}+\\mathrm{hydrolyzed}_{\\mathrm{1}}",
+    "variables": [
+      {
+        "key": "hydrolyzed_1",
+        "latex": "\\mathrm{hydrolyzed}_{\\mathrm{1}}"
+      },
+      {
+        "key": "nh_available_1",
+        "latex": "\\mathrm{nh}_{\\mathrm{available},\\,\\mathrm{1}}"
+      },
+      {
+        "key": "nh_reacted_1",
+        "latex": "\\mathrm{nh}_{\\mathrm{reacted},\\,\\mathrm{1}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "cod_available_1 * (1 - exp(-p_cod_decay * t_factor))",
+    "latex": "\\mathrm{cod}_{\\mathrm{gas},\\,\\mathrm{1}}=\\mathrm{cod}_{\\mathrm{available},\\,\\mathrm{1}}\\cdot \\left(1-e^{-\\mathrm{p}_{\\mathrm{cod},\\,\\mathrm{decay}}\\cdot \\mathrm{t}_{\\mathrm{factor}}}\\right)",
+    "variables": [
+      {
+        "key": "cod_available_1",
+        "latex": "\\mathrm{cod}_{\\mathrm{available},\\,\\mathrm{1}}"
+      },
+      {
+        "key": "cod_gas_1",
+        "latex": "\\mathrm{cod}_{\\mathrm{gas},\\,\\mathrm{1}}"
+      },
+      {
+        "key": "p_cod_decay",
+        "latex": "\\mathrm{p}_{\\mathrm{cod},\\,\\mathrm{decay}}"
+      },
+      {
+        "key": "t_factor",
+        "latex": "\\mathrm{t}_{\\mathrm{factor}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "cod_available_1 - cod_gas_1",
+    "latex": "\\mathrm{cod}_{\\mathrm{reacted},\\,\\mathrm{1}}=\\mathrm{cod}_{\\mathrm{available},\\,\\mathrm{1}}-\\mathrm{cod}_{\\mathrm{gas},\\,\\mathrm{1}}",
+    "variables": [
+      {
+        "key": "cod_available_1",
+        "latex": "\\mathrm{cod}_{\\mathrm{available},\\,\\mathrm{1}}"
+      },
+      {
+        "key": "cod_gas_1",
+        "latex": "\\mathrm{cod}_{\\mathrm{gas},\\,\\mathrm{1}}"
+      },
+      {
+        "key": "cod_reacted_1",
+        "latex": "\\mathrm{cod}_{\\mathrm{reacted},\\,\\mathrm{1}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "1 - exp(-black_q / p_v1)",
+    "latex": "\\mathrm{exchange}_{\\mathrm{1}}=1-e^{\\frac{-\\mathrm{black}_{\\mathrm{q}}}{\\mathrm{p}_{\\mathrm{v1}}}}",
+    "variables": [
+      {
+        "key": "black_q",
+        "latex": "\\mathrm{black}_{\\mathrm{q}}"
+      },
+      {
+        "key": "exchange_1",
+        "latex": "\\mathrm{exchange}_{\\mathrm{1}}"
+      },
+      {
+        "key": "p_v1",
+        "latex": "\\mathrm{p}_{\\mathrm{v1}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "org_reacted_1 * exchange_1",
+    "latex": "\\mathrm{out}_{\\mathrm{org},\\,\\mathrm{1}}=\\mathrm{org}_{\\mathrm{reacted},\\,\\mathrm{1}}\\cdot \\mathrm{exchange}_{\\mathrm{1}}",
+    "variables": [
+      {
+        "key": "exchange_1",
+        "latex": "\\mathrm{exchange}_{\\mathrm{1}}"
+      },
+      {
+        "key": "org_reacted_1",
+        "latex": "\\mathrm{org}_{\\mathrm{reacted},\\,\\mathrm{1}}"
+      },
+      {
+        "key": "out_org_1",
+        "latex": "\\mathrm{out}_{\\mathrm{org},\\,\\mathrm{1}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "nh_reacted_1 * exchange_1",
+    "latex": "\\mathrm{out}_{\\mathrm{nh},\\,\\mathrm{1}}=\\mathrm{nh}_{\\mathrm{reacted},\\,\\mathrm{1}}\\cdot \\mathrm{exchange}_{\\mathrm{1}}",
+    "variables": [
+      {
+        "key": "exchange_1",
+        "latex": "\\mathrm{exchange}_{\\mathrm{1}}"
+      },
+      {
+        "key": "nh_reacted_1",
+        "latex": "\\mathrm{nh}_{\\mathrm{reacted},\\,\\mathrm{1}}"
+      },
+      {
+        "key": "out_nh_1",
+        "latex": "\\mathrm{out}_{\\mathrm{nh},\\,\\mathrm{1}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "cod_reacted_1 * exchange_1",
+    "latex": "\\mathrm{out}_{\\mathrm{cod},\\,\\mathrm{1}}=\\mathrm{cod}_{\\mathrm{reacted},\\,\\mathrm{1}}\\cdot \\mathrm{exchange}_{\\mathrm{1}}",
+    "variables": [
+      {
+        "key": "cod_reacted_1",
+        "latex": "\\mathrm{cod}_{\\mathrm{reacted},\\,\\mathrm{1}}"
+      },
+      {
+        "key": "exchange_1",
+        "latex": "\\mathrm{exchange}_{\\mathrm{1}}"
+      },
+      {
+        "key": "out_cod_1",
+        "latex": "\\mathrm{out}_{\\mathrm{cod},\\,\\mathrm{1}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "org_reacted_1 - out_org_1",
+    "latex": "\\mathrm{tank}_{\\mathrm{org},\\,\\mathrm{1},\\,\\mathrm{new}}=\\mathrm{org}_{\\mathrm{reacted},\\,\\mathrm{1}}-\\mathrm{out}_{\\mathrm{org},\\,\\mathrm{1}}",
+    "variables": [
+      {
+        "key": "org_reacted_1",
+        "latex": "\\mathrm{org}_{\\mathrm{reacted},\\,\\mathrm{1}}"
+      },
+      {
+        "key": "out_org_1",
+        "latex": "\\mathrm{out}_{\\mathrm{org},\\,\\mathrm{1}}"
+      },
+      {
+        "key": "tank_org_1_new",
+        "latex": "\\mathrm{tank}_{\\mathrm{org},\\,\\mathrm{1},\\,\\mathrm{new}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "nh_reacted_1 - out_nh_1",
+    "latex": "\\mathrm{tank}_{\\mathrm{nh},\\,\\mathrm{1},\\,\\mathrm{new}}=\\mathrm{nh}_{\\mathrm{reacted},\\,\\mathrm{1}}-\\mathrm{out}_{\\mathrm{nh},\\,\\mathrm{1}}",
+    "variables": [
+      {
+        "key": "nh_reacted_1",
+        "latex": "\\mathrm{nh}_{\\mathrm{reacted},\\,\\mathrm{1}}"
+      },
+      {
+        "key": "out_nh_1",
+        "latex": "\\mathrm{out}_{\\mathrm{nh},\\,\\mathrm{1}}"
+      },
+      {
+        "key": "tank_nh_1_new",
+        "latex": "\\mathrm{tank}_{\\mathrm{nh},\\,\\mathrm{1},\\,\\mathrm{new}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "cod_reacted_1 - out_cod_1",
+    "latex": "\\mathrm{tank}_{\\mathrm{cod},\\,\\mathrm{1},\\,\\mathrm{new}}=\\mathrm{cod}_{\\mathrm{reacted},\\,\\mathrm{1}}-\\mathrm{out}_{\\mathrm{cod},\\,\\mathrm{1}}",
+    "variables": [
+      {
+        "key": "cod_reacted_1",
+        "latex": "\\mathrm{cod}_{\\mathrm{reacted},\\,\\mathrm{1}}"
+      },
+      {
+        "key": "out_cod_1",
+        "latex": "\\mathrm{out}_{\\mathrm{cod},\\,\\mathrm{1}}"
+      },
+      {
+        "key": "tank_cod_1_new",
+        "latex": "\\mathrm{tank}_{\\mathrm{cod},\\,\\mathrm{1},\\,\\mathrm{new}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "(st_tank2_org + out_org_1) * p_settle_frac",
+    "latex": "\\mathrm{settle}_{\\mathrm{2}}=\\left(\\mathrm{st}_{\\mathrm{tank2},\\,\\mathrm{org}}+\\mathrm{out}_{\\mathrm{org},\\,\\mathrm{1}}\\right)\\cdot \\mathrm{p}_{\\mathrm{settle},\\,\\mathrm{frac}}",
+    "variables": [
+      {
+        "key": "out_org_1",
+        "latex": "\\mathrm{out}_{\\mathrm{org},\\,\\mathrm{1}}"
+      },
+      {
+        "key": "p_settle_frac",
+        "latex": "\\mathrm{p}_{\\mathrm{settle},\\,\\mathrm{frac}}"
+      },
+      {
+        "key": "settle_2",
+        "latex": "\\mathrm{settle}_{\\mathrm{2}}"
+      },
+      {
+        "key": "st_tank2_org",
+        "latex": "\\mathrm{st}_{\\mathrm{tank2},\\,\\mathrm{org}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "st_tank2_org + out_org_1 - settle_2",
+    "latex": "\\mathrm{org}_{\\mathrm{available},\\,\\mathrm{2}}=\\mathrm{st}_{\\mathrm{tank2},\\,\\mathrm{org}}+\\mathrm{out}_{\\mathrm{org},\\,\\mathrm{1}}-\\mathrm{settle}_{\\mathrm{2}}",
+    "variables": [
+      {
+        "key": "org_available_2",
+        "latex": "\\mathrm{org}_{\\mathrm{available},\\,\\mathrm{2}}"
+      },
+      {
+        "key": "out_org_1",
+        "latex": "\\mathrm{out}_{\\mathrm{org},\\,\\mathrm{1}}"
+      },
+      {
+        "key": "settle_2",
+        "latex": "\\mathrm{settle}_{\\mathrm{2}}"
+      },
+      {
+        "key": "st_tank2_org",
+        "latex": "\\mathrm{st}_{\\mathrm{tank2},\\,\\mathrm{org}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "st_tank2_nh + out_nh_1",
+    "latex": "\\mathrm{nh}_{\\mathrm{available},\\,\\mathrm{2}}=\\mathrm{st}_{\\mathrm{tank2},\\,\\mathrm{nh}}+\\mathrm{out}_{\\mathrm{nh},\\,\\mathrm{1}}",
+    "variables": [
+      {
+        "key": "nh_available_2",
+        "latex": "\\mathrm{nh}_{\\mathrm{available},\\,\\mathrm{2}}"
+      },
+      {
+        "key": "out_nh_1",
+        "latex": "\\mathrm{out}_{\\mathrm{nh},\\,\\mathrm{1}}"
+      },
+      {
+        "key": "st_tank2_nh",
+        "latex": "\\mathrm{st}_{\\mathrm{tank2},\\,\\mathrm{nh}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "st_tank2_cod + out_cod_1",
+    "latex": "\\mathrm{cod}_{\\mathrm{available},\\,\\mathrm{2}}=\\mathrm{st}_{\\mathrm{tank2},\\,\\mathrm{cod}}+\\mathrm{out}_{\\mathrm{cod},\\,\\mathrm{1}}",
+    "variables": [
+      {
+        "key": "cod_available_2",
+        "latex": "\\mathrm{cod}_{\\mathrm{available},\\,\\mathrm{2}}"
+      },
+      {
+        "key": "out_cod_1",
+        "latex": "\\mathrm{out}_{\\mathrm{cod},\\,\\mathrm{1}}"
+      },
+      {
+        "key": "st_tank2_cod",
+        "latex": "\\mathrm{st}_{\\mathrm{tank2},\\,\\mathrm{cod}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "org_available_2 * (1 - exp(-p_hydrolysis * t_factor))",
+    "latex": "\\mathrm{hydrolyzed}_{\\mathrm{2}}=\\mathrm{org}_{\\mathrm{available},\\,\\mathrm{2}}\\cdot \\left(1-e^{-\\mathrm{p}_{\\mathrm{hydrolysis}}\\cdot \\mathrm{t}_{\\mathrm{factor}}}\\right)",
+    "variables": [
+      {
+        "key": "hydrolyzed_2",
+        "latex": "\\mathrm{hydrolyzed}_{\\mathrm{2}}"
+      },
+      {
+        "key": "org_available_2",
+        "latex": "\\mathrm{org}_{\\mathrm{available},\\,\\mathrm{2}}"
+      },
+      {
+        "key": "p_hydrolysis",
+        "latex": "\\mathrm{p}_{\\mathrm{hydrolysis}}"
+      },
+      {
+        "key": "t_factor",
+        "latex": "\\mathrm{t}_{\\mathrm{factor}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "org_available_2 - hydrolyzed_2",
+    "latex": "\\mathrm{org}_{\\mathrm{reacted},\\,\\mathrm{2}}=\\mathrm{org}_{\\mathrm{available},\\,\\mathrm{2}}-\\mathrm{hydrolyzed}_{\\mathrm{2}}",
+    "variables": [
+      {
+        "key": "hydrolyzed_2",
+        "latex": "\\mathrm{hydrolyzed}_{\\mathrm{2}}"
+      },
+      {
+        "key": "org_available_2",
+        "latex": "\\mathrm{org}_{\\mathrm{available},\\,\\mathrm{2}}"
+      },
+      {
+        "key": "org_reacted_2",
+        "latex": "\\mathrm{org}_{\\mathrm{reacted},\\,\\mathrm{2}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "nh_available_2 + hydrolyzed_2",
+    "latex": "\\mathrm{nh}_{\\mathrm{reacted},\\,\\mathrm{2}}=\\mathrm{nh}_{\\mathrm{available},\\,\\mathrm{2}}+\\mathrm{hydrolyzed}_{\\mathrm{2}}",
+    "variables": [
+      {
+        "key": "hydrolyzed_2",
+        "latex": "\\mathrm{hydrolyzed}_{\\mathrm{2}}"
+      },
+      {
+        "key": "nh_available_2",
+        "latex": "\\mathrm{nh}_{\\mathrm{available},\\,\\mathrm{2}}"
+      },
+      {
+        "key": "nh_reacted_2",
+        "latex": "\\mathrm{nh}_{\\mathrm{reacted},\\,\\mathrm{2}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "cod_available_2 * (1 - exp(-p_cod_decay * t_factor))",
+    "latex": "\\mathrm{cod}_{\\mathrm{gas},\\,\\mathrm{2}}=\\mathrm{cod}_{\\mathrm{available},\\,\\mathrm{2}}\\cdot \\left(1-e^{-\\mathrm{p}_{\\mathrm{cod},\\,\\mathrm{decay}}\\cdot \\mathrm{t}_{\\mathrm{factor}}}\\right)",
+    "variables": [
+      {
+        "key": "cod_available_2",
+        "latex": "\\mathrm{cod}_{\\mathrm{available},\\,\\mathrm{2}}"
+      },
+      {
+        "key": "cod_gas_2",
+        "latex": "\\mathrm{cod}_{\\mathrm{gas},\\,\\mathrm{2}}"
+      },
+      {
+        "key": "p_cod_decay",
+        "latex": "\\mathrm{p}_{\\mathrm{cod},\\,\\mathrm{decay}}"
+      },
+      {
+        "key": "t_factor",
+        "latex": "\\mathrm{t}_{\\mathrm{factor}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "cod_available_2 - cod_gas_2",
+    "latex": "\\mathrm{cod}_{\\mathrm{reacted},\\,\\mathrm{2}}=\\mathrm{cod}_{\\mathrm{available},\\,\\mathrm{2}}-\\mathrm{cod}_{\\mathrm{gas},\\,\\mathrm{2}}",
+    "variables": [
+      {
+        "key": "cod_available_2",
+        "latex": "\\mathrm{cod}_{\\mathrm{available},\\,\\mathrm{2}}"
+      },
+      {
+        "key": "cod_gas_2",
+        "latex": "\\mathrm{cod}_{\\mathrm{gas},\\,\\mathrm{2}}"
+      },
+      {
+        "key": "cod_reacted_2",
+        "latex": "\\mathrm{cod}_{\\mathrm{reacted},\\,\\mathrm{2}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "1 - exp(-black_q / p_v2)",
+    "latex": "\\mathrm{exchange}_{\\mathrm{2}}=1-e^{\\frac{-\\mathrm{black}_{\\mathrm{q}}}{\\mathrm{p}_{\\mathrm{v2}}}}",
+    "variables": [
+      {
+        "key": "black_q",
+        "latex": "\\mathrm{black}_{\\mathrm{q}}"
+      },
+      {
+        "key": "exchange_2",
+        "latex": "\\mathrm{exchange}_{\\mathrm{2}}"
+      },
+      {
+        "key": "p_v2",
+        "latex": "\\mathrm{p}_{\\mathrm{v2}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "org_reacted_2 * exchange_2",
+    "latex": "\\mathrm{out}_{\\mathrm{org},\\,\\mathrm{2}}=\\mathrm{org}_{\\mathrm{reacted},\\,\\mathrm{2}}\\cdot \\mathrm{exchange}_{\\mathrm{2}}",
+    "variables": [
+      {
+        "key": "exchange_2",
+        "latex": "\\mathrm{exchange}_{\\mathrm{2}}"
+      },
+      {
+        "key": "org_reacted_2",
+        "latex": "\\mathrm{org}_{\\mathrm{reacted},\\,\\mathrm{2}}"
+      },
+      {
+        "key": "out_org_2",
+        "latex": "\\mathrm{out}_{\\mathrm{org},\\,\\mathrm{2}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "nh_reacted_2 * exchange_2",
+    "latex": "\\mathrm{out}_{\\mathrm{nh},\\,\\mathrm{2}}=\\mathrm{nh}_{\\mathrm{reacted},\\,\\mathrm{2}}\\cdot \\mathrm{exchange}_{\\mathrm{2}}",
+    "variables": [
+      {
+        "key": "exchange_2",
+        "latex": "\\mathrm{exchange}_{\\mathrm{2}}"
+      },
+      {
+        "key": "nh_reacted_2",
+        "latex": "\\mathrm{nh}_{\\mathrm{reacted},\\,\\mathrm{2}}"
+      },
+      {
+        "key": "out_nh_2",
+        "latex": "\\mathrm{out}_{\\mathrm{nh},\\,\\mathrm{2}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "cod_reacted_2 * exchange_2",
+    "latex": "\\mathrm{out}_{\\mathrm{cod},\\,\\mathrm{2}}=\\mathrm{cod}_{\\mathrm{reacted},\\,\\mathrm{2}}\\cdot \\mathrm{exchange}_{\\mathrm{2}}",
+    "variables": [
+      {
+        "key": "cod_reacted_2",
+        "latex": "\\mathrm{cod}_{\\mathrm{reacted},\\,\\mathrm{2}}"
+      },
+      {
+        "key": "exchange_2",
+        "latex": "\\mathrm{exchange}_{\\mathrm{2}}"
+      },
+      {
+        "key": "out_cod_2",
+        "latex": "\\mathrm{out}_{\\mathrm{cod},\\,\\mathrm{2}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "org_reacted_2 - out_org_2",
+    "latex": "\\mathrm{tank}_{\\mathrm{org},\\,\\mathrm{2},\\,\\mathrm{new}}=\\mathrm{org}_{\\mathrm{reacted},\\,\\mathrm{2}}-\\mathrm{out}_{\\mathrm{org},\\,\\mathrm{2}}",
+    "variables": [
+      {
+        "key": "org_reacted_2",
+        "latex": "\\mathrm{org}_{\\mathrm{reacted},\\,\\mathrm{2}}"
+      },
+      {
+        "key": "out_org_2",
+        "latex": "\\mathrm{out}_{\\mathrm{org},\\,\\mathrm{2}}"
+      },
+      {
+        "key": "tank_org_2_new",
+        "latex": "\\mathrm{tank}_{\\mathrm{org},\\,\\mathrm{2},\\,\\mathrm{new}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "nh_reacted_2 - out_nh_2",
+    "latex": "\\mathrm{tank}_{\\mathrm{nh},\\,\\mathrm{2},\\,\\mathrm{new}}=\\mathrm{nh}_{\\mathrm{reacted},\\,\\mathrm{2}}-\\mathrm{out}_{\\mathrm{nh},\\,\\mathrm{2}}",
+    "variables": [
+      {
+        "key": "nh_reacted_2",
+        "latex": "\\mathrm{nh}_{\\mathrm{reacted},\\,\\mathrm{2}}"
+      },
+      {
+        "key": "out_nh_2",
+        "latex": "\\mathrm{out}_{\\mathrm{nh},\\,\\mathrm{2}}"
+      },
+      {
+        "key": "tank_nh_2_new",
+        "latex": "\\mathrm{tank}_{\\mathrm{nh},\\,\\mathrm{2},\\,\\mathrm{new}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "cod_reacted_2 - out_cod_2",
+    "latex": "\\mathrm{tank}_{\\mathrm{cod},\\,\\mathrm{2},\\,\\mathrm{new}}=\\mathrm{cod}_{\\mathrm{reacted},\\,\\mathrm{2}}-\\mathrm{out}_{\\mathrm{cod},\\,\\mathrm{2}}",
+    "variables": [
+      {
+        "key": "cod_reacted_2",
+        "latex": "\\mathrm{cod}_{\\mathrm{reacted},\\,\\mathrm{2}}"
+      },
+      {
+        "key": "out_cod_2",
+        "latex": "\\mathrm{out}_{\\mathrm{cod},\\,\\mathrm{2}}"
+      },
+      {
+        "key": "tank_cod_2_new",
+        "latex": "\\mathrm{tank}_{\\mathrm{cod},\\,\\mathrm{2},\\,\\mathrm{new}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "(st_tank3_org + out_org_2) * p_settle_frac",
+    "latex": "\\mathrm{settle}_{\\mathrm{3}}=\\left(\\mathrm{st}_{\\mathrm{tank3},\\,\\mathrm{org}}+\\mathrm{out}_{\\mathrm{org},\\,\\mathrm{2}}\\right)\\cdot \\mathrm{p}_{\\mathrm{settle},\\,\\mathrm{frac}}",
+    "variables": [
+      {
+        "key": "out_org_2",
+        "latex": "\\mathrm{out}_{\\mathrm{org},\\,\\mathrm{2}}"
+      },
+      {
+        "key": "p_settle_frac",
+        "latex": "\\mathrm{p}_{\\mathrm{settle},\\,\\mathrm{frac}}"
+      },
+      {
+        "key": "settle_3",
+        "latex": "\\mathrm{settle}_{\\mathrm{3}}"
+      },
+      {
+        "key": "st_tank3_org",
+        "latex": "\\mathrm{st}_{\\mathrm{tank3},\\,\\mathrm{org}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "st_tank3_org + out_org_2 - settle_3",
+    "latex": "\\mathrm{org}_{\\mathrm{available},\\,\\mathrm{3}}=\\mathrm{st}_{\\mathrm{tank3},\\,\\mathrm{org}}+\\mathrm{out}_{\\mathrm{org},\\,\\mathrm{2}}-\\mathrm{settle}_{\\mathrm{3}}",
+    "variables": [
+      {
+        "key": "org_available_3",
+        "latex": "\\mathrm{org}_{\\mathrm{available},\\,\\mathrm{3}}"
+      },
+      {
+        "key": "out_org_2",
+        "latex": "\\mathrm{out}_{\\mathrm{org},\\,\\mathrm{2}}"
+      },
+      {
+        "key": "settle_3",
+        "latex": "\\mathrm{settle}_{\\mathrm{3}}"
+      },
+      {
+        "key": "st_tank3_org",
+        "latex": "\\mathrm{st}_{\\mathrm{tank3},\\,\\mathrm{org}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "st_tank3_nh + out_nh_2",
+    "latex": "\\mathrm{nh}_{\\mathrm{available},\\,\\mathrm{3}}=\\mathrm{st}_{\\mathrm{tank3},\\,\\mathrm{nh}}+\\mathrm{out}_{\\mathrm{nh},\\,\\mathrm{2}}",
+    "variables": [
+      {
+        "key": "nh_available_3",
+        "latex": "\\mathrm{nh}_{\\mathrm{available},\\,\\mathrm{3}}"
+      },
+      {
+        "key": "out_nh_2",
+        "latex": "\\mathrm{out}_{\\mathrm{nh},\\,\\mathrm{2}}"
+      },
+      {
+        "key": "st_tank3_nh",
+        "latex": "\\mathrm{st}_{\\mathrm{tank3},\\,\\mathrm{nh}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "st_tank3_cod + out_cod_2",
+    "latex": "\\mathrm{cod}_{\\mathrm{available},\\,\\mathrm{3}}=\\mathrm{st}_{\\mathrm{tank3},\\,\\mathrm{cod}}+\\mathrm{out}_{\\mathrm{cod},\\,\\mathrm{2}}",
+    "variables": [
+      {
+        "key": "cod_available_3",
+        "latex": "\\mathrm{cod}_{\\mathrm{available},\\,\\mathrm{3}}"
+      },
+      {
+        "key": "out_cod_2",
+        "latex": "\\mathrm{out}_{\\mathrm{cod},\\,\\mathrm{2}}"
+      },
+      {
+        "key": "st_tank3_cod",
+        "latex": "\\mathrm{st}_{\\mathrm{tank3},\\,\\mathrm{cod}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "org_available_3 * (1 - exp(-p_hydrolysis * t_factor))",
+    "latex": "\\mathrm{hydrolyzed}_{\\mathrm{3}}=\\mathrm{org}_{\\mathrm{available},\\,\\mathrm{3}}\\cdot \\left(1-e^{-\\mathrm{p}_{\\mathrm{hydrolysis}}\\cdot \\mathrm{t}_{\\mathrm{factor}}}\\right)",
+    "variables": [
+      {
+        "key": "hydrolyzed_3",
+        "latex": "\\mathrm{hydrolyzed}_{\\mathrm{3}}"
+      },
+      {
+        "key": "org_available_3",
+        "latex": "\\mathrm{org}_{\\mathrm{available},\\,\\mathrm{3}}"
+      },
+      {
+        "key": "p_hydrolysis",
+        "latex": "\\mathrm{p}_{\\mathrm{hydrolysis}}"
+      },
+      {
+        "key": "t_factor",
+        "latex": "\\mathrm{t}_{\\mathrm{factor}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "org_available_3 - hydrolyzed_3",
+    "latex": "\\mathrm{org}_{\\mathrm{reacted},\\,\\mathrm{3}}=\\mathrm{org}_{\\mathrm{available},\\,\\mathrm{3}}-\\mathrm{hydrolyzed}_{\\mathrm{3}}",
+    "variables": [
+      {
+        "key": "hydrolyzed_3",
+        "latex": "\\mathrm{hydrolyzed}_{\\mathrm{3}}"
+      },
+      {
+        "key": "org_available_3",
+        "latex": "\\mathrm{org}_{\\mathrm{available},\\,\\mathrm{3}}"
+      },
+      {
+        "key": "org_reacted_3",
+        "latex": "\\mathrm{org}_{\\mathrm{reacted},\\,\\mathrm{3}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "nh_available_3 + hydrolyzed_3",
+    "latex": "\\mathrm{nh}_{\\mathrm{reacted},\\,\\mathrm{3}}=\\mathrm{nh}_{\\mathrm{available},\\,\\mathrm{3}}+\\mathrm{hydrolyzed}_{\\mathrm{3}}",
+    "variables": [
+      {
+        "key": "hydrolyzed_3",
+        "latex": "\\mathrm{hydrolyzed}_{\\mathrm{3}}"
+      },
+      {
+        "key": "nh_available_3",
+        "latex": "\\mathrm{nh}_{\\mathrm{available},\\,\\mathrm{3}}"
+      },
+      {
+        "key": "nh_reacted_3",
+        "latex": "\\mathrm{nh}_{\\mathrm{reacted},\\,\\mathrm{3}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "cod_available_3 * (1 - exp(-p_cod_decay * t_factor))",
+    "latex": "\\mathrm{cod}_{\\mathrm{gas},\\,\\mathrm{3}}=\\mathrm{cod}_{\\mathrm{available},\\,\\mathrm{3}}\\cdot \\left(1-e^{-\\mathrm{p}_{\\mathrm{cod},\\,\\mathrm{decay}}\\cdot \\mathrm{t}_{\\mathrm{factor}}}\\right)",
+    "variables": [
+      {
+        "key": "cod_available_3",
+        "latex": "\\mathrm{cod}_{\\mathrm{available},\\,\\mathrm{3}}"
+      },
+      {
+        "key": "cod_gas_3",
+        "latex": "\\mathrm{cod}_{\\mathrm{gas},\\,\\mathrm{3}}"
+      },
+      {
+        "key": "p_cod_decay",
+        "latex": "\\mathrm{p}_{\\mathrm{cod},\\,\\mathrm{decay}}"
+      },
+      {
+        "key": "t_factor",
+        "latex": "\\mathrm{t}_{\\mathrm{factor}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "cod_available_3 - cod_gas_3",
+    "latex": "\\mathrm{cod}_{\\mathrm{reacted},\\,\\mathrm{3}}=\\mathrm{cod}_{\\mathrm{available},\\,\\mathrm{3}}-\\mathrm{cod}_{\\mathrm{gas},\\,\\mathrm{3}}",
+    "variables": [
+      {
+        "key": "cod_available_3",
+        "latex": "\\mathrm{cod}_{\\mathrm{available},\\,\\mathrm{3}}"
+      },
+      {
+        "key": "cod_gas_3",
+        "latex": "\\mathrm{cod}_{\\mathrm{gas},\\,\\mathrm{3}}"
+      },
+      {
+        "key": "cod_reacted_3",
+        "latex": "\\mathrm{cod}_{\\mathrm{reacted},\\,\\mathrm{3}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "1 - exp(-black_q / p_v3)",
+    "latex": "\\mathrm{exchange}_{\\mathrm{3}}=1-e^{\\frac{-\\mathrm{black}_{\\mathrm{q}}}{\\mathrm{p}_{\\mathrm{v3}}}}",
+    "variables": [
+      {
+        "key": "black_q",
+        "latex": "\\mathrm{black}_{\\mathrm{q}}"
+      },
+      {
+        "key": "exchange_3",
+        "latex": "\\mathrm{exchange}_{\\mathrm{3}}"
+      },
+      {
+        "key": "p_v3",
+        "latex": "\\mathrm{p}_{\\mathrm{v3}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "org_reacted_3 * exchange_3",
+    "latex": "\\mathrm{out}_{\\mathrm{org},\\,\\mathrm{3}}=\\mathrm{org}_{\\mathrm{reacted},\\,\\mathrm{3}}\\cdot \\mathrm{exchange}_{\\mathrm{3}}",
+    "variables": [
+      {
+        "key": "exchange_3",
+        "latex": "\\mathrm{exchange}_{\\mathrm{3}}"
+      },
+      {
+        "key": "org_reacted_3",
+        "latex": "\\mathrm{org}_{\\mathrm{reacted},\\,\\mathrm{3}}"
+      },
+      {
+        "key": "out_org_3",
+        "latex": "\\mathrm{out}_{\\mathrm{org},\\,\\mathrm{3}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "nh_reacted_3 * exchange_3",
+    "latex": "\\mathrm{out}_{\\mathrm{nh},\\,\\mathrm{3}}=\\mathrm{nh}_{\\mathrm{reacted},\\,\\mathrm{3}}\\cdot \\mathrm{exchange}_{\\mathrm{3}}",
+    "variables": [
+      {
+        "key": "exchange_3",
+        "latex": "\\mathrm{exchange}_{\\mathrm{3}}"
+      },
+      {
+        "key": "nh_reacted_3",
+        "latex": "\\mathrm{nh}_{\\mathrm{reacted},\\,\\mathrm{3}}"
+      },
+      {
+        "key": "out_nh_3",
+        "latex": "\\mathrm{out}_{\\mathrm{nh},\\,\\mathrm{3}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "cod_reacted_3 * exchange_3",
+    "latex": "\\mathrm{out}_{\\mathrm{cod},\\,\\mathrm{3}}=\\mathrm{cod}_{\\mathrm{reacted},\\,\\mathrm{3}}\\cdot \\mathrm{exchange}_{\\mathrm{3}}",
+    "variables": [
+      {
+        "key": "cod_reacted_3",
+        "latex": "\\mathrm{cod}_{\\mathrm{reacted},\\,\\mathrm{3}}"
+      },
+      {
+        "key": "exchange_3",
+        "latex": "\\mathrm{exchange}_{\\mathrm{3}}"
+      },
+      {
+        "key": "out_cod_3",
+        "latex": "\\mathrm{out}_{\\mathrm{cod},\\,\\mathrm{3}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "org_reacted_3 - out_org_3",
+    "latex": "\\mathrm{tank}_{\\mathrm{org},\\,\\mathrm{3},\\,\\mathrm{new}}=\\mathrm{org}_{\\mathrm{reacted},\\,\\mathrm{3}}-\\mathrm{out}_{\\mathrm{org},\\,\\mathrm{3}}",
+    "variables": [
+      {
+        "key": "org_reacted_3",
+        "latex": "\\mathrm{org}_{\\mathrm{reacted},\\,\\mathrm{3}}"
+      },
+      {
+        "key": "out_org_3",
+        "latex": "\\mathrm{out}_{\\mathrm{org},\\,\\mathrm{3}}"
+      },
+      {
+        "key": "tank_org_3_new",
+        "latex": "\\mathrm{tank}_{\\mathrm{org},\\,\\mathrm{3},\\,\\mathrm{new}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "nh_reacted_3 - out_nh_3",
+    "latex": "\\mathrm{tank}_{\\mathrm{nh},\\,\\mathrm{3},\\,\\mathrm{new}}=\\mathrm{nh}_{\\mathrm{reacted},\\,\\mathrm{3}}-\\mathrm{out}_{\\mathrm{nh},\\,\\mathrm{3}}",
+    "variables": [
+      {
+        "key": "nh_reacted_3",
+        "latex": "\\mathrm{nh}_{\\mathrm{reacted},\\,\\mathrm{3}}"
+      },
+      {
+        "key": "out_nh_3",
+        "latex": "\\mathrm{out}_{\\mathrm{nh},\\,\\mathrm{3}}"
+      },
+      {
+        "key": "tank_nh_3_new",
+        "latex": "\\mathrm{tank}_{\\mathrm{nh},\\,\\mathrm{3},\\,\\mathrm{new}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "cod_reacted_3 - out_cod_3",
+    "latex": "\\mathrm{tank}_{\\mathrm{cod},\\,\\mathrm{3},\\,\\mathrm{new}}=\\mathrm{cod}_{\\mathrm{reacted},\\,\\mathrm{3}}-\\mathrm{out}_{\\mathrm{cod},\\,\\mathrm{3}}",
+    "variables": [
+      {
+        "key": "cod_reacted_3",
+        "latex": "\\mathrm{cod}_{\\mathrm{reacted},\\,\\mathrm{3}}"
+      },
+      {
+        "key": "out_cod_3",
+        "latex": "\\mathrm{out}_{\\mathrm{cod},\\,\\mathrm{3}}"
+      },
+      {
+        "key": "tank_cod_3_new",
+        "latex": "\\mathrm{tank}_{\\mathrm{cod},\\,\\mathrm{3},\\,\\mathrm{new}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "out_org_3 + grey_org",
+    "latex": "M_{\\mathrm{org,in}}=\\mathrm{out}_{\\mathrm{org},\\,\\mathrm{3}}+\\mathrm{grey}_{\\mathrm{org}}",
+    "variables": [
+      {
+        "key": "grey_org",
+        "latex": "\\mathrm{grey}_{\\mathrm{org}}"
+      },
+      {
+        "key": "out_org_3",
+        "latex": "\\mathrm{out}_{\\mathrm{org},\\,\\mathrm{3}}"
+      },
+      {
+        "key": "soil_org_in",
+        "latex": "M_{\\mathrm{org,in}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "out_nh_3 + grey_nh",
+    "latex": "M_{\\mathrm{NH_4,in}}=\\mathrm{out}_{\\mathrm{nh},\\,\\mathrm{3}}+\\mathrm{grey}_{\\mathrm{nh}}",
+    "variables": [
+      {
+        "key": "grey_nh",
+        "latex": "\\mathrm{grey}_{\\mathrm{nh}}"
+      },
+      {
+        "key": "out_nh_3",
+        "latex": "\\mathrm{out}_{\\mathrm{nh},\\,\\mathrm{3}}"
+      },
+      {
+        "key": "soil_nh_in",
+        "latex": "M_{\\mathrm{NH_4,in}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "out_cod_3 + q_l_d * cod_mg_l / 1000 * (1 - p_black_cod_share)",
+    "latex": "\\mathrm{soil}_{\\mathrm{cod},\\,\\mathrm{in}}=\\mathrm{out}_{\\mathrm{cod},\\,\\mathrm{3}}+\\frac{Q\\cdot C_{\\mathrm{COD}}}{1000}\\cdot \\left(1-\\mathrm{p}_{\\mathrm{black},\\,\\mathrm{cod},\\,\\mathrm{share}}\\right)",
+    "variables": [
+      {
+        "key": "cod_mg_l",
+        "latex": "C_{\\mathrm{COD}}"
+      },
+      {
+        "key": "out_cod_3",
+        "latex": "\\mathrm{out}_{\\mathrm{cod},\\,\\mathrm{3}}"
+      },
+      {
+        "key": "p_black_cod_share",
+        "latex": "\\mathrm{p}_{\\mathrm{black},\\,\\mathrm{cod},\\,\\mathrm{share}}"
+      },
+      {
+        "key": "q_l_d",
+        "latex": "Q"
+      },
+      {
+        "key": "soil_cod_in",
+        "latex": "\\mathrm{soil}_{\\mathrm{cod},\\,\\mathrm{in}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "st_sludge + settle_1 + settle_2 + settle_3",
+    "latex": "\\mathrm{sludge}_{\\mathrm{new}}=\\mathrm{st}_{\\mathrm{sludge}}+\\mathrm{settle}_{\\mathrm{1}}+\\mathrm{settle}_{\\mathrm{2}}+\\mathrm{settle}_{\\mathrm{3}}",
+    "variables": [
+      {
+        "key": "settle_1",
+        "latex": "\\mathrm{settle}_{\\mathrm{1}}"
+      },
+      {
+        "key": "settle_2",
+        "latex": "\\mathrm{settle}_{\\mathrm{2}}"
+      },
+      {
+        "key": "settle_3",
+        "latex": "\\mathrm{settle}_{\\mathrm{3}}"
+      },
+      {
+        "key": "sludge_new",
+        "latex": "\\mathrm{sludge}_{\\mathrm{new}}"
+      },
+      {
+        "key": "st_sludge",
+        "latex": "\\mathrm{st}_{\\mathrm{sludge}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "tank_org_1_new+tank_nh_1_new+tank_org_2_new+tank_nh_2_new+tank_org_3_new+tank_nh_3_new",
+    "latex": "\\mathrm{tank}_{\\mathrm{liquid},\\,\\mathrm{n}}=\\mathrm{tank}_{\\mathrm{org},\\,\\mathrm{1},\\,\\mathrm{new}}+\\mathrm{tank}_{\\mathrm{nh},\\,\\mathrm{1},\\,\\mathrm{new}}+\\mathrm{tank}_{\\mathrm{org},\\,\\mathrm{2},\\,\\mathrm{new}}+\\mathrm{tank}_{\\mathrm{nh},\\,\\mathrm{2},\\,\\mathrm{new}}+\\mathrm{tank}_{\\mathrm{org},\\,\\mathrm{3},\\,\\mathrm{new}}+\\mathrm{tank}_{\\mathrm{nh},\\,\\mathrm{3},\\,\\mathrm{new}}",
+    "variables": [
+      {
+        "key": "tank_liquid_n",
+        "latex": "\\mathrm{tank}_{\\mathrm{liquid},\\,\\mathrm{n}}"
+      },
+      {
+        "key": "tank_nh_1_new",
+        "latex": "\\mathrm{tank}_{\\mathrm{nh},\\,\\mathrm{1},\\,\\mathrm{new}}"
+      },
+      {
+        "key": "tank_nh_2_new",
+        "latex": "\\mathrm{tank}_{\\mathrm{nh},\\,\\mathrm{2},\\,\\mathrm{new}}"
+      },
+      {
+        "key": "tank_nh_3_new",
+        "latex": "\\mathrm{tank}_{\\mathrm{nh},\\,\\mathrm{3},\\,\\mathrm{new}}"
+      },
+      {
+        "key": "tank_org_1_new",
+        "latex": "\\mathrm{tank}_{\\mathrm{org},\\,\\mathrm{1},\\,\\mathrm{new}}"
+      },
+      {
+        "key": "tank_org_2_new",
+        "latex": "\\mathrm{tank}_{\\mathrm{org},\\,\\mathrm{2},\\,\\mathrm{new}}"
+      },
+      {
+        "key": "tank_org_3_new",
+        "latex": "\\mathrm{tank}_{\\mathrm{org},\\,\\mathrm{3},\\,\\mathrm{new}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "(q_l_d + extra_water_l_d) / p_area",
+    "latex": "I=\\frac{Q+Q_{\\mathrm{add}}}{A}",
+    "variables": [
+      {
+        "key": "extra_water_l_d",
+        "latex": "Q_{\\mathrm{add}}"
+      },
+      {
+        "key": "p_area",
+        "latex": "A"
+      },
+      {
+        "key": "q_l_d",
+        "latex": "Q"
+      },
+      {
+        "key": "soil_water_mm",
+        "latex": "I"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "(soil_org_in + soil_nh_in) * 1000 / max(q_l_d + extra_water_l_d, 1e-9)",
+    "latex": "\\mathrm{effluent}_{\\mathrm{tn}}=\\frac{\\left(M_{\\mathrm{org,in}}+M_{\\mathrm{NH_4,in}}\\right)\\cdot 1000}{\\max\\left(Q+Q_{\\mathrm{add}},\\,1\\times 10^{-9}\\right)}",
+    "variables": [
+      {
+        "key": "effluent_tn",
+        "latex": "\\mathrm{effluent}_{\\mathrm{tn}}"
+      },
+      {
+        "key": "extra_water_l_d",
+        "latex": "Q_{\\mathrm{add}}"
+      },
+      {
+        "key": "q_l_d",
+        "latex": "Q"
+      },
+      {
+        "key": "soil_nh_in",
+        "latex": "M_{\\mathrm{NH_4,in}}"
+      },
+      {
+        "key": "soil_org_in",
+        "latex": "M_{\\mathrm{org,in}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "st_soil_water + soil_water_mm + rain_mm",
+    "latex": "\\mathrm{water}_{\\mathrm{available}}=W^t+I+P",
+    "variables": [
+      {
+        "key": "rain_mm",
+        "latex": "P"
+      },
+      {
+        "key": "soil_water_mm",
+        "latex": "I"
+      },
+      {
+        "key": "st_soil_water",
+        "latex": "W^t"
+      },
+      {
+        "key": "water_available",
+        "latex": "\\mathrm{water}_{\\mathrm{available}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "clamp(st_root_depth / p_soil_depth, 0, 1)",
+    "latex": "\\mathrm{root}_{\\mathrm{factor}}=\\max\\left(0,\\,\\min\\left(1,\\,\\frac{\\mathrm{st}_{\\mathrm{root},\\,\\mathrm{depth}}}{Z}\\right)\\right)",
+    "variables": [
+      {
+        "key": "p_soil_depth",
+        "latex": "Z"
+      },
+      {
+        "key": "root_factor",
+        "latex": "\\mathrm{root}_{\\mathrm{factor}}"
+      },
+      {
+        "key": "st_root_depth",
+        "latex": "\\mathrm{st}_{\\mathrm{root},\\,\\mathrm{depth}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "pet_mm * st_canopy",
+    "latex": "T_{\\mathrm{pot}}=ET_0\\cdot \\mathrm{st}_{\\mathrm{canopy}}",
+    "variables": [
+      {
+        "key": "pet_mm",
+        "latex": "ET_0"
+      },
+      {
+        "key": "pot_trans",
+        "latex": "T_{\\mathrm{pot}}"
+      },
+      {
+        "key": "st_canopy",
+        "latex": "\\mathrm{st}_{\\mathrm{canopy}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "pet_mm * (1 - st_canopy) * p_evap_fraction",
+    "latex": "E_{\\mathrm{pot}}=ET_0\\cdot \\left(1-\\mathrm{st}_{\\mathrm{canopy}}\\right)\\cdot \\mathrm{p}_{\\mathrm{evap},\\,\\mathrm{fraction}}",
+    "variables": [
+      {
+        "key": "p_evap_fraction",
+        "latex": "\\mathrm{p}_{\\mathrm{evap},\\,\\mathrm{fraction}}"
+      },
+      {
+        "key": "pet_mm",
+        "latex": "ET_0"
+      },
+      {
+        "key": "soil_evap",
+        "latex": "E_{\\mathrm{pot}}"
+      },
+      {
+        "key": "st_canopy",
+        "latex": "\\mathrm{st}_{\\mathrm{canopy}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "clamp(water_available / (p_soil_depth * 1000), p_theta_r, p_theta_s)",
+    "latex": "\\mathrm{theta}_{\\mathrm{before}}=\\max\\left(\\theta_r,\\,\\min\\left(\\theta_s,\\,\\frac{\\mathrm{water}_{\\mathrm{available}}}{Z\\cdot 1000}\\right)\\right)",
+    "variables": [
+      {
+        "key": "p_soil_depth",
+        "latex": "Z"
+      },
+      {
+        "key": "p_theta_r",
+        "latex": "\\theta_r"
+      },
+      {
+        "key": "p_theta_s",
+        "latex": "\\theta_s"
+      },
+      {
+        "key": "theta_before",
+        "latex": "\\mathrm{theta}_{\\mathrm{before}}"
+      },
+      {
+        "key": "water_available",
+        "latex": "\\mathrm{water}_{\\mathrm{available}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "clamp((theta_before-p_theta_r)/(p_theta_s-p_theta_r), 0, 1)",
+    "latex": "S_e=\\max\\left(0,\\,\\min\\left(1,\\,\\frac{\\mathrm{theta}_{\\mathrm{before}}-\\theta_r}{\\theta_s-\\theta_r}\\right)\\right)",
+    "variables": [
+      {
+        "key": "p_theta_r",
+        "latex": "\\theta_r"
+      },
+      {
+        "key": "p_theta_s",
+        "latex": "\\theta_s"
+      },
+      {
+        "key": "se",
+        "latex": "S_e"
+      },
+      {
+        "key": "theta_before",
+        "latex": "\\mathrm{theta}_{\\mathrm{before}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "1 - 1 / p_vg_n",
+    "latex": "m=1-\\frac{1}{n}",
+    "variables": [
+      {
+        "key": "p_vg_n",
+        "latex": "n"
+      },
+      {
+        "key": "vg_m",
+        "latex": "m"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "p_ks * sqrt(se) * (1 - (1 - se ** (1 / vg_m)) ** vg_m) ** 2",
+    "latex": "\\mathrm{conductivity}_{\\mathrm{mm}}=K_s\\cdot \\sqrt{S_e}\\cdot \\left(1-\\left(1-S_e^{\\frac{1}{m}}\\right)^{m}\\right)^{2}",
+    "variables": [
+      {
+        "key": "conductivity_mm",
+        "latex": "\\mathrm{conductivity}_{\\mathrm{mm}}"
+      },
+      {
+        "key": "p_ks",
+        "latex": "K_s"
+      },
+      {
+        "key": "se",
+        "latex": "S_e"
+      },
+      {
+        "key": "vg_m",
+        "latex": "m"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "max(0, min(water_available,p_theta_s*p_soil_depth*1000)-p_theta_wp*p_soil_depth*1000)",
+    "latex": "\\mathrm{water}_{\\mathrm{accessible}}=\\max\\left(0,\\,\\min\\left(\\mathrm{water}_{\\mathrm{available}},\\,\\theta_s\\cdot Z\\cdot 1000\\right)-\\theta_{\\mathrm{WP}}\\cdot Z\\cdot 1000\\right)",
+    "variables": [
+      {
+        "key": "p_soil_depth",
+        "latex": "Z"
+      },
+      {
+        "key": "p_theta_s",
+        "latex": "\\theta_s"
+      },
+      {
+        "key": "p_theta_wp",
+        "latex": "\\theta_{\\mathrm{WP}}"
+      },
+      {
+        "key": "water_accessible",
+        "latex": "\\mathrm{water}_{\\mathrm{accessible}}"
+      },
+      {
+        "key": "water_available",
+        "latex": "\\mathrm{water}_{\\mathrm{available}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "min(water_accessible,soil_evap)",
+    "latex": "E_{\\mathrm{act}}=\\min\\left(\\mathrm{water}_{\\mathrm{accessible}},\\,E_{\\mathrm{pot}}\\right)",
+    "variables": [
+      {
+        "key": "actual_evap",
+        "latex": "E_{\\mathrm{act}}"
+      },
+      {
+        "key": "soil_evap",
+        "latex": "E_{\\mathrm{pot}}"
+      },
+      {
+        "key": "water_accessible",
+        "latex": "\\mathrm{water}_{\\mathrm{accessible}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "min(max(0,water_accessible-actual_evap),pot_trans*root_factor)",
+    "latex": "T_{\\mathrm{act}}=\\min\\left(\\max\\left(0,\\,\\mathrm{water}_{\\mathrm{accessible}}-E_{\\mathrm{act}}\\right),\\,T_{\\mathrm{pot}}\\cdot \\mathrm{root}_{\\mathrm{factor}}\\right)",
+    "variables": [
+      {
+        "key": "actual_evap",
+        "latex": "E_{\\mathrm{act}}"
+      },
+      {
+        "key": "actual_trans",
+        "latex": "T_{\\mathrm{act}}"
+      },
+      {
+        "key": "pot_trans",
+        "latex": "T_{\\mathrm{pot}}"
+      },
+      {
+        "key": "root_factor",
+        "latex": "\\mathrm{root}_{\\mathrm{factor}}"
+      },
+      {
+        "key": "water_accessible",
+        "latex": "\\mathrm{water}_{\\mathrm{accessible}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "water_available-actual_evap-actual_trans",
+    "latex": "\\mathrm{after}_{\\mathrm{et}}=\\mathrm{water}_{\\mathrm{available}}-E_{\\mathrm{act}}-T_{\\mathrm{act}}",
+    "variables": [
+      {
+        "key": "actual_evap",
+        "latex": "E_{\\mathrm{act}}"
+      },
+      {
+        "key": "actual_trans",
+        "latex": "T_{\\mathrm{act}}"
+      },
+      {
+        "key": "after_et",
+        "latex": "\\mathrm{after}_{\\mathrm{et}}"
+      },
+      {
+        "key": "water_available",
+        "latex": "\\mathrm{water}_{\\mathrm{available}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "max(0,after_et-p_theta_s*p_soil_depth*1000)+min(max(0,min(after_et,p_theta_s*p_soil_depth*1000)-p_theta_fc*p_soil_depth*1000),conductivity_mm)",
+    "latex": "D=\\max\\left(0,\\,\\mathrm{after}_{\\mathrm{et}}-\\theta_s\\cdot Z\\cdot 1000\\right)+\\min\\left(\\max\\left(0,\\,\\min\\left(\\mathrm{after}_{\\mathrm{et}},\\,\\theta_s\\cdot Z\\cdot 1000\\right)-\\theta_{\\mathrm{FC}}\\cdot Z\\cdot 1000\\right),\\,\\mathrm{conductivity}_{\\mathrm{mm}}\\right)",
+    "variables": [
+      {
+        "key": "after_et",
+        "latex": "\\mathrm{after}_{\\mathrm{et}}"
+      },
+      {
+        "key": "bottom_drain",
+        "latex": "D"
+      },
+      {
+        "key": "conductivity_mm",
+        "latex": "\\mathrm{conductivity}_{\\mathrm{mm}}"
+      },
+      {
+        "key": "p_soil_depth",
+        "latex": "Z"
+      },
+      {
+        "key": "p_theta_fc",
+        "latex": "\\theta_{\\mathrm{FC}}"
+      },
+      {
+        "key": "p_theta_s",
+        "latex": "\\theta_s"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "after_et-bottom_drain",
+    "latex": "W^{t+1}=\\mathrm{after}_{\\mathrm{et}}-D",
+    "variables": [
+      {
+        "key": "after_et",
+        "latex": "\\mathrm{after}_{\\mathrm{et}}"
+      },
+      {
+        "key": "bottom_drain",
+        "latex": "D"
+      },
+      {
+        "key": "water_new",
+        "latex": "W^{t+1}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "clamp(water_new/(p_theta_s*p_soil_depth*1000),0,1)",
+    "latex": "\\mathrm{wfps}=\\max\\left(0,\\,\\min\\left(1,\\,\\frac{W^{t+1}}{\\theta_s\\cdot Z\\cdot 1000}\\right)\\right)",
+    "variables": [
+      {
+        "key": "p_soil_depth",
+        "latex": "Z"
+      },
+      {
+        "key": "p_theta_s",
+        "latex": "\\theta_s"
+      },
+      {
+        "key": "water_new",
+        "latex": "W^{t+1}"
+      },
+      {
+        "key": "wfps",
+        "latex": "\\mathrm{wfps}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "1 if pot_trans <= 1e-9 else clamp(actual_trans/pot_trans,0,1)",
+    "latex": "\\mathrm{water}_{\\mathrm{stress}}=\\begin{cases}1 & T_{\\mathrm{pot}}\\le 1\\times 10^{-9}\\\\\\max\\left(0,\\,\\min\\left(1,\\,\\frac{T_{\\mathrm{act}}}{T_{\\mathrm{pot}}}\\right)\\right) & \\text{otherwise}\\end{cases}",
+    "variables": [
+      {
+        "key": "actual_trans",
+        "latex": "T_{\\mathrm{act}}"
+      },
+      {
+        "key": "pot_trans",
+        "latex": "T_{\\mathrm{pot}}"
+      },
+      {
+        "key": "water_stress",
+        "latex": "\\mathrm{water}_{\\mathrm{stress}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "st_soil_water+soil_water_mm+rain_mm-actual_evap-actual_trans-bottom_drain-water_new",
+    "latex": "\\mathrm{water}_{\\mathrm{residual}}=W^t+I+P-E_{\\mathrm{act}}-T_{\\mathrm{act}}-D-W^{t+1}",
+    "variables": [
+      {
+        "key": "actual_evap",
+        "latex": "E_{\\mathrm{act}}"
+      },
+      {
+        "key": "actual_trans",
+        "latex": "T_{\\mathrm{act}}"
+      },
+      {
+        "key": "bottom_drain",
+        "latex": "D"
+      },
+      {
+        "key": "rain_mm",
+        "latex": "P"
+      },
+      {
+        "key": "soil_water_mm",
+        "latex": "I"
+      },
+      {
+        "key": "st_soil_water",
+        "latex": "W^t"
+      },
+      {
+        "key": "water_new",
+        "latex": "W^{t+1}"
+      },
+      {
+        "key": "water_residual",
+        "latex": "\\mathrm{water}_{\\mathrm{residual}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "st_soil_org+soil_org_in",
+    "latex": "\\mathrm{org}_{\\mathrm{pool}}=\\mathrm{st}_{\\mathrm{soil},\\,\\mathrm{org}}+M_{\\mathrm{org,in}}",
+    "variables": [
+      {
+        "key": "org_pool",
+        "latex": "\\mathrm{org}_{\\mathrm{pool}}"
+      },
+      {
+        "key": "soil_org_in",
+        "latex": "M_{\\mathrm{org,in}}"
+      },
+      {
+        "key": "st_soil_org",
+        "latex": "\\mathrm{st}_{\\mathrm{soil},\\,\\mathrm{org}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "st_soil_nh+soil_nh_in",
+    "latex": "\\mathrm{nh}_{\\mathrm{pool}}=\\mathrm{st}_{\\mathrm{soil},\\,\\mathrm{nh}}+M_{\\mathrm{NH_4,in}}",
+    "variables": [
+      {
+        "key": "nh_pool",
+        "latex": "\\mathrm{nh}_{\\mathrm{pool}}"
+      },
+      {
+        "key": "soil_nh_in",
+        "latex": "M_{\\mathrm{NH_4,in}}"
+      },
+      {
+        "key": "st_soil_nh",
+        "latex": "\\mathrm{st}_{\\mathrm{soil},\\,\\mathrm{nh}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "st_soil_no",
+    "latex": "\\mathrm{no}_{\\mathrm{pool}}=\\mathrm{st}_{\\mathrm{soil},\\,\\mathrm{no}}",
+    "variables": [
+      {
+        "key": "no_pool",
+        "latex": "\\mathrm{no}_{\\mathrm{pool}}"
+      },
+      {
+        "key": "st_soil_no",
+        "latex": "\\mathrm{st}_{\\mathrm{soil},\\,\\mathrm{no}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "st_soil_cod+soil_cod_in",
+    "latex": "\\mathrm{cod}_{\\mathrm{pool}}=\\mathrm{st}_{\\mathrm{soil},\\,\\mathrm{cod}}+\\mathrm{soil}_{\\mathrm{cod},\\,\\mathrm{in}}",
+    "variables": [
+      {
+        "key": "cod_pool",
+        "latex": "\\mathrm{cod}_{\\mathrm{pool}}"
+      },
+      {
+        "key": "soil_cod_in",
+        "latex": "\\mathrm{soil}_{\\mathrm{cod},\\,\\mathrm{in}}"
+      },
+      {
+        "key": "st_soil_cod",
+        "latex": "\\mathrm{st}_{\\mathrm{soil},\\,\\mathrm{cod}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "clamp(wfps/p_opt_wfps,0,1)",
+    "latex": "\\mathrm{moisture}_{\\mathrm{activity}}=\\max\\left(0,\\,\\min\\left(1,\\,\\frac{\\mathrm{wfps}}{\\mathrm{p}_{\\mathrm{opt},\\,\\mathrm{wfps}}}\\right)\\right)",
+    "variables": [
+      {
+        "key": "moisture_activity",
+        "latex": "\\mathrm{moisture}_{\\mathrm{activity}}"
+      },
+      {
+        "key": "p_opt_wfps",
+        "latex": "\\mathrm{p}_{\\mathrm{opt},\\,\\mathrm{wfps}}"
+      },
+      {
+        "key": "wfps",
+        "latex": "\\mathrm{wfps}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "org_pool*(1-exp(-p_mineral_rate*t_factor*moisture_activity))",
+    "latex": "\\mathrm{mineralization}=\\mathrm{org}_{\\mathrm{pool}}\\cdot \\left(1-e^{-\\mathrm{p}_{\\mathrm{mineral},\\,\\mathrm{rate}}\\cdot \\mathrm{t}_{\\mathrm{factor}}\\cdot \\mathrm{moisture}_{\\mathrm{activity}}}\\right)",
+    "variables": [
+      {
+        "key": "mineralization",
+        "latex": "\\mathrm{mineralization}"
+      },
+      {
+        "key": "moisture_activity",
+        "latex": "\\mathrm{moisture}_{\\mathrm{activity}}"
+      },
+      {
+        "key": "org_pool",
+        "latex": "\\mathrm{org}_{\\mathrm{pool}}"
+      },
+      {
+        "key": "p_mineral_rate",
+        "latex": "\\mathrm{p}_{\\mathrm{mineral},\\,\\mathrm{rate}}"
+      },
+      {
+        "key": "t_factor",
+        "latex": "\\mathrm{t}_{\\mathrm{factor}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "org_pool-mineralization",
+    "latex": "\\mathrm{org}_{\\mathrm{after}}=\\mathrm{org}_{\\mathrm{pool}}-\\mathrm{mineralization}",
+    "variables": [
+      {
+        "key": "mineralization",
+        "latex": "\\mathrm{mineralization}"
+      },
+      {
+        "key": "org_after",
+        "latex": "\\mathrm{org}_{\\mathrm{after}}"
+      },
+      {
+        "key": "org_pool",
+        "latex": "\\mathrm{org}_{\\mathrm{pool}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "nh_pool+mineralization",
+    "latex": "\\mathrm{nh}_{\\mathrm{after}}=\\mathrm{nh}_{\\mathrm{pool}}+\\mathrm{mineralization}",
+    "variables": [
+      {
+        "key": "mineralization",
+        "latex": "\\mathrm{mineralization}"
+      },
+      {
+        "key": "nh_after",
+        "latex": "\\mathrm{nh}_{\\mathrm{after}}"
+      },
+      {
+        "key": "nh_pool",
+        "latex": "\\mathrm{nh}_{\\mathrm{pool}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "cod_pool*(1-exp(-p_resp_rate*t_factor*moisture_activity))",
+    "latex": "\\mathrm{cod}_{\\mathrm{resp}}=\\mathrm{cod}_{\\mathrm{pool}}\\cdot \\left(1-e^{-\\mathrm{p}_{\\mathrm{resp},\\,\\mathrm{rate}}\\cdot \\mathrm{t}_{\\mathrm{factor}}\\cdot \\mathrm{moisture}_{\\mathrm{activity}}}\\right)",
+    "variables": [
+      {
+        "key": "cod_pool",
+        "latex": "\\mathrm{cod}_{\\mathrm{pool}}"
+      },
+      {
+        "key": "cod_resp",
+        "latex": "\\mathrm{cod}_{\\mathrm{resp}}"
+      },
+      {
+        "key": "moisture_activity",
+        "latex": "\\mathrm{moisture}_{\\mathrm{activity}}"
+      },
+      {
+        "key": "p_resp_rate",
+        "latex": "\\mathrm{p}_{\\mathrm{resp},\\,\\mathrm{rate}}"
+      },
+      {
+        "key": "t_factor",
+        "latex": "\\mathrm{t}_{\\mathrm{factor}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "cod_pool-cod_resp",
+    "latex": "\\mathrm{cod}_{\\mathrm{after}}=\\mathrm{cod}_{\\mathrm{pool}}-\\mathrm{cod}_{\\mathrm{resp}}",
+    "variables": [
+      {
+        "key": "cod_after",
+        "latex": "\\mathrm{cod}_{\\mathrm{after}}"
+      },
+      {
+        "key": "cod_pool",
+        "latex": "\\mathrm{cod}_{\\mathrm{pool}}"
+      },
+      {
+        "key": "cod_resp",
+        "latex": "\\mathrm{cod}_{\\mathrm{resp}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "clamp((1-wfps)/(1-p_oxygen_ref),0,1)",
+    "latex": "\\mathrm{oxygen}_{\\mathrm{activity}}=\\max\\left(0,\\,\\min\\left(1,\\,\\frac{1-\\mathrm{wfps}}{1-\\mathrm{p}_{\\mathrm{oxygen},\\,\\mathrm{ref}}}\\right)\\right)",
+    "variables": [
+      {
+        "key": "oxygen_activity",
+        "latex": "\\mathrm{oxygen}_{\\mathrm{activity}}"
+      },
+      {
+        "key": "p_oxygen_ref",
+        "latex": "\\mathrm{p}_{\\mathrm{oxygen},\\,\\mathrm{ref}}"
+      },
+      {
+        "key": "wfps",
+        "latex": "\\mathrm{wfps}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "nh_after*(1-exp(-p_nitr_rate*t_factor*oxygen_activity))",
+    "latex": "\\mathrm{nitrification}=\\mathrm{nh}_{\\mathrm{after}}\\cdot \\left(1-e^{-\\mathrm{p}_{\\mathrm{nitr},\\,\\mathrm{rate}}\\cdot \\mathrm{t}_{\\mathrm{factor}}\\cdot \\mathrm{oxygen}_{\\mathrm{activity}}}\\right)",
+    "variables": [
+      {
+        "key": "nh_after",
+        "latex": "\\mathrm{nh}_{\\mathrm{after}}"
+      },
+      {
+        "key": "nitrification",
+        "latex": "\\mathrm{nitrification}"
+      },
+      {
+        "key": "oxygen_activity",
+        "latex": "\\mathrm{oxygen}_{\\mathrm{activity}}"
+      },
+      {
+        "key": "p_nitr_rate",
+        "latex": "\\mathrm{p}_{\\mathrm{nitr},\\,\\mathrm{rate}}"
+      },
+      {
+        "key": "t_factor",
+        "latex": "\\mathrm{t}_{\\mathrm{factor}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "nitrification*p_nitr_n2o_frac",
+    "latex": "\\mathrm{nitr}_{\\mathrm{n2o}}=\\mathrm{nitrification}\\cdot \\mathrm{p}_{\\mathrm{nitr},\\,\\mathrm{n2o},\\,\\mathrm{frac}}",
+    "variables": [
+      {
+        "key": "nitr_n2o",
+        "latex": "\\mathrm{nitr}_{\\mathrm{n2o}}"
+      },
+      {
+        "key": "nitrification",
+        "latex": "\\mathrm{nitrification}"
+      },
+      {
+        "key": "p_nitr_n2o_frac",
+        "latex": "\\mathrm{p}_{\\mathrm{nitr},\\,\\mathrm{n2o},\\,\\mathrm{frac}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "nh_after-nitrification",
+    "latex": "\\mathrm{nh}_{\\mathrm{nitr}}=\\mathrm{nh}_{\\mathrm{after}}-\\mathrm{nitrification}",
+    "variables": [
+      {
+        "key": "nh_after",
+        "latex": "\\mathrm{nh}_{\\mathrm{after}}"
+      },
+      {
+        "key": "nh_nitr",
+        "latex": "\\mathrm{nh}_{\\mathrm{nitr}}"
+      },
+      {
+        "key": "nitrification",
+        "latex": "\\mathrm{nitrification}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "no_pool+nitrification-nitr_n2o",
+    "latex": "\\mathrm{no}_{\\mathrm{nitr}}=\\mathrm{no}_{\\mathrm{pool}}+\\mathrm{nitrification}-\\mathrm{nitr}_{\\mathrm{n2o}}",
+    "variables": [
+      {
+        "key": "nitr_n2o",
+        "latex": "\\mathrm{nitr}_{\\mathrm{n2o}}"
+      },
+      {
+        "key": "nitrification",
+        "latex": "\\mathrm{nitrification}"
+      },
+      {
+        "key": "no_nitr",
+        "latex": "\\mathrm{no}_{\\mathrm{nitr}}"
+      },
+      {
+        "key": "no_pool",
+        "latex": "\\mathrm{no}_{\\mathrm{pool}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "clamp((wfps-p_denit_threshold)/(1-p_denit_threshold),0,1)",
+    "latex": "\\mathrm{anoxia}=\\max\\left(0,\\,\\min\\left(1,\\,\\frac{\\mathrm{wfps}-\\mathrm{p}_{\\mathrm{denit},\\,\\mathrm{threshold}}}{1-\\mathrm{p}_{\\mathrm{denit},\\,\\mathrm{threshold}}}\\right)\\right)",
+    "variables": [
+      {
+        "key": "anoxia",
+        "latex": "\\mathrm{anoxia}"
+      },
+      {
+        "key": "p_denit_threshold",
+        "latex": "\\mathrm{p}_{\\mathrm{denit},\\,\\mathrm{threshold}}"
+      },
+      {
+        "key": "wfps",
+        "latex": "\\mathrm{wfps}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "cod_after/(p_cod_half+cod_after)",
+    "latex": "\\mathrm{carbon}_{\\mathrm{limit}}=\\frac{\\mathrm{cod}_{\\mathrm{after}}}{\\mathrm{p}_{\\mathrm{cod},\\,\\mathrm{half}}+\\mathrm{cod}_{\\mathrm{after}}}",
+    "variables": [
+      {
+        "key": "carbon_limit",
+        "latex": "\\mathrm{carbon}_{\\mathrm{limit}}"
+      },
+      {
+        "key": "cod_after",
+        "latex": "\\mathrm{cod}_{\\mathrm{after}}"
+      },
+      {
+        "key": "p_cod_half",
+        "latex": "\\mathrm{p}_{\\mathrm{cod},\\,\\mathrm{half}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "min(no_nitr*(1-exp(-p_denit_rate*t_factor*anoxia*carbon_limit)),cod_after/p_cod_per_n)",
+    "latex": "\\mathrm{denitrification}=\\min\\left(\\mathrm{no}_{\\mathrm{nitr}}\\cdot \\left(1-e^{-\\mathrm{p}_{\\mathrm{denit},\\,\\mathrm{rate}}\\cdot \\mathrm{t}_{\\mathrm{factor}}\\cdot \\mathrm{anoxia}\\cdot \\mathrm{carbon}_{\\mathrm{limit}}}\\right),\\,\\frac{\\mathrm{cod}_{\\mathrm{after}}}{\\mathrm{p}_{\\mathrm{cod},\\,\\mathrm{per},\\,\\mathrm{n}}}\\right)",
+    "variables": [
+      {
+        "key": "anoxia",
+        "latex": "\\mathrm{anoxia}"
+      },
+      {
+        "key": "carbon_limit",
+        "latex": "\\mathrm{carbon}_{\\mathrm{limit}}"
+      },
+      {
+        "key": "cod_after",
+        "latex": "\\mathrm{cod}_{\\mathrm{after}}"
+      },
+      {
+        "key": "denitrification",
+        "latex": "\\mathrm{denitrification}"
+      },
+      {
+        "key": "no_nitr",
+        "latex": "\\mathrm{no}_{\\mathrm{nitr}}"
+      },
+      {
+        "key": "p_cod_per_n",
+        "latex": "\\mathrm{p}_{\\mathrm{cod},\\,\\mathrm{per},\\,\\mathrm{n}}"
+      },
+      {
+        "key": "p_denit_rate",
+        "latex": "\\mathrm{p}_{\\mathrm{denit},\\,\\mathrm{rate}}"
+      },
+      {
+        "key": "t_factor",
+        "latex": "\\mathrm{t}_{\\mathrm{factor}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "denitrification*p_denit_n2o_frac",
+    "latex": "\\mathrm{denit}_{\\mathrm{n2o}}=\\mathrm{denitrification}\\cdot \\mathrm{p}_{\\mathrm{denit},\\,\\mathrm{n2o},\\,\\mathrm{frac}}",
+    "variables": [
+      {
+        "key": "denit_n2o",
+        "latex": "\\mathrm{denit}_{\\mathrm{n2o}}"
+      },
+      {
+        "key": "denitrification",
+        "latex": "\\mathrm{denitrification}"
+      },
+      {
+        "key": "p_denit_n2o_frac",
+        "latex": "\\mathrm{p}_{\\mathrm{denit},\\,\\mathrm{n2o},\\,\\mathrm{frac}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "denitrification-denit_n2o",
+    "latex": "\\mathrm{denit}_{\\mathrm{n2}}=\\mathrm{denitrification}-\\mathrm{denit}_{\\mathrm{n2o}}",
+    "variables": [
+      {
+        "key": "denit_n2",
+        "latex": "\\mathrm{denit}_{\\mathrm{n2}}"
+      },
+      {
+        "key": "denit_n2o",
+        "latex": "\\mathrm{denit}_{\\mathrm{n2o}}"
+      },
+      {
+        "key": "denitrification",
+        "latex": "\\mathrm{denitrification}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "cod_after-denitrification*p_cod_per_n",
+    "latex": "\\mathrm{soil}_{\\mathrm{cod},\\,\\mathrm{new}}=\\mathrm{cod}_{\\mathrm{after}}-\\mathrm{denitrification}\\cdot \\mathrm{p}_{\\mathrm{cod},\\,\\mathrm{per},\\,\\mathrm{n}}",
+    "variables": [
+      {
+        "key": "cod_after",
+        "latex": "\\mathrm{cod}_{\\mathrm{after}}"
+      },
+      {
+        "key": "denitrification",
+        "latex": "\\mathrm{denitrification}"
+      },
+      {
+        "key": "p_cod_per_n",
+        "latex": "\\mathrm{p}_{\\mathrm{cod},\\,\\mathrm{per},\\,\\mathrm{n}}"
+      },
+      {
+        "key": "soil_cod_new",
+        "latex": "\\mathrm{soil}_{\\mathrm{cod},\\,\\mathrm{new}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "nh_nitr*(1-exp(-p_vol_rate*t_factor))",
+    "latex": "\\mathrm{nh3}_{\\mathrm{loss}}=\\mathrm{nh}_{\\mathrm{nitr}}\\cdot \\left(1-e^{-\\mathrm{p}_{\\mathrm{vol},\\,\\mathrm{rate}}\\cdot \\mathrm{t}_{\\mathrm{factor}}}\\right)",
+    "variables": [
+      {
+        "key": "nh3_loss",
+        "latex": "\\mathrm{nh3}_{\\mathrm{loss}}"
+      },
+      {
+        "key": "nh_nitr",
+        "latex": "\\mathrm{nh}_{\\mathrm{nitr}}"
+      },
+      {
+        "key": "p_vol_rate",
+        "latex": "\\mathrm{p}_{\\mathrm{vol},\\,\\mathrm{rate}}"
+      },
+      {
+        "key": "t_factor",
+        "latex": "\\mathrm{t}_{\\mathrm{factor}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "nh_nitr-nh3_loss",
+    "latex": "\\mathrm{nh}_{\\mathrm{available}}=\\mathrm{nh}_{\\mathrm{nitr}}-\\mathrm{nh3}_{\\mathrm{loss}}",
+    "variables": [
+      {
+        "key": "nh3_loss",
+        "latex": "\\mathrm{nh3}_{\\mathrm{loss}}"
+      },
+      {
+        "key": "nh_available",
+        "latex": "\\mathrm{nh}_{\\mathrm{available}}"
+      },
+      {
+        "key": "nh_nitr",
+        "latex": "\\mathrm{nh}_{\\mathrm{nitr}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "no_nitr-denitrification",
+    "latex": "\\mathrm{no}_{\\mathrm{available}}=\\mathrm{no}_{\\mathrm{nitr}}-\\mathrm{denitrification}",
+    "variables": [
+      {
+        "key": "denitrification",
+        "latex": "\\mathrm{denitrification}"
+      },
+      {
+        "key": "no_available",
+        "latex": "\\mathrm{no}_{\\mathrm{available}}"
+      },
+      {
+        "key": "no_nitr",
+        "latex": "\\mathrm{no}_{\\mathrm{nitr}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "nitr_n2o+denitrification+nh3_loss",
+    "latex": "\\mathrm{gas}_{\\mathrm{day}}=\\mathrm{nitr}_{\\mathrm{n2o}}+\\mathrm{denitrification}+\\mathrm{nh3}_{\\mathrm{loss}}",
+    "variables": [
+      {
+        "key": "denitrification",
+        "latex": "\\mathrm{denitrification}"
+      },
+      {
+        "key": "gas_day",
+        "latex": "\\mathrm{gas}_{\\mathrm{day}}"
+      },
+      {
+        "key": "nh3_loss",
+        "latex": "\\mathrm{nh3}_{\\mathrm{loss}}"
+      },
+      {
+        "key": "nitr_n2o",
+        "latex": "\\mathrm{nitr}_{\\mathrm{n2o}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "max(0,temperature_c-p_tbase) if day>=p_sowing_day else 0",
+    "latex": "\\mathrm{degree}_{\\mathrm{days}}=\\begin{cases}\\max\\left(0,\\,T-\\mathrm{p}_{\\mathrm{tbase}}\\right) & d\\ge \\mathrm{p}_{\\mathrm{sowing},\\,\\mathrm{day}}\\\\0 & \\text{otherwise}\\end{cases}",
+    "variables": [
+      {
+        "key": "day",
+        "latex": "d"
+      },
+      {
+        "key": "degree_days",
+        "latex": "\\mathrm{degree}_{\\mathrm{days}}"
+      },
+      {
+        "key": "p_sowing_day",
+        "latex": "\\mathrm{p}_{\\mathrm{sowing},\\,\\mathrm{day}}"
+      },
+      {
+        "key": "p_tbase",
+        "latex": "\\mathrm{p}_{\\mathrm{tbase}}"
+      },
+      {
+        "key": "temperature_c",
+        "latex": "T"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "st_gdd+degree_days",
+    "latex": "\\mathrm{gdd}_{\\mathrm{new}}=\\mathrm{st}_{\\mathrm{gdd}}+\\mathrm{degree}_{\\mathrm{days}}",
+    "variables": [
+      {
+        "key": "degree_days",
+        "latex": "\\mathrm{degree}_{\\mathrm{days}}"
+      },
+      {
+        "key": "gdd_new",
+        "latex": "\\mathrm{gdd}_{\\mathrm{new}}"
+      },
+      {
+        "key": "st_gdd",
+        "latex": "\\mathrm{st}_{\\mathrm{gdd}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "clamp(gdd_new/p_gdd_maturity,0,1)",
+    "latex": "\\mathrm{growth}_{\\mathrm{phase}}=\\max\\left(0,\\,\\min\\left(1,\\,\\frac{\\mathrm{gdd}_{\\mathrm{new}}}{\\mathrm{p}_{\\mathrm{gdd},\\,\\mathrm{maturity}}}\\right)\\right)",
+    "variables": [
+      {
+        "key": "gdd_new",
+        "latex": "\\mathrm{gdd}_{\\mathrm{new}}"
+      },
+      {
+        "key": "growth_phase",
+        "latex": "\\mathrm{growth}_{\\mathrm{phase}}"
+      },
+      {
+        "key": "p_gdd_maturity",
+        "latex": "\\mathrm{p}_{\\mathrm{gdd},\\,\\mathrm{maturity}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "1 if day>=p_sowing_day and gdd_new<p_gdd_maturity else 0",
+    "latex": "\\mathrm{season}_{\\mathrm{activity}}=\\begin{cases}1 & \\left(d\\ge \\mathrm{p}_{\\mathrm{sowing},\\,\\mathrm{day}}\\right)\\land \\left(\\mathrm{gdd}_{\\mathrm{new}}<\\mathrm{p}_{\\mathrm{gdd},\\,\\mathrm{maturity}}\\right)\\\\0 & \\text{otherwise}\\end{cases}",
+    "variables": [
+      {
+        "key": "day",
+        "latex": "d"
+      },
+      {
+        "key": "gdd_new",
+        "latex": "\\mathrm{gdd}_{\\mathrm{new}}"
+      },
+      {
+        "key": "p_gdd_maturity",
+        "latex": "\\mathrm{p}_{\\mathrm{gdd},\\,\\mathrm{maturity}}"
+      },
+      {
+        "key": "p_sowing_day",
+        "latex": "\\mathrm{p}_{\\mathrm{sowing},\\,\\mathrm{day}}"
+      },
+      {
+        "key": "season_activity",
+        "latex": "\\mathrm{season}_{\\mathrm{activity}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "clamp(p_root_initial+p_root_rate*gdd_new,p_root_initial,p_root_max)",
+    "latex": "\\mathrm{root}_{\\mathrm{new}}=\\max\\left(\\mathrm{p}_{\\mathrm{root},\\,\\mathrm{initial}},\\,\\min\\left(\\mathrm{p}_{\\mathrm{root},\\,\\mathrm{max}},\\,\\mathrm{p}_{\\mathrm{root},\\,\\mathrm{initial}}+\\mathrm{p}_{\\mathrm{root},\\,\\mathrm{rate}}\\cdot \\mathrm{gdd}_{\\mathrm{new}}\\right)\\right)",
+    "variables": [
+      {
+        "key": "gdd_new",
+        "latex": "\\mathrm{gdd}_{\\mathrm{new}}"
+      },
+      {
+        "key": "p_root_initial",
+        "latex": "\\mathrm{p}_{\\mathrm{root},\\,\\mathrm{initial}}"
+      },
+      {
+        "key": "p_root_max",
+        "latex": "\\mathrm{p}_{\\mathrm{root},\\,\\mathrm{max}}"
+      },
+      {
+        "key": "p_root_rate",
+        "latex": "\\mathrm{p}_{\\mathrm{root},\\,\\mathrm{rate}}"
+      },
+      {
+        "key": "root_new",
+        "latex": "\\mathrm{root}_{\\mathrm{new}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "clamp(p_max_canopy*sin(pi*growth_phase),p_min_canopy,p_max_canopy)",
+    "latex": "\\mathrm{canopy}_{\\mathrm{new}}=\\max\\left(\\mathrm{p}_{\\mathrm{min},\\,\\mathrm{canopy}},\\,\\min\\left(\\mathrm{p}_{\\mathrm{max},\\,\\mathrm{canopy}},\\,\\mathrm{p}_{\\mathrm{max},\\,\\mathrm{canopy}}\\cdot \\sin\\left(\\pi\\cdot \\mathrm{growth}_{\\mathrm{phase}}\\right)\\right)\\right)",
+    "variables": [
+      {
+        "key": "canopy_new",
+        "latex": "\\mathrm{canopy}_{\\mathrm{new}}"
+      },
+      {
+        "key": "growth_phase",
+        "latex": "\\mathrm{growth}_{\\mathrm{phase}}"
+      },
+      {
+        "key": "p_max_canopy",
+        "latex": "\\mathrm{p}_{\\mathrm{max},\\,\\mathrm{canopy}}"
+      },
+      {
+        "key": "p_min_canopy",
+        "latex": "\\mathrm{p}_{\\mathrm{min},\\,\\mathrm{canopy}}"
+      },
+      {
+        "key": "pi",
+        "latex": "\\pi"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "solar_mj_m2_d*p_rue*canopy_new*p_area*water_stress*season_activity",
+    "latex": "\\mathrm{growth}_{\\mathrm{potential}}=\\mathrm{solar}_{\\mathrm{mj},\\,\\mathrm{m2},\\,\\mathrm{d}}\\cdot \\mathrm{p}_{\\mathrm{rue}}\\cdot \\mathrm{canopy}_{\\mathrm{new}}\\cdot A\\cdot \\mathrm{water}_{\\mathrm{stress}}\\cdot \\mathrm{season}_{\\mathrm{activity}}",
+    "variables": [
+      {
+        "key": "canopy_new",
+        "latex": "\\mathrm{canopy}_{\\mathrm{new}}"
+      },
+      {
+        "key": "growth_potential",
+        "latex": "\\mathrm{growth}_{\\mathrm{potential}}"
+      },
+      {
+        "key": "p_area",
+        "latex": "A"
+      },
+      {
+        "key": "p_rue",
+        "latex": "\\mathrm{p}_{\\mathrm{rue}}"
+      },
+      {
+        "key": "season_activity",
+        "latex": "\\mathrm{season}_{\\mathrm{activity}}"
+      },
+      {
+        "key": "solar_mj_m2_d",
+        "latex": "\\mathrm{solar}_{\\mathrm{mj},\\,\\mathrm{m2},\\,\\mathrm{d}}"
+      },
+      {
+        "key": "water_stress",
+        "latex": "\\mathrm{water}_{\\mathrm{stress}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "growth_potential*p_plant_n_frac",
+    "latex": "\\mathrm{n}_{\\mathrm{demand}}=\\mathrm{growth}_{\\mathrm{potential}}\\cdot \\mathrm{p}_{\\mathrm{plant},\\,\\mathrm{n},\\,\\mathrm{frac}}",
+    "variables": [
+      {
+        "key": "growth_potential",
+        "latex": "\\mathrm{growth}_{\\mathrm{potential}}"
+      },
+      {
+        "key": "n_demand",
+        "latex": "\\mathrm{n}_{\\mathrm{demand}}"
+      },
+      {
+        "key": "p_plant_n_frac",
+        "latex": "\\mathrm{p}_{\\mathrm{plant},\\,\\mathrm{n},\\,\\mathrm{frac}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "clamp(root_new/p_soil_depth,0,1)",
+    "latex": "\\mathrm{root}_{\\mathrm{access}}=\\max\\left(0,\\,\\min\\left(1,\\,\\frac{\\mathrm{root}_{\\mathrm{new}}}{Z}\\right)\\right)",
+    "variables": [
+      {
+        "key": "p_soil_depth",
+        "latex": "Z"
+      },
+      {
+        "key": "root_access",
+        "latex": "\\mathrm{root}_{\\mathrm{access}}"
+      },
+      {
+        "key": "root_new",
+        "latex": "\\mathrm{root}_{\\mathrm{new}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "(nh_available+no_available)*p_root_access_coeff*root_access",
+    "latex": "\\mathrm{n}_{\\mathrm{supply}}=\\left(\\mathrm{nh}_{\\mathrm{available}}+\\mathrm{no}_{\\mathrm{available}}\\right)\\cdot \\mathrm{p}_{\\mathrm{root},\\,\\mathrm{access},\\,\\mathrm{coeff}}\\cdot \\mathrm{root}_{\\mathrm{access}}",
+    "variables": [
+      {
+        "key": "n_supply",
+        "latex": "\\mathrm{n}_{\\mathrm{supply}}"
+      },
+      {
+        "key": "nh_available",
+        "latex": "\\mathrm{nh}_{\\mathrm{available}}"
+      },
+      {
+        "key": "no_available",
+        "latex": "\\mathrm{no}_{\\mathrm{available}}"
+      },
+      {
+        "key": "p_root_access_coeff",
+        "latex": "\\mathrm{p}_{\\mathrm{root},\\,\\mathrm{access},\\,\\mathrm{coeff}}"
+      },
+      {
+        "key": "root_access",
+        "latex": "\\mathrm{root}_{\\mathrm{access}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "min(n_demand,n_supply,nh_available+no_available)",
+    "latex": "\\mathrm{crop}_{\\mathrm{uptake}}=\\min\\left(\\mathrm{n}_{\\mathrm{demand}},\\,\\mathrm{n}_{\\mathrm{supply}},\\,\\mathrm{nh}_{\\mathrm{available}}+\\mathrm{no}_{\\mathrm{available}}\\right)",
+    "variables": [
+      {
+        "key": "crop_uptake",
+        "latex": "\\mathrm{crop}_{\\mathrm{uptake}}"
+      },
+      {
+        "key": "n_demand",
+        "latex": "\\mathrm{n}_{\\mathrm{demand}}"
+      },
+      {
+        "key": "n_supply",
+        "latex": "\\mathrm{n}_{\\mathrm{supply}}"
+      },
+      {
+        "key": "nh_available",
+        "latex": "\\mathrm{nh}_{\\mathrm{available}}"
+      },
+      {
+        "key": "no_available",
+        "latex": "\\mathrm{no}_{\\mathrm{available}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "crop_uptake*no_available/max(nh_available+no_available,1e-9)",
+    "latex": "\\mathrm{uptake}_{\\mathrm{no}}=\\frac{\\mathrm{crop}_{\\mathrm{uptake}}\\cdot \\mathrm{no}_{\\mathrm{available}}}{\\max\\left(\\mathrm{nh}_{\\mathrm{available}}+\\mathrm{no}_{\\mathrm{available}},\\,1\\times 10^{-9}\\right)}",
+    "variables": [
+      {
+        "key": "crop_uptake",
+        "latex": "\\mathrm{crop}_{\\mathrm{uptake}}"
+      },
+      {
+        "key": "nh_available",
+        "latex": "\\mathrm{nh}_{\\mathrm{available}}"
+      },
+      {
+        "key": "no_available",
+        "latex": "\\mathrm{no}_{\\mathrm{available}}"
+      },
+      {
+        "key": "uptake_no",
+        "latex": "\\mathrm{uptake}_{\\mathrm{no}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "crop_uptake-uptake_no",
+    "latex": "\\mathrm{uptake}_{\\mathrm{nh}}=\\mathrm{crop}_{\\mathrm{uptake}}-\\mathrm{uptake}_{\\mathrm{no}}",
+    "variables": [
+      {
+        "key": "crop_uptake",
+        "latex": "\\mathrm{crop}_{\\mathrm{uptake}}"
+      },
+      {
+        "key": "uptake_nh",
+        "latex": "\\mathrm{uptake}_{\\mathrm{nh}}"
+      },
+      {
+        "key": "uptake_no",
+        "latex": "\\mathrm{uptake}_{\\mathrm{no}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "growth_potential*min(1,crop_uptake/max(n_demand,1e-9))",
+    "latex": "\\mathrm{growth}_{\\mathrm{actual}}=\\mathrm{growth}_{\\mathrm{potential}}\\cdot \\min\\left(1,\\,\\frac{\\mathrm{crop}_{\\mathrm{uptake}}}{\\max\\left(\\mathrm{n}_{\\mathrm{demand}},\\,1\\times 10^{-9}\\right)}\\right)",
+    "variables": [
+      {
+        "key": "crop_uptake",
+        "latex": "\\mathrm{crop}_{\\mathrm{uptake}}"
+      },
+      {
+        "key": "growth_actual",
+        "latex": "\\mathrm{growth}_{\\mathrm{actual}}"
+      },
+      {
+        "key": "growth_potential",
+        "latex": "\\mathrm{growth}_{\\mathrm{potential}}"
+      },
+      {
+        "key": "n_demand",
+        "latex": "\\mathrm{n}_{\\mathrm{demand}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "st_biomass+growth_actual",
+    "latex": "\\mathrm{biomass}_{\\mathrm{new}}=\\mathrm{st}_{\\mathrm{biomass}}+\\mathrm{growth}_{\\mathrm{actual}}",
+    "variables": [
+      {
+        "key": "biomass_new",
+        "latex": "\\mathrm{biomass}_{\\mathrm{new}}"
+      },
+      {
+        "key": "growth_actual",
+        "latex": "\\mathrm{growth}_{\\mathrm{actual}}"
+      },
+      {
+        "key": "st_biomass",
+        "latex": "\\mathrm{st}_{\\mathrm{biomass}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "0 if n_demand<=1e-9 else 1-crop_uptake/n_demand",
+    "latex": "\\mathrm{n}_{\\mathrm{stress}}=\\begin{cases}0 & \\mathrm{n}_{\\mathrm{demand}}\\le 1\\times 10^{-9}\\\\1-\\frac{\\mathrm{crop}_{\\mathrm{uptake}}}{\\mathrm{n}_{\\mathrm{demand}}} & \\text{otherwise}\\end{cases}",
+    "variables": [
+      {
+        "key": "crop_uptake",
+        "latex": "\\mathrm{crop}_{\\mathrm{uptake}}"
+      },
+      {
+        "key": "n_demand",
+        "latex": "\\mathrm{n}_{\\mathrm{demand}}"
+      },
+      {
+        "key": "n_stress",
+        "latex": "\\mathrm{n}_{\\mathrm{stress}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "1-exp(-bottom_drain/max(water_new,1e-9))",
+    "latex": "\\mathrm{wash}_{\\mathrm{fraction}}=1-e^{\\frac{-D}{\\max\\left(W^{t+1},\\,1\\times 10^{-9}\\right)}}",
+    "variables": [
+      {
+        "key": "bottom_drain",
+        "latex": "D"
+      },
+      {
+        "key": "wash_fraction",
+        "latex": "\\mathrm{wash}_{\\mathrm{fraction}}"
+      },
+      {
+        "key": "water_new",
+        "latex": "W^{t+1}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "(no_available-uptake_no)*wash_fraction",
+    "latex": "\\mathrm{leach}_{\\mathrm{no}}=\\left(\\mathrm{no}_{\\mathrm{available}}-\\mathrm{uptake}_{\\mathrm{no}}\\right)\\cdot \\mathrm{wash}_{\\mathrm{fraction}}",
+    "variables": [
+      {
+        "key": "leach_no",
+        "latex": "\\mathrm{leach}_{\\mathrm{no}}"
+      },
+      {
+        "key": "no_available",
+        "latex": "\\mathrm{no}_{\\mathrm{available}}"
+      },
+      {
+        "key": "uptake_no",
+        "latex": "\\mathrm{uptake}_{\\mathrm{no}}"
+      },
+      {
+        "key": "wash_fraction",
+        "latex": "\\mathrm{wash}_{\\mathrm{fraction}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "(nh_available-uptake_nh)*wash_fraction*p_nh_mobile",
+    "latex": "\\mathrm{leach}_{\\mathrm{nh}}=\\left(\\mathrm{nh}_{\\mathrm{available}}-\\mathrm{uptake}_{\\mathrm{nh}}\\right)\\cdot \\mathrm{wash}_{\\mathrm{fraction}}\\cdot \\mathrm{p}_{\\mathrm{nh},\\,\\mathrm{mobile}}",
+    "variables": [
+      {
+        "key": "leach_nh",
+        "latex": "\\mathrm{leach}_{\\mathrm{nh}}"
+      },
+      {
+        "key": "nh_available",
+        "latex": "\\mathrm{nh}_{\\mathrm{available}}"
+      },
+      {
+        "key": "p_nh_mobile",
+        "latex": "\\mathrm{p}_{\\mathrm{nh},\\,\\mathrm{mobile}}"
+      },
+      {
+        "key": "uptake_nh",
+        "latex": "\\mathrm{uptake}_{\\mathrm{nh}}"
+      },
+      {
+        "key": "wash_fraction",
+        "latex": "\\mathrm{wash}_{\\mathrm{fraction}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "leach_no+leach_nh",
+    "latex": "\\mathrm{leach}_{\\mathrm{day}}=\\mathrm{leach}_{\\mathrm{no}}+\\mathrm{leach}_{\\mathrm{nh}}",
+    "variables": [
+      {
+        "key": "leach_day",
+        "latex": "\\mathrm{leach}_{\\mathrm{day}}"
+      },
+      {
+        "key": "leach_nh",
+        "latex": "\\mathrm{leach}_{\\mathrm{nh}}"
+      },
+      {
+        "key": "leach_no",
+        "latex": "\\mathrm{leach}_{\\mathrm{no}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "no_available-uptake_no-leach_no",
+    "latex": "\\mathrm{soil}_{\\mathrm{no},\\,\\mathrm{new}}=\\mathrm{no}_{\\mathrm{available}}-\\mathrm{uptake}_{\\mathrm{no}}-\\mathrm{leach}_{\\mathrm{no}}",
+    "variables": [
+      {
+        "key": "leach_no",
+        "latex": "\\mathrm{leach}_{\\mathrm{no}}"
+      },
+      {
+        "key": "no_available",
+        "latex": "\\mathrm{no}_{\\mathrm{available}}"
+      },
+      {
+        "key": "soil_no_new",
+        "latex": "\\mathrm{soil}_{\\mathrm{no},\\,\\mathrm{new}}"
+      },
+      {
+        "key": "uptake_no",
+        "latex": "\\mathrm{uptake}_{\\mathrm{no}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "nh_available-uptake_nh-leach_nh",
+    "latex": "\\mathrm{soil}_{\\mathrm{nh},\\,\\mathrm{new}}=\\mathrm{nh}_{\\mathrm{available}}-\\mathrm{uptake}_{\\mathrm{nh}}-\\mathrm{leach}_{\\mathrm{nh}}",
+    "variables": [
+      {
+        "key": "leach_nh",
+        "latex": "\\mathrm{leach}_{\\mathrm{nh}}"
+      },
+      {
+        "key": "nh_available",
+        "latex": "\\mathrm{nh}_{\\mathrm{available}}"
+      },
+      {
+        "key": "soil_nh_new",
+        "latex": "\\mathrm{soil}_{\\mathrm{nh},\\,\\mathrm{new}}"
+      },
+      {
+        "key": "uptake_nh",
+        "latex": "\\mathrm{uptake}_{\\mathrm{nh}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "org_after",
+    "latex": "\\mathrm{soil}_{\\mathrm{org},\\,\\mathrm{new}}=\\mathrm{org}_{\\mathrm{after}}",
+    "variables": [
+      {
+        "key": "org_after",
+        "latex": "\\mathrm{org}_{\\mathrm{after}}"
+      },
+      {
+        "key": "soil_org_new",
+        "latex": "\\mathrm{soil}_{\\mathrm{org},\\,\\mathrm{new}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "tank_liquid_n+sludge_new+soil_org_new+soil_nh_new+soil_no_new",
+    "latex": "\\mathrm{stock}_{\\mathrm{new}}=\\mathrm{tank}_{\\mathrm{liquid},\\,\\mathrm{n}}+\\mathrm{sludge}_{\\mathrm{new}}+\\mathrm{soil}_{\\mathrm{org},\\,\\mathrm{new}}+\\mathrm{soil}_{\\mathrm{nh},\\,\\mathrm{new}}+\\mathrm{soil}_{\\mathrm{no},\\,\\mathrm{new}}",
+    "variables": [
+      {
+        "key": "sludge_new",
+        "latex": "\\mathrm{sludge}_{\\mathrm{new}}"
+      },
+      {
+        "key": "soil_nh_new",
+        "latex": "\\mathrm{soil}_{\\mathrm{nh},\\,\\mathrm{new}}"
+      },
+      {
+        "key": "soil_no_new",
+        "latex": "\\mathrm{soil}_{\\mathrm{no},\\,\\mathrm{new}}"
+      },
+      {
+        "key": "soil_org_new",
+        "latex": "\\mathrm{soil}_{\\mathrm{org},\\,\\mathrm{new}}"
+      },
+      {
+        "key": "stock_new",
+        "latex": "\\mathrm{stock}_{\\mathrm{new}}"
+      },
+      {
+        "key": "tank_liquid_n",
+        "latex": "\\mathrm{tank}_{\\mathrm{liquid},\\,\\mathrm{n}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "st_cum_input+feed_n",
+    "latex": "\\mathrm{cum}_{\\mathrm{input}}=\\mathrm{st}_{\\mathrm{cum},\\,\\mathrm{input}}+\\mathrm{feed}_{\\mathrm{n}}",
+    "variables": [
+      {
+        "key": "cum_input",
+        "latex": "\\mathrm{cum}_{\\mathrm{input}}"
+      },
+      {
+        "key": "feed_n",
+        "latex": "\\mathrm{feed}_{\\mathrm{n}}"
+      },
+      {
+        "key": "st_cum_input",
+        "latex": "\\mathrm{st}_{\\mathrm{cum},\\,\\mathrm{input}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "st_cum_crop+crop_uptake",
+    "latex": "\\mathrm{cum}_{\\mathrm{crop}}=\\mathrm{st}_{\\mathrm{cum},\\,\\mathrm{crop}}+\\mathrm{crop}_{\\mathrm{uptake}}",
+    "variables": [
+      {
+        "key": "crop_uptake",
+        "latex": "\\mathrm{crop}_{\\mathrm{uptake}}"
+      },
+      {
+        "key": "cum_crop",
+        "latex": "\\mathrm{cum}_{\\mathrm{crop}}"
+      },
+      {
+        "key": "st_cum_crop",
+        "latex": "\\mathrm{st}_{\\mathrm{cum},\\,\\mathrm{crop}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "st_cum_gas+gas_day",
+    "latex": "\\mathrm{cum}_{\\mathrm{gas}}=\\mathrm{st}_{\\mathrm{cum},\\,\\mathrm{gas}}+\\mathrm{gas}_{\\mathrm{day}}",
+    "variables": [
+      {
+        "key": "cum_gas",
+        "latex": "\\mathrm{cum}_{\\mathrm{gas}}"
+      },
+      {
+        "key": "gas_day",
+        "latex": "\\mathrm{gas}_{\\mathrm{day}}"
+      },
+      {
+        "key": "st_cum_gas",
+        "latex": "\\mathrm{st}_{\\mathrm{cum},\\,\\mathrm{gas}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "st_cum_leach+leach_day",
+    "latex": "\\mathrm{cum}_{\\mathrm{leach}}=\\mathrm{st}_{\\mathrm{cum},\\,\\mathrm{leach}}+\\mathrm{leach}_{\\mathrm{day}}",
+    "variables": [
+      {
+        "key": "cum_leach",
+        "latex": "\\mathrm{cum}_{\\mathrm{leach}}"
+      },
+      {
+        "key": "leach_day",
+        "latex": "\\mathrm{leach}_{\\mathrm{day}}"
+      },
+      {
+        "key": "st_cum_leach",
+        "latex": "\\mathrm{st}_{\\mathrm{cum},\\,\\mathrm{leach}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "initial_n+cum_input-stock_new-cum_crop-cum_gas-cum_leach",
+    "latex": "\\mathrm{n}_{\\mathrm{residual}}=\\mathrm{initial}_{\\mathrm{n}}+\\mathrm{cum}_{\\mathrm{input}}-\\mathrm{stock}_{\\mathrm{new}}-\\mathrm{cum}_{\\mathrm{crop}}-\\mathrm{cum}_{\\mathrm{gas}}-\\mathrm{cum}_{\\mathrm{leach}}",
+    "variables": [
+      {
+        "key": "cum_crop",
+        "latex": "\\mathrm{cum}_{\\mathrm{crop}}"
+      },
+      {
+        "key": "cum_gas",
+        "latex": "\\mathrm{cum}_{\\mathrm{gas}}"
+      },
+      {
+        "key": "cum_input",
+        "latex": "\\mathrm{cum}_{\\mathrm{input}}"
+      },
+      {
+        "key": "cum_leach",
+        "latex": "\\mathrm{cum}_{\\mathrm{leach}}"
+      },
+      {
+        "key": "initial_n",
+        "latex": "\\mathrm{initial}_{\\mathrm{n}}"
+      },
+      {
+        "key": "n_residual",
+        "latex": "\\mathrm{n}_{\\mathrm{residual}}"
+      },
+      {
+        "key": "stock_new",
+        "latex": "\\mathrm{stock}_{\\mathrm{new}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "M_N=Q\u00b7C_TN/1000",
+    "latex": "M_N=\\frac{Q C_{\\mathrm{TN}}}{1000}",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "\u0394M_h=M_org\u00b7(1\u2212exp(\u2212k_h\u00b7fT))",
+    "latex": "\\Delta M_h=M_{\\mathrm{org}}\\left(1-e^{-k_h f_T}\\right)",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "f_Q = 1 \u2212 exp(\u2212Q_blackwater / V)",
+    "latex": "f_Q=1-e^{-Q_{\\mathrm{blackwater}}/V}",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "M_new=M_reacted\u2212M_out",
+    "latex": "M^{t+1}=M_{\\mathrm{reacted}}-M_{\\mathrm{out}}",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "W_new=W_old+Q/A+P\u2212E\u2212T\u2212D",
+    "latex": "W^{t+1}=W^t+\\frac{Q}{A}+P-E-T-D",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "Se=(\u03b8\u2212\u03b8r)/(\u03b8s\u2212\u03b8r)",
+    "latex": "S_e=\\frac{\\theta-\\theta_r}{\\theta_s-\\theta_r}",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "K=Ks\u00b7Se^0.5\u00b7[1\u2212(1\u2212Se^(1/m))^m]^2",
+    "latex": "K=K_s S_e^{1/2}\\left[1-\\left(1-S_e^{1/m}\\right)^m\\right]^2",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "f_flush=1\u2212exp(\u2212D/W_new)",
+    "latex": "f_{\\mathrm{flush}}=1-e^{-D/W^{t+1}}",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "\u0394N_min=N_org\u00b7(1\u2212exp(\u2212k_min\u00b7fT\u00b7fW))",
+    "latex": "\\Delta N_{\\mathrm{min}}=N_{\\mathrm{org}}\\left(1-e^{-k_{\\mathrm{min}} f_T f_W}\\right)",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "\u0394N_nit=N_NH4\u00b7(1\u2212exp(\u2212k_nit\u00b7fT\u00b7fO2))",
+    "latex": "\\Delta N_{\\mathrm{nit}}=N_{\\mathrm{NH}_4}\\left(1-e^{-k_{\\mathrm{nit}} f_T f_{O_2}}\\right)",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "\u0394N_den=min(N_NO3\u00b7(1\u2212exp(\u2212k_den\u00b7fT\u00b7fAn\u00b7fC)),COD/r_CN)",
+    "latex": "\\Delta N_{\\mathrm{den}}=\\min\\left(N_{\\mathrm{NO}_3}\\left(1-e^{-k_{\\mathrm{den}} f_T f_{\\mathrm{An}} f_C}\\right),\\frac{\\mathrm{COD}}{r_{\\mathrm{CN}}}\\right)",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "N_gas=N_N2O,nit+N_den+N_NH3",
+    "latex": "N_{\\mathrm{gas}}=N_{\\mathrm{N_2O,nit}}+N_{\\mathrm{den}}+N_{\\mathrm{NH}_3}",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "GDD_new=GDD_old+max(T\u2212Tbase,0)",
+    "latex": "\\mathrm{GDD}^{t+1}=\\mathrm{GDD}^t+\\max(T-T_{\\mathrm{base}},0)",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "\u0394B_pot = R_solar \u00b7 RUE \u00b7 canopy \u00b7 area \u00b7 fWater",
+    "latex": "\\Delta B_{\\mathrm{pot}}=R_{\\mathrm{solar}}\\,\\mathrm{RUE}\\,c_{\\mathrm{canopy}}\\,A\\,f_{\\mathrm{water}}",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "N_demand=\u0394B_pot\u00b7fN",
+    "latex": "N_{\\mathrm{demand}}=\\Delta B_{\\mathrm{pot}} f_N",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "N_uptake=min(N_demand,N_supply,N_mineral)",
+    "latex": "N_{\\mathrm{uptake}}=\\min(N_{\\mathrm{demand}},N_{\\mathrm{supply}},N_{\\mathrm{mineral}})",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "N0+\u03a3N_in=N_stock+\u03a3N_crop+\u03a3N_gas+\u03a3N_leach",
+    "latex": "N_0+\\sum N_{\\mathrm{in}}=N_{\\mathrm{stock}}+\\sum N_{\\mathrm{crop}}+\\sum N_{\\mathrm{gas}}+\\sum N_{\\mathrm{leach}}",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "\u03b5_day=N_old+N_in\u2212N_new\u2212N_crop\u2212N_gas\u2212N_leach",
+    "latex": "\\varepsilon_d=N^t+N_{\\mathrm{in}}-N^{t+1}-N_{\\mathrm{crop}}-N_{\\mathrm{gas}}-N_{\\mathrm{leach}}",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "theta_r+(theta_s-theta_r)/(1+(alpha*max(-h,0))**n)**(1-1/n)",
+    "latex": "\\mathrm{retention}=\\theta_r+\\frac{\\theta_s-\\theta_r}{\\left(1+\\left(\\alpha\\cdot \\max\\left(-h,\\,0\\right)\\right)^{n}\\right)^{1-\\frac{1}{n}}}",
+    "variables": [
+      {
+        "key": "alpha",
+        "latex": "\\alpha"
+      },
+      {
+        "key": "h",
+        "latex": "h"
+      },
+      {
+        "key": "n",
+        "latex": "n"
+      },
+      {
+        "key": "retention",
+        "latex": "\\mathrm{retention}"
+      },
+      {
+        "key": "theta_r",
+        "latex": "\\theta_r"
+      },
+      {
+        "key": "theta_s",
+        "latex": "\\theta_s"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "ksat*Se**0.5*(1-(1-Se**(1/(1-1/n)))**(1-1/n))**2",
+    "latex": "\\mathrm{conductivity}=K_s\\cdot S_e^{0.5}\\cdot \\left(1-\\left(1-S_e^{\\frac{1}{1-\\frac{1}{n}}}\\right)^{1-\\frac{1}{n}}\\right)^{2}",
+    "variables": [
+      {
+        "key": "Se",
+        "latex": "S_e"
+      },
+      {
+        "key": "conductivity",
+        "latex": "\\mathrm{conductivity}"
+      },
+      {
+        "key": "ksat",
+        "latex": "K_s"
+      },
+      {
+        "key": "n",
+        "latex": "n"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "clamp((water_content-wilting_theta)/(field_capacity-wilting_theta),0,1)",
+    "latex": "\\mathrm{water}_{\\mathrm{stress}}=\\max\\left(0,\\,\\min\\left(1,\\,\\frac{\\theta_e-\\theta_{\\mathrm{WP}}}{\\theta_{\\mathrm{FC}}-\\theta_{\\mathrm{WP}}}\\right)\\right)",
+    "variables": [
+      {
+        "key": "field_capacity",
+        "latex": "\\theta_{\\mathrm{FC}}"
+      },
+      {
+        "key": "water_content",
+        "latex": "\\theta_e"
+      },
+      {
+        "key": "water_stress",
+        "latex": "\\mathrm{water}_{\\mathrm{stress}}"
+      },
+      {
+        "key": "wilting_theta",
+        "latex": "\\theta_{\\mathrm{WP}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "soil_water_mm",
+    "latex": "\\mathrm{pipe}_{\\mathrm{water},\\,\\mathrm{expr}}=I",
+    "variables": [
+      {
+        "key": "pipe_water_expr",
+        "latex": "\\mathrm{pipe}_{\\mathrm{water},\\,\\mathrm{expr}}"
+      },
+      {
+        "key": "soil_water_mm",
+        "latex": "I"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "rain_mm",
+    "latex": "\\mathrm{rain}_{\\mathrm{expr}}=P",
+    "variables": [
+      {
+        "key": "rain_expr",
+        "latex": "\\mathrm{rain}_{\\mathrm{expr}}"
+      },
+      {
+        "key": "rain_mm",
+        "latex": "P"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "soil_evap",
+    "latex": "\\mathrm{evaporation}_{\\mathrm{expr}}=E_{\\mathrm{pot}}",
+    "variables": [
+      {
+        "key": "evaporation_expr",
+        "latex": "\\mathrm{evaporation}_{\\mathrm{expr}}"
+      },
+      {
+        "key": "soil_evap",
+        "latex": "E_{\\mathrm{pot}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "pot_trans",
+    "latex": "\\mathrm{transpiration}_{\\mathrm{expr}}=T_{\\mathrm{pot}}",
+    "variables": [
+      {
+        "key": "pot_trans",
+        "latex": "T_{\\mathrm{pot}}"
+      },
+      {
+        "key": "transpiration_expr",
+        "latex": "\\mathrm{transpiration}_{\\mathrm{expr}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "0.02*2**((temperature_c-20)/10)",
+    "latex": "\\mathrm{hydrolysis}=0.02\\cdot 2^{\\frac{T-20}{10}}",
+    "variables": [
+      {
+        "key": "hydrolysis",
+        "latex": "\\mathrm{hydrolysis}"
+      },
+      {
+        "key": "temperature_c",
+        "latex": "T"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "0.04*2**((temperature_c-20)/10)",
+    "latex": "\\mathrm{nitrification}=0.04\\cdot 2^{\\frac{T-20}{10}}",
+    "variables": [
+      {
+        "key": "nitrification",
+        "latex": "\\mathrm{nitrification}"
+      },
+      {
+        "key": "temperature_c",
+        "latex": "T"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "0.006*2**((temperature_c-20)/10)",
+    "latex": "\\mathrm{denitrification}=0.006\\cdot 2^{\\frac{T-20}{10}}",
+    "variables": [
+      {
+        "key": "denitrification",
+        "latex": "\\mathrm{denitrification}"
+      },
+      {
+        "key": "temperature_c",
+        "latex": "T"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "0.01*max(0,season_activity)",
+    "latex": "\\mathrm{uptake}=0.01\\cdot \\max\\left(0,\\,\\mathrm{season}_{\\mathrm{activity}}\\right)",
+    "variables": [
+      {
+        "key": "season_activity",
+        "latex": "\\mathrm{season}_{\\mathrm{activity}}"
+      },
+      {
+        "key": "uptake",
+        "latex": "\\mathrm{uptake}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "1 if x>0 else 2 if x<0 else 3",
+    "latex": "\\begin{cases}1 & x>0\\\\2 & x<0\\\\3 & \\text{otherwise}\\end{cases}",
+    "variables": [
+      {
+        "key": "x",
+        "latex": "x"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "a/(b+c)",
+    "latex": "\\frac{a}{b+c}",
+    "variables": [
+      {
+        "key": "a",
+        "latex": "a"
+      },
+      {
+        "key": "b",
+        "latex": "b"
+      },
+      {
+        "key": "c",
+        "latex": "c"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "(a**b)**c",
+    "latex": "\\left(a^{b}\\right)^{c}",
+    "variables": [
+      {
+        "key": "a",
+        "latex": "a"
+      },
+      {
+        "key": "b",
+        "latex": "b"
+      },
+      {
+        "key": "c",
+        "latex": "c"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "clamp(x,2,1)",
+    "latex": "\\max\\left(2,\\,\\min\\left(1,\\,x\\right)\\right)",
+    "variables": [
+      {
+        "key": "x",
+        "latex": "x"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "(x>0)*a",
+    "latex": "\\mathbf{1}_{\\{x>0\\}}\\cdot a",
+    "variables": [
+      {
+        "key": "a",
+        "latex": "a"
+      },
+      {
+        "key": "x",
+        "latex": "x"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "p_area+area",
+    "latex": "{A}^{\\mathrm{p\\_area}}+{A}^{\\mathrm{area}}",
+    "variables": [
+      {
+        "key": "area",
+        "latex": "{A}^{\\mathrm{area}}"
+      },
+      {
+        "key": "p_area",
+        "latex": "{A}^{\\mathrm{p\\_area}}"
+      }
+    ],
+    "mode": "expression"
+  },
+  {
+    "source": "M_N=Q\u00b7C_TN/1000",
+    "latex": "M_N=\\frac{Q C_{\\mathrm{TN}}}{1000}",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "\u0394M_h=M_org\u00b7(1\u2212exp(\u2212k_h\u00b7fT))",
+    "latex": "\\Delta M_h=M_{\\mathrm{org}}\\left(1-e^{-k_h f_T}\\right)",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "f_Q=1\u2212exp(\u2212Q\u9ed1\u6c34/V)",
+    "latex": "f_Q=1-e^{-Q_{\\mathrm{blackwater}}/V}",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "M_new=M_reacted\u2212M_out",
+    "latex": "M^{t+1}=M_{\\mathrm{reacted}}-M_{\\mathrm{out}}",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "W_new=W_old+Q/A+P\u2212E\u2212T\u2212D",
+    "latex": "W^{t+1}=W^t+\\frac{Q}{A}+P-E-T-D",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "Se=(\u03b8\u2212\u03b8r)/(\u03b8s\u2212\u03b8r)",
+    "latex": "S_e=\\frac{\\theta-\\theta_r}{\\theta_s-\\theta_r}",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "K=Ks\u00b7Se^0.5\u00b7[1\u2212(1\u2212Se^(1/m))^m]^2",
+    "latex": "K=K_s S_e^{1/2}\\left[1-\\left(1-S_e^{1/m}\\right)^m\\right]^2",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "f_flush=1\u2212exp(\u2212D/W_new)",
+    "latex": "f_{\\mathrm{flush}}=1-e^{-D/W^{t+1}}",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "\u0394N_min=N_org\u00b7(1\u2212exp(\u2212k_min\u00b7fT\u00b7fW))",
+    "latex": "\\Delta N_{\\mathrm{min}}=N_{\\mathrm{org}}\\left(1-e^{-k_{\\mathrm{min}} f_T f_W}\\right)",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "\u0394N_nit=N_NH4\u00b7(1\u2212exp(\u2212k_nit\u00b7fT\u00b7fO2))",
+    "latex": "\\Delta N_{\\mathrm{nit}}=N_{\\mathrm{NH}_4}\\left(1-e^{-k_{\\mathrm{nit}} f_T f_{O_2}}\\right)",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "\u0394N_den=min(N_NO3\u00b7(1\u2212exp(\u2212k_den\u00b7fT\u00b7fAn\u00b7fC)),COD/r_CN)",
+    "latex": "\\Delta N_{\\mathrm{den}}=\\min\\left(N_{\\mathrm{NO}_3}\\left(1-e^{-k_{\\mathrm{den}} f_T f_{\\mathrm{An}} f_C}\\right),\\frac{\\mathrm{COD}}{r_{\\mathrm{CN}}}\\right)",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "N_gas=N_N2O,nit+N_den+N_NH3",
+    "latex": "N_{\\mathrm{gas}}=N_{\\mathrm{N_2O,nit}}+N_{\\mathrm{den}}+N_{\\mathrm{NH}_3}",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "GDD_new=GDD_old+max(T\u2212Tbase,0)",
+    "latex": "\\mathrm{GDD}^{t+1}=\\mathrm{GDD}^t+\\max(T-T_{\\mathrm{base}},0)",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "\u0394B_pot=R_solar\u00b7RUE\u00b7\u51a0\u5c42\u00b7\u9762\u79ef\u00b7fWater",
+    "latex": "\\Delta B_{\\mathrm{pot}}=R_{\\mathrm{solar}}\\,\\mathrm{RUE}\\,c_{\\mathrm{canopy}}\\,A\\,f_{\\mathrm{water}}",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "N_demand=\u0394B_pot\u00b7fN",
+    "latex": "N_{\\mathrm{demand}}=\\Delta B_{\\mathrm{pot}} f_N",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "N_uptake=min(N_demand,N_supply,N_mineral)",
+    "latex": "N_{\\mathrm{uptake}}=\\min(N_{\\mathrm{demand}},N_{\\mathrm{supply}},N_{\\mathrm{mineral}})",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "N0+\u03a3N_in=N_stock+\u03a3N_crop+\u03a3N_gas+\u03a3N_leach",
+    "latex": "N_0+\\sum N_{\\mathrm{in}}=N_{\\mathrm{stock}}+\\sum N_{\\mathrm{crop}}+\\sum N_{\\mathrm{gas}}+\\sum N_{\\mathrm{leach}}",
+    "variables": [],
+    "mode": "summary"
+  },
+  {
+    "source": "\u03b5_day=N_old+N_in\u2212N_new\u2212N_crop\u2212N_gas\u2212N_leach",
+    "latex": "\\varepsilon_d=N^t+N_{\\mathrm{in}}-N^{t+1}-N_{\\mathrm{crop}}-N_{\\mathrm{gas}}-N_{\\mathrm{leach}}",
+    "variables": [],
+    "mode": "summary"
+  }
+]

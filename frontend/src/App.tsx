@@ -2,6 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Connection } from '@xyflow/react';
 import ModelGraph, { number, colors } from './Graph';
 import Scene from './Scene';
+import FormulaCatalogue from './FormulaCatalogue';
+import MathFormula,{MathProvider} from './MathFormula';
+import {spatialUnits,spatialNames} from './spatial_math';
 import SpatialView from './SpatialView';
 import './spatial.css';
 import type {
@@ -393,8 +396,9 @@ export default function App() {
     setModal('data');
   };
   const outputOptions = Object.entries(graph.variables).filter(([key]) => graph.producers[key]);
+  const mathMetadata={...Object.fromEntries(Object.entries(spatialUnits).map(([key,unit])=>[key,{label:key,unit}])),...graph.variables};
   return (
-    <div className="app-shell">
+    <MathProvider token={boot.token} metadata={mathMetadata} language="en"><div className="app-shell">
       <header className="app-header">
         <div>
           <div className="eyebrow">
@@ -403,7 +407,7 @@ export default function App() {
           <h1>Subsurface Nitrogen Lab</h1>
           <p>{def.scope}</p>
         </div>
-        <div className="header-actions">
+        <div className="header-actions"><FormulaCatalogue definition={def} language="en"/>
           <button onClick={() => fileRef.current?.click()}> Import driver data </button>
           <button onClick={() => caseRef.current?.click()}> Import complete case </button>
           <button
@@ -806,7 +810,7 @@ export default function App() {
                         />
                       </label>
                       {Object.entries(editor.outputs).map(([key, out]) => (
-                        <div className="formula-edit" key={key}>
+                        <div className="formula-edit" key={key}><MathFormula source={out.expr} lhs={key}/>
                           <label>
                             {out.label} · <code>{key}</code>
                             <textarea
@@ -924,9 +928,7 @@ export default function App() {
                           {number(trace?.outputs[key])} {out.unit}
                         </span>
                       </div>
-                      <code>
-                        {key} = {out.expr}
-                      </code>
+                      <MathFormula source={out.expr} lhs={key}/>
                       <small>
                          Within this module : 
                         {Object.keys(selectedNode.outputs)
@@ -989,7 +991,7 @@ export default function App() {
               <p className="theory-text">{theoryModel.principle}</p>
               <div className="theory-equations">
                 {theoryModel.equations.map((eq) => (
-                  <code key={eq}>{eq}</code>
+                  <MathFormula key={eq} source={eq} mode="summary"/>
                 ))}
               </div>
               <h3> Boundary and approximation calculation </h3>
@@ -1069,9 +1071,7 @@ export default function App() {
                     <p>{n.principle}</p>
                     <p className="muted"> Function : {n.description}</p>
                     {Object.entries(n.outputs).map(([key, o]) => (
-                      <code className="principle-equation" key={key}>
-                        {key} = {o.expr}
-                      </code>
+                      <MathFormula key={key} source={o.expr} lhs={key}/>
                     ))}
                     <button onClick={() => openEdit(n.id)}> Edit this module and its principles </button>
                   </details>
@@ -1884,6 +1884,6 @@ export default function App() {
           </section>
         </div>
       )}
-    </div>
+    </div></MathProvider>
   );
 }

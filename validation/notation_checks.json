@@ -1,0 +1,62 @@
+{
+  "execution_date": "2026-12-15",
+  "scope": "Traditional notation, read-only AST formatting and UI integration. No numerical-kernel changes; historical v0.3 coupled scenarios were not rerun for notation.",
+  "executable_outputs": 134,
+  "function_modules": 25,
+  "katex_version": "0.19.1",
+  "render_fixture_cases": 187,
+  "tests": {
+    "english_backend": 129,
+    "chinese_backend": 102,
+    "english_frontend": 17,
+    "chinese_frontend": 15
+  },
+  "frontend_builds": {
+    "english": "passed",
+    "chinese": "passed"
+  },
+  "manual_browser_checks": {
+    "english_rendered_outputs": 134,
+    "chinese_rendered_outputs": 134,
+    "chinese_model_filter": "4 water functions / 24 output formulas",
+    "english_spatial_math": "rendered",
+    "live_edit_preview": {
+      "expression": "1 - 1 / (p_vg_n + 1)",
+      "latex": "m=1-\\frac{1}{n+1}",
+      "draft_cancelled": true
+    }
+  },
+  "saved_sessions": [
+    {
+      "service": "workbench",
+      "port": 8767,
+      "completed": 296,
+      "revision": 2,
+      "max_state_difference": 0.0,
+      "paused": true,
+      "passed": true
+    },
+    {
+      "service": "subsurface-nitrogen-lab",
+      "port": 8770,
+      "completed": 365,
+      "revision": 2,
+      "max_state_difference": 0.0,
+      "paused": true,
+      "passed": true
+    }
+  ],
+  "unchanged_physical_source_sha256": {
+    "backend/coupled.py": "8e64df421ddadde34abd1254493dad89670a58fd12557d55d1cc7b941d812d0f",
+    "backend/default_model.py": "5ec2a9b7314b3559026d028cced3dfd55448a42778503568de8a91395ef68927",
+    "backend/engine.py": "91d31467f3272710364baf2aba83576176678adf6bbf89da1b19f73762ef80a3",
+    "backend/expressions.py": "64eb8a7862a09fab78a6af7cb53fcce206f868c6c8f61259657cd1672b92d7da",
+    "backend/spatial.py": "91f16337e42e33e047f2f6bdf255545e04c9c9cdeceb1ab1d4d258b4a99c5abd",
+    "backend/water.py": "059dfc4662674389ab02f324ea6bc5de655c17e35e19dfef468035705c8a2a32"
+  },
+  "limitations": [
+    "Executable code expressions remain the editable source; mathematical notation is a derived preview, not a bidirectional equation editor.",
+    "Overview and spatial structure equations are explanatory, distinguished from executable rate/constitutive expressions.",
+    "No additional physical calibration or native 2-D solver validation is claimed."
+  ]
+}

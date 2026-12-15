@@ -21,6 +21,7 @@ import {
   type NodeChangeset,
 } from '@xyflow/react';
 import dagre from '@dagrejs/dagre';
+import MathFormula from './MathFormula';
 import type { Definition, Graph, Snapshot, Meta, Process } from './types';
 import { boundaryInputs, modelInputKeys, variableUse } from './wiring';
 import { finitePoint, keepHeaderVisible, positionChanges, type Point } from './layout';
@@ -284,6 +285,7 @@ function Box({ data, id }: NodeProps<BoxNode>) {
               </option>
             ))}
           </select>
+          {curveRow.meta.expr&&<MathFormula source={curveRow.meta.expr} lhs={curveKey} compact details={false}/>}
           <svg
             viewBox="0 0 308 100"
             role="img"
@@ -944,9 +946,7 @@ function Diagram(props: Props) {
                 <p>
                   {pin} → {meta.label} ({output})
                 </p>
-                <code>
-                  {output} = {meta.expr}
-                </code>
+                {meta.expr&&<MathFormula source={meta.expr} lhs={output}/>}
                 <small>{node.description}</small>
               </article>
             ))}

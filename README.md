@@ -30,6 +30,14 @@ Open [the local workspace](http://127.0.0.1:8770/#spatial). Calculations require
 5. Open **2-D soil nitrogen transport**. The effluent and committed simulation clock drive a conservative spatial diagnostic branch. Inspect its internal process circuit, concentration map, daily curves and mass ledger. Spatial water functions, boundary routing, rate laws and grid/transport parameters are editable. Applying them pauses and replays the completed days.
 6. Export results, graph netlists and complete cases. New cases include historical model revisions and committed trajectories. Importing them through the UI recomputes and checks the archive before restoring it; partial function steps resume at the current day's boundary. Spatial configuration is included.
 
+### Traditional mathematical notation
+
+Open **Mathematical formula catalogue** in the toolbar to browse all 134 current output expressions across 25 function modules, or filter by model. Function details, circuit curves and expression editors also display fractions, subscripts, superscripts, roots, exponents and piecewise conditions. The mathematics is generated from the same validated expression syntax tree used by the calculation engine; editing the executable expression updates its mathematical preview.
+
+Expand **Calculation expression, symbols and units** to see the original code expression, the symbol-to-variable legend, meaning and units, or copy LaTeX. Code expressions remain the editable source. The 2-D process circuit separately shows its structural conservation equations and the actual editable constitutive/rate functions. Explanatory model overview equations are labeled as structural descriptions; custom overview notation can use a `latex:` prefix. KaTeX and its fonts are bundled locally. Formatting does not run a model or change its state.
+
+Notation checks and their scope are recorded in [the notation verification record](validation/notation_checks.json).
+
 ## Numerical method and scope
 
 The 25-function process circuit approximates pretreatment, water balance, soil nitrogen reactions and vegetation uptake using editable equations inspired by ADM1, HYDRUS, DNDC and DSSAT concepts. These are **process approximations**, not the four original coupled solvers. Their binaries and source trees are not distributed here.

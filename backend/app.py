@@ -58,6 +58,8 @@ app = FastAPI(title='Subsurface Nitrogen Lab', version='0.3.0', lifespan=lifespa
               docs_url=None, redoc_url=None, openapi_url=None)
 from .spatial import Config as SpatialConfig, Plume as SpatialPlume
 from .spatial_api import register as register_spatial
+from .notation import register as register_notation
+register_notation(app)
 from .native_water import register as register_native_water
 register_native_water(app)
 spatial_settings=register_spatial(app,session,saved.get('spatial_config',{}) if CURRENT.exists() else {},persist_current)

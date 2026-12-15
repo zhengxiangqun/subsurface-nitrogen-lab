@@ -1,0 +1,8 @@
+.traditional-formula{min-width:0;max-width:100%;margin:10px 0;padding:12px 10px;border:1px solid #3d6170;border-radius:7px;background:#0b202b;color:#e4f2f6;box-sizing:border-box}
+.traditional-formula .math-display{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:7px 2px;scrollbar-width:thin}
+.traditional-formula .katex-display{margin:.25em 0;text-align:left}.traditional-formula .katex-display>.katex{text-align:left;white-space:nowrap}
+.traditional-formula .katex{font-size:1.13em;line-height:1.5}.traditional-formula.compact{padding:5px;margin:5px 0}.traditional-formula.compact .katex{font-size:.95em}
+.traditional-formula code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.6}
+.math-source{margin-top:8px!important;font-size:12px}.math-source summary{cursor:pointer;color:#95d9e7}.math-source table{width:100%;border-collapse:collapse;margin:9px 0}.math-source td,.math-source th{padding:6px;border-bottom:1px solid #355362;text-align:left}.math-source button{margin:7px 0}.math-status{font-size:12px;color:#d6c59a}.latex-source{color:#a4c0cb}
+.box .traditional-formula{width:100%}.spatial-circuit-label .traditional-formula{font-size:12px;margin:2px 0}.spatial-circuit-label .math-display{padding:4px 0}
+.formula-catalogue{background:#112632;border:1px solid #64818f;border-radius:12px;padding:24px;width:min(1100px,94vw);max-height:90vh;overflow:auto;box-sizing:border-box}.formula-catalogue-node{padding:12px 0;border-top:1px solid #395360}.formula-catalogue .row-buttons{justify-content:space-between}.formula-catalogue h2{margin:6px 0}
