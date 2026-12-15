@@ -58,7 +58,7 @@ function Circuit({data,running,onSelect,onRewire,token,onError}:{data:Spatial;ru
  order.slice(1).forEach((id,i)=>actualLinks.push([order[i],id,'Updated cell state']));
  actualLinks.push([order.at(-1)!,'leach','Cell state → next substep']);
  const edges=actualLinks.map(([source,target,label],i)=>({id:`spatial-${i}`,source,target,label,animated:running,style:{stroke:source==='velocity'?'#b9a8ff':'#65d9b8',strokeDasharray:label.includes('next substep')?'6 4':undefined},labelStyle:{fill:'#d8edf2',fontSize:11},labelBgStyle:{fill:'#162b39'},markerEnd:{type:MarkerType.ArrowClosed,color:'#65d9b8'}}));
- return <div style={{height:640,border:'1px solid #40616f',marginBottom:18}}><ReactFlow nodes={live} edges={edges} onNodesChange={onNodesChange} nodesDraggable={layoutLoaded} autoPanOnNodeDrag={false} onNodeDragStop={(_,node)=>savePosition(node)} onNodeClick={(_,node)=>{if(stages.some(s=>s.id===node.id))onSelect(node.id);}} onConnect={c=>{if(c.source&&c.target)onRewire(c.source,c.target);}} fitView minZoom={.2} maxZoom={1.5}><Background/><Controls showInteractive={false}/></ReactFlow></div>;
+ return <div style={{height:640,border:'1px solid #40616f',marginBottom:18}}><ReactFlow nodes={live} edges={edges} deleteKeyCode={null} onNodesChange={onNodesChange} nodesDraggable={layoutLoaded} autoPanOnNodeDrag={false} onNodeDragStop={(_,node)=>savePosition(node)} onNodeClick={(_,node)=>{if(stages.some(s=>s.id===node.id))onSelect(node.id);}} onConnect={c=>{if(c.source&&c.target)onRewire(c.source,c.target);}} fitView minZoom={.2} maxZoom={1.5}><Background/><Controls showInteractive={false}/></ReactFlow></div>;
 }
 
 export default function SpatialView({snapshot,token}:{snapshot:Snapshot;token:string}){
