@@ -7,7 +7,7 @@ from backend.spatial_api import register
 
 def test_spatial_shared_clock_pause_seek_hot_edit_and_atomic_config():
     session=Session(forcing=demo_forcing(5),start_worker=False)
-    app=FastAPI();settings=register(app,session)
+    app=FastAPI();settings=register(app,session,{"flow_mode":"prescribed"})
     client=TestClient(app)
     assert client.get('/api/spatial').json()['day']==0
     session.control('step_day')
@@ -38,7 +38,7 @@ def test_spatial_shared_clock_pause_seek_hot_edit_and_atomic_config():
 
 def test_spatial_isolation_leaves_main_history_unchanged():
     session=Session(forcing=demo_forcing(1),start_worker=False)
-    app=FastAPI();register(app,session);client=TestClient(app)
+    app=FastAPI();register(app,session,{"flow_mode":"prescribed"});client=TestClient(app)
     row=dict(day=1,soil_org_in=1,soil_nh_in=2,bottom_drain=5,temperature_c=20,season_activity=1)
     result=client.post('/api/spatial/isolate',json={'rows':[row]}).json()
     assert result['day']==1 and abs(result['balance']['residual'])<1e-10

@@ -1,0 +1,1107 @@
+{
+  "version": "0.3.0",
+  "scope": "Initial failed diagnostic run, not release acceptance; source files were edited while this process was active, so end-of-run hashes cannot identify its loaded implementation. Retained to disclose the failures.",
+  "days": 30,
+  "scenarios": [
+    {
+      "region": "BJ",
+      "soil": "sandy_loam",
+      "plant": "lettuce",
+      "load": 10,
+      "days": 30,
+      "requested_days": 30,
+      "max_daily_water_residual": 4.583489143783481e-11,
+      "max_daily_n_residual": 1.9632732939367514e-15,
+      "minimum_cell_n": 0.0,
+      "water": {
+        "initial": 1.6415963063670567,
+        "input": 1.2174000000000005,
+        "evapotranspiration": 0.06397835617267077,
+        "drainage": 0.7812473339852086,
+        "stock": 2.0137706162967666,
+        "residual": -8.758860303714755e-11
+      },
+      "nitrogen": {
+        "input": 9.325583184839765,
+        "stock": 9.295317644162319,
+        "gas": 0.002060155043000394,
+        "uptake": 0.0,
+        "leach": 0.028205385634447175,
+        "residual": -1.6583956430338276e-15
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "region": "TJ",
+      "soil": "loam",
+      "plant": "spinach",
+      "load": 20,
+      "days": 30,
+      "requested_days": 30,
+      "max_daily_water_residual": 3.702416151440957e-11,
+      "max_daily_n_residual": 2.6506574712925612e-15,
+      "minimum_cell_n": 0.0,
+      "water": {
+        "initial": 2.324465133294261,
+        "input": 2.411600000000001,
+        "evapotranspiration": 0.06326942329735559,
+        "drainage": 1.695221000238923,
+        "stock": 2.977574709791519,
+        "residual": -3.353539668182748e-11
+      },
+      "nitrogen": {
+        "input": 9.351068882283043,
+        "stock": 9.150430160230902,
+        "gas": 0.0023832833536578503,
+        "uptake": 0.0,
+        "leach": 0.19825543869847637,
+        "residual": 6.189493362285248e-15
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "region": "HE",
+      "soil": "clay_loam",
+      "plant": "cabbage",
+      "load": 40,
+      "days": 30,
+      "requested_days": 30,
+      "max_daily_water_residual": 4.416556009800843e-11,
+      "max_daily_n_residual": 2.42861286636753e-15,
+      "minimum_cell_n": 0.0,
+      "water": {
+        "initial": 2.8642353790794575,
+        "input": 4.823800000000001,
+        "evapotranspiration": 0.07789213941490149,
+        "drainage": 3.97388371249562,
+        "stock": 3.6362595273492686,
+        "residual": -1.8033130544381493e-10
+      },
+      "nitrogen": {
+        "input": 9.399031316943484,
+        "stock": 9.062571030637079,
+        "gas": 0.0036571750480329534,
+        "uptake": 0.0,
+        "leach": 0.33280311125837225,
+        "residual": -2.220446049250313e-16
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "region": "SX",
+      "soil": "sandy_loam",
+      "plant": "tomato",
+      "load": 10,
+      "days": 30,
+      "requested_days": 30,
+      "max_daily_water_residual": 3.0906388559515108e-12,
+      "max_daily_n_residual": 2.105954299835844e-15,
+      "minimum_cell_n": 0.0,
+      "water": {
+        "initial": 1.6415963063670567,
+        "input": 1.2218000000000004,
+        "evapotranspiration": 0.0702552055063098,
+        "drainage": 0.7814154023666419,
+        "stock": 2.0117256985016048,
+        "residual": -7.499334486738007e-12
+      },
+      "nitrogen": {
+        "input": 9.356837908582959,
+        "stock": 9.322696087541825,
+        "gas": 0.002507321754205951,
+        "uptake": 0.0,
+        "leach": 0.03163449928693085,
+        "residual": -3.0808688933348094e-15
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "region": "NM",
+      "soil": "loam",
+      "plant": "turf_grass",
+      "load": 20,
+      "days": 30,
+      "requested_days": 30,
+      "max_daily_water_residual": 3.983702256959987e-11,
+      "max_daily_n_residual": 2.8796409701214998e-15,
+      "minimum_cell_n": 0.0,
+      "water": {
+        "initial": 2.324465133294261,
+        "input": 2.409360000000001,
+        "evapotranspiration": 0.03761964989315212,
+        "drainage": 1.691777761464086,
+        "stock": 3.0044277219770823,
+        "residual": -4.00581789961052e-11
+      },
+      "nitrogen": {
+        "input": 10.652072875047224,
+        "stock": 10.456780882191936,
+        "gas": 0.0010316372984558707,
+        "uptake": 0.0,
+        "leach": 0.19426035555682708,
+        "residual": 5.800915303666443e-15
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "region": "LN",
+      "soil": "clay_loam",
+      "plant": "conifer",
+      "load": 40,
+      "days": 14,
+      "requested_days": 30,
+      "max_daily_water_residual": 9.07851571696483e-12,
+      "max_daily_n_residual": 7.261986151307909e-16,
+      "minimum_cell_n": 0.0,
+      "water": {
+        "initial": 2.8642353790794575,
+        "input": 2.26376,
+        "evapotranspiration": 0.011170479644536668,
+        "drainage": 1.4677387357539147,
+        "stock": 3.649086163698497,
+        "residual": -1.7490009440734866e-11
+      },
+      "nitrogen": {
+        "input": 3.062702526466075,
+        "stock": 3.0577571014181806,
+        "gas": 0.00015983428833096322,
+        "uptake": 0.0,
+        "leach": 0.004785590759564801,
+        "residual": -1.3504822260479443e-15
+      },
+      "error": "Richards cannot converge at minimum time step; day rolled back",
+      "passed": false
+    },
+    {
+      "region": "JL",
+      "soil": "sandy_loam",
+      "plant": "lettuce",
+      "load": 10,
+      "days": 30,
+      "requested_days": 30,
+      "max_daily_water_residual": 5.3362203544793374e-11,
+      "max_daily_n_residual": 4.222750621396543e-15,
+      "minimum_cell_n": 0.0,
+      "water": {
+        "initial": 1.6415963063670567,
+        "input": 1.2139200000000003,
+        "evapotranspiration": 0.019349471801404575,
+        "drainage": 0.7900225794407176,
+        "stock": 2.0461442553015132,
+        "residual": -1.765787516205819e-10
+      },
+      "nitrogen": {
+        "input": 10.615963172891988,
+        "stock": 10.59260419828165,
+        "gas": 0.0008724122171307471,
+        "uptake": 0.0,
+        "leach": 0.022486562393215268,
+        "residual": -8.701372955499664e-15
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "region": "HL",
+      "soil": "loam",
+      "plant": "spinach",
+      "load": 20,
+      "days": 30,
+      "requested_days": 30,
+      "max_daily_water_residual": 5.95967719618784e-13,
+      "max_daily_n_residual": 2.609024107869118e-15,
+      "minimum_cell_n": 0.0,
+      "water": {
+        "initial": 2.324465133294261,
+        "input": 2.41324,
+        "evapotranspiration": 0.012364186527255855,
+        "drainage": 1.6920907959309934,
+        "stock": 3.033250150836842,
+        "residual": -8.30002733209767e-13
+      },
+      "nitrogen": {
+        "input": 10.590691759310566,
+        "stock": 10.416033870710123,
+        "gas": 0.0005182868958446779,
+        "uptake": 0.0,
+        "leach": 0.17413960170459578,
+        "residual": 2.3869795029440866e-15
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "region": "SH",
+      "soil": "clay_loam",
+      "plant": "cabbage",
+      "load": 40,
+      "days": 13,
+      "requested_days": 30,
+      "max_daily_water_residual": 7.778666599733697e-12,
+      "max_daily_n_residual": 4.2825985813177425e-16,
+      "minimum_cell_n": 0.0,
+      "water": {
+        "initial": 2.8642353790794575,
+        "input": 2.2249199999999996,
+        "evapotranspiration": 0.03531747752332801,
+        "drainage": 1.3395138975999026,
+        "stock": 3.7143240039671808,
+        "residual": -1.0953460360951794e-11
+      },
+      "nitrogen": {
+        "input": 4.9750261713828605,
+        "stock": 4.962133064006838,
+        "gas": 0.0023785069655078844,
+        "uptake": 0.0,
+        "leach": 0.010514600410515837,
+        "residual": -9.384854005034526e-16
+      },
+      "error": "Richards cannot converge at minimum time step; day rolled back",
+      "passed": false
+    },
+    {
+      "region": "JS",
+      "soil": "sandy_loam",
+      "plant": "tomato",
+      "load": 10,
+      "days": 30,
+      "requested_days": 30,
+      "max_daily_water_residual": 5.134559444286424e-12,
+      "max_daily_n_residual": 4.846817391879199e-15,
+      "minimum_cell_n": 0.0,
+      "water": {
+        "initial": 1.6415963063670567,
+        "input": 1.3409600000000004,
+        "evapotranspiration": 0.09550611994639854,
+        "drainage": 0.8096074288238694,
+        "stock": 2.07744275761074,
+        "residual": -1.3951062527439717e-11
+      },
+      "nitrogen": {
+        "input": 18.547121296826337,
+        "stock": 18.396961774275994,
+        "gas": 0.019568058600156528,
+        "uptake": 0.0,
+        "leach": 0.13059146395017604,
+        "residual": 1.0352829704629585e-14
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "region": "ZJ",
+      "soil": "loam",
+      "plant": "turf_grass",
+      "load": 20,
+      "days": 30,
+      "requested_days": 30,
+      "max_daily_water_residual": 5.8477667153056245e-12,
+      "max_daily_n_residual": 1.9532986339498848e-15,
+      "minimum_cell_n": 0.0,
+      "water": {
+        "initial": 2.324465133294261,
+        "input": 2.6070800000000007,
+        "evapotranspiration": 0.09233098586995665,
+        "drainage": 1.7220676186294068,
+        "stock": 3.1171465288072535,
+        "residual": -1.2355449996448442e-11
+      },
+      "nitrogen": {
+        "input": 18.60747577303706,
+        "stock": 17.93362571789361,
+        "gas": 0.02054335825862097,
+        "uptake": 0.07879224152630646,
+        "leach": 0.5745144553585265,
+        "residual": -3.4416913763379853e-15
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "region": "AH",
+      "soil": "clay_loam",
+      "plant": "conifer",
+      "load": 40,
+      "days": 30,
+      "requested_days": 30,
+      "max_daily_water_residual": 3.359890143883604e-11,
+      "max_daily_n_residual": 2.220446049250313e-15,
+      "minimum_cell_n": 0.0,
+      "water": {
+        "initial": 2.8642353790794575,
+        "input": 4.936600000000001,
+        "evapotranspiration": 0.09685286871883209,
+        "drainage": 4.033230455385339,
+        "stock": 3.67075205502536,
+        "residual": -5.007239067822411e-11
+      },
+      "nitrogen": {
+        "input": 10.938991763412508,
+        "stock": 10.427017672052763,
+        "gas": 0.0094655646424026,
+        "uptake": 0.02964969974503659,
+        "leach": 0.47285882697230514,
+        "residual": 7.216449660063518e-16
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "region": "FJ",
+      "soil": "sandy_loam",
+      "plant": "lettuce",
+      "load": 10,
+      "days": 30,
+      "requested_days": 30,
+      "max_daily_water_residual": 7.766676191067745e-12,
+      "max_daily_n_residual": 4.184153024056059e-15,
+      "minimum_cell_n": 0.0,
+      "water": {
+        "initial": 1.6415963063670567,
+        "input": 1.4802799999999998,
+        "evapotranspiration": 0.11461360052830089,
+        "drainage": 0.8795990291004286,
+        "stock": 2.1276636767624124,
+        "residual": -2.4085178296218146e-11
+      },
+      "nitrogen": {
+        "input": 18.844743087583655,
+        "stock": 18.56880811584718,
+        "gas": 0.05540073116642748,
+        "uptake": 0.0,
+        "leach": 0.22053424057004262,
+        "residual": 5.551115123125783e-15
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "region": "JX",
+      "soil": "loam",
+      "plant": "spinach",
+      "load": 20,
+      "days": 30,
+      "requested_days": 30,
+      "max_daily_water_residual": 2.071853799634482e-11,
+      "max_daily_n_residual": 2.4424906541753444e-15,
+      "minimum_cell_n": 0.0,
+      "water": {
+        "initial": 2.324465133294261,
+        "input": 2.727520000000001,
+        "evapotranspiration": 0.10339607751752075,
+        "drainage": 1.7822217180524944,
+        "stock": 3.166367337785159,
+        "residual": -6.091216420145429e-11
+      },
+      "nitrogen": {
+        "input": 11.042061001863438,
+        "stock": 10.67195776101974,
+        "gas": 0.016486923126057117,
+        "uptake": 0.0,
+        "leach": 0.35361631771763935,
+        "residual": 8.326672684688674e-16
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "region": "SD",
+      "soil": "clay_loam",
+      "plant": "cabbage",
+      "load": 40,
+      "days": 30,
+      "requested_days": 30,
+      "max_daily_water_residual": 3.554845307007781e-11,
+      "max_daily_n_residual": 3.12944115066216e-15,
+      "minimum_cell_n": 0.0,
+      "water": {
+        "initial": 2.8642353790794575,
+        "input": 4.8165200000000015,
+        "evapotranspiration": 0.06602809651440311,
+        "drainage": 3.9756537432792642,
+        "stock": 3.639073539500428,
+        "residual": -2.1463630872631256e-10
+      },
+      "nitrogen": {
+        "input": 9.404656106667678,
+        "stock": 9.064574811959947,
+        "gas": 0.003624364812133354,
+        "uptake": 0.0,
+        "leach": 0.33645692989559706,
+        "residual": 1.2212453270876722e-15
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "region": "HA",
+      "soil": "sandy_loam",
+      "plant": "tomato",
+      "load": 10,
+      "days": 30,
+      "requested_days": 30,
+      "max_daily_water_residual": 1.3339995774686031e-11,
+      "max_daily_n_residual": 2.7131075164277263e-15,
+      "minimum_cell_n": 0.0,
+      "water": {
+        "initial": 1.6415963063670567,
+        "input": 1.2512800000000004,
+        "evapotranspiration": 0.10568536891881895,
+        "drainage": 0.7833280983894501,
+        "stock": 2.0038628390892277,
+        "residual": -3.043920671075284e-11
+      },
+      "nitrogen": {
+        "input": 10.83641627008211,
+        "stock": 10.778552847625008,
+        "gas": 0.0074559648542702325,
+        "uptake": 0.0,
+        "leach": 0.05040745760282943,
+        "residual": 1.8596235662471372e-15
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "region": "HB",
+      "soil": "loam",
+      "plant": "turf_grass",
+      "load": 20,
+      "days": 30,
+      "requested_days": 30,
+      "max_daily_water_residual": 3.0593305666570814e-12,
+      "max_daily_n_residual": 1.8769708010069053e-15,
+      "minimum_cell_n": 0.0,
+      "water": {
+        "initial": 2.324465133294261,
+        "input": 2.505480000000001,
+        "evapotranspiration": 0.11028620893920182,
+        "drainage": 1.698216737016098,
+        "stock": 3.0214421873364006,
+        "residual": 2.560174294785611e-12
+      },
+      "nitrogen": {
+        "input": 10.960878551701636,
+        "stock": 10.598407448405508,
+        "gas": 0.01157513459865077,
+        "uptake": 0.04223407151152347,
+        "leach": 0.30866189718595793,
+        "residual": -3.885780586188048e-15
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "region": "HN",
+      "soil": "clay_loam",
+      "plant": "conifer",
+      "load": 40,
+      "days": 30,
+      "requested_days": 30,
+      "max_daily_water_residual": 3.127054171159216e-11,
+      "max_daily_n_residual": 3.164135620181696e-15,
+      "minimum_cell_n": 0.0,
+      "water": {
+        "initial": 2.8642353790794575,
+        "input": 4.927800000000001,
+        "evapotranspiration": 0.1112486269625272,
+        "drainage": 4.017994695686508,
+        "stock": 3.662792056484125,
+        "residual": -5.370148770111882e-11
+      },
+      "nitrogen": {
+        "input": 11.040602004633868,
+        "stock": 10.411748123993362,
+        "gas": 0.015435215757898496,
+        "uptake": 0.08412247044107819,
+        "leach": 0.5292961944415258,
+        "residual": 3.219646771412954e-15
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "region": "GD",
+      "soil": "sandy_loam",
+      "plant": "lettuce",
+      "load": 10,
+      "days": 30,
+      "requested_days": 30,
+      "max_daily_water_residual": 8.383960192759332e-12,
+      "max_daily_n_residual": 4.385380947269368e-15,
+      "minimum_cell_n": 0.0,
+      "water": {
+        "initial": 1.6415963063670567,
+        "input": 1.4510000000000003,
+        "evapotranspiration": 0.16804704225096276,
+        "drainage": 0.8668216885689317,
+        "stock": 2.0577275755674207,
+        "residual": -2.0258017485730306e-11
+      },
+      "nitrogen": {
+        "input": 18.991417371190664,
+        "stock": 18.661082836523626,
+        "gas": 0.08154886419033913,
+        "uptake": 0.0,
+        "leach": 0.24878567047670025,
+        "residual": -1.0547118733938987e-15
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "region": "GX",
+      "soil": "loam",
+      "plant": "spinach",
+      "load": 20,
+      "days": 30,
+      "requested_days": 30,
+      "max_daily_water_residual": 2.561062473205311e-12,
+      "max_daily_n_residual": 2.033095913844818e-15,
+      "minimum_cell_n": 0.0,
+      "water": {
+        "initial": 2.324465133294261,
+        "input": 2.5267200000000005,
+        "evapotranspiration": 0.1729810770835754,
+        "drainage": 1.6899914520602124,
+        "stock": 2.988212604149925,
+        "residual": 5.493383525845275e-13
+      },
+      "nitrogen": {
+        "input": 9.780163177800082,
+        "stock": 9.361177212461028,
+        "gas": 0.03426768196576754,
+        "uptake": 0.0,
+        "leach": 0.3847182833732842,
+        "residual": 2.4980018054066022e-15
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "region": "HI",
+      "soil": "clay_loam",
+      "plant": "cabbage",
+      "load": 40,
+      "days": 11,
+      "requested_days": 30,
+      "max_daily_water_residual": 4.947597886939548e-12,
+      "max_daily_n_residual": 7.055987738535663e-16,
+      "minimum_cell_n": 0.0,
+      "water": {
+        "initial": 2.8642353790794575,
+        "input": 1.93936,
+        "evapotranspiration": 0.03492525727239941,
+        "drainage": 1.0591850572271233,
+        "stock": 3.7094850645934354,
+        "residual": -1.3500756068651754e-11
+      },
+      "nitrogen": {
+        "input": 3.8065684590140343,
+        "stock": 3.7932195070216053,
+        "gas": 0.006014796702507484,
+        "uptake": 0.0,
+        "leach": 0.007334155289922407,
+        "residual": -8.647596527744383e-16
+      },
+      "error": "Richards cannot converge at minimum time step; day rolled back",
+      "passed": false
+    },
+    {
+      "region": "CQ",
+      "soil": "sandy_loam",
+      "plant": "tomato",
+      "load": 10,
+      "days": 30,
+      "requested_days": 30,
+      "max_daily_water_residual": 2.8699265186560297e-12,
+      "max_daily_n_residual": 3.587408148320037e-15,
+      "minimum_cell_n": 0.0,
+      "water": {
+        "initial": 1.6415963063670567,
+        "input": 1.2345600000000003,
+        "evapotranspiration": 0.08827733673551215,
+        "drainage": 0.7820668545928814,
+        "stock": 2.0058121150471364,
+        "residual": -8.472778034729345e-12
+      },
+      "nitrogen": {
+        "input": 9.552907388767347,
+        "stock": 9.480071739729647,
+        "gas": 0.0136415680852698,
+        "uptake": 0.0,
+        "leach": 0.05919408095243074,
+        "residual": -9.71445146547012e-16
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "region": "SC",
+      "soil": "loam",
+      "plant": "turf_grass",
+      "load": 20,
+      "days": 30,
+      "requested_days": 30,
+      "max_daily_water_residual": 5.018208071305708e-13,
+      "max_daily_n_residual": 3.363628819919029e-15,
+      "minimum_cell_n": 0.0,
+      "water": {
+        "initial": 2.324465133294261,
+        "input": 2.4130000000000003,
+        "evapotranspiration": 0.08511007190747075,
+        "drainage": 1.689630391862964,
+        "stock": 2.9627246695239147,
+        "residual": -8.79296635503124e-14
+      },
+      "nitrogen": {
+        "input": 9.475985523857489,
+        "stock": 9.22297195377524,
+        "gas": 0.007293728699322852,
+        "uptake": 0.0,
+        "leach": 0.24571984138292585,
+        "residual": 4.163336342344337e-16
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "region": "GZ",
+      "soil": "clay_loam",
+      "plant": "conifer",
+      "load": 40,
+      "days": 30,
+      "requested_days": 30,
+      "max_daily_water_residual": 1.4547030247058501e-11,
+      "max_daily_n_residual": 1.9984014443252818e-15,
+      "minimum_cell_n": 0.0,
+      "water": {
+        "initial": 2.8642353790794575,
+        "input": 4.84604,
+        "evapotranspiration": 0.10090395620392173,
+        "drainage": 3.95134460945135,
+        "stock": 3.65802681344294,
+        "residual": -1.8754331421177994e-11
+      },
+      "nitrogen": {
+        "input": 9.540479161046491,
+        "stock": 9.117555130536555,
+        "gas": 0.00912926614260201,
+        "uptake": 0.036230994821115636,
+        "leach": 0.37756376954622034,
+        "residual": -1.9984014443252818e-15
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "region": "YN",
+      "soil": "sandy_loam",
+      "plant": "lettuce",
+      "load": 10,
+      "days": 30,
+      "requested_days": 30,
+      "max_daily_water_residual": 2.6425528432127976e-12,
+      "max_daily_n_residual": 1.870031907102998e-15,
+      "minimum_cell_n": 0.0,
+      "water": {
+        "initial": 1.6415963063670567,
+        "input": 1.2048800000000004,
+        "evapotranspiration": 0.11455473630380753,
+        "drainage": 0.7664993949001663,
+        "stock": 1.965422175169913,
+        "residual": -6.829647958284113e-12
+      },
+      "nitrogen": {
+        "input": 9.589852369937532,
+        "stock": 9.50548080946956,
+        "gas": 0.018501194505986918,
+        "uptake": 0.0,
+        "leach": 0.06587036596198963,
+        "residual": -4.98212582300539e-15
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "region": "XZ",
+      "soil": "loam",
+      "plant": "spinach",
+      "load": 20,
+      "days": 30,
+      "requested_days": 30,
+      "max_daily_water_residual": 1.5125678487493133e-12,
+      "max_daily_n_residual": 1.7520707107365752e-15,
+      "minimum_cell_n": 0.0,
+      "water": {
+        "initial": 2.324465133294261,
+        "input": 2.400000000000001,
+        "evapotranspiration": 0.11328231401912744,
+        "drainage": 1.684678930461096,
+        "stock": 2.926503888812833,
+        "residual": 1.20525811553307e-12
+      },
+      "nitrogen": {
+        "input": 9.306298543809195,
+        "stock": 9.116386499976258,
+        "gas": 0.0027024458529170403,
+        "uptake": 0.0,
+        "leach": 0.18720959798001713,
+        "residual": 2.7478019859472624e-15
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "region": "SN",
+      "soil": "clay_loam",
+      "plant": "cabbage",
+      "load": 40,
+      "days": 30,
+      "requested_days": 30,
+      "max_daily_water_residual": 4.8682391451393414e-11,
+      "max_daily_n_residual": 1.339206523454095e-15,
+      "minimum_cell_n": 0.0,
+      "water": {
+        "initial": 2.8642353790794575,
+        "input": 4.8196400000000015,
+        "evapotranspiration": 0.08317174119212241,
+        "drainage": 3.9689043656715954,
+        "stock": 3.6317992724366253,
+        "residual": -2.2088375573048324e-10
+      },
+      "nitrogen": {
+        "input": 5.660838667030402,
+        "stock": 5.450951080570004,
+        "gas": 0.0026013222590023175,
+        "uptake": 0.0,
+        "leach": 0.207286264201397,
+        "residual": -1.582067810090848e-15
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "region": "GS",
+      "soil": "sandy_loam",
+      "plant": "tomato",
+      "load": 10,
+      "days": 30,
+      "requested_days": 30,
+      "max_daily_water_residual": 3.696332129266011e-11,
+      "max_daily_n_residual": 1.111090386363145e-15,
+      "minimum_cell_n": 0.0,
+      "water": {
+        "initial": 1.6415963063670567,
+        "input": 1.2162400000000002,
+        "evapotranspiration": 0.0730031700271834,
+        "drainage": 0.7790907579861671,
+        "stock": 2.005742378416235,
+        "residual": -6.252864892530852e-11
+      },
+      "nitrogen": {
+        "input": 5.596937007036075,
+        "stock": 5.578669389268168,
+        "gas": 0.0011718633375157365,
+        "uptake": 0.0,
+        "leach": 0.017095754430393365,
+        "residual": -1.349614864309956e-15
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "region": "QH",
+      "soil": "loam",
+      "plant": "turf_grass",
+      "load": 20,
+      "days": 30,
+      "requested_days": 30,
+      "max_daily_water_residual": 1.0796075144980932e-10,
+      "max_daily_n_residual": 1.6323747908941755e-15,
+      "minimum_cell_n": 0.0,
+      "water": {
+        "initial": 2.324465133294261,
+        "input": 2.402240000000001,
+        "evapotranspiration": 0.07159011187232286,
+        "drainage": 1.6915672650567561,
+        "stock": 2.9635477564723263,
+        "residual": -1.0714318321447536e-10
+      },
+      "nitrogen": {
+        "input": 5.582156826087723,
+        "stock": 5.471391175865394,
+        "gas": 0.001004428616519735,
+        "uptake": 0.0,
+        "leach": 0.10976122160581087,
+        "residual": -1.5126788710517758e-15
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "region": "NX",
+      "soil": "clay_loam",
+      "plant": "conifer",
+      "load": 40,
+      "days": 30,
+      "requested_days": 30,
+      "max_daily_water_residual": 4.207167947356538e-11,
+      "max_daily_n_residual": 2.706168622523819e-15,
+      "minimum_cell_n": 0.0,
+      "water": {
+        "initial": 2.8642353790794575,
+        "input": 4.806320000000002,
+        "evapotranspiration": 0.06551712548215458,
+        "drainage": 3.9703336482433076,
+        "stock": 3.6347046056654695,
+        "residual": -3.114717372909581e-10
+      },
+      "nitrogen": {
+        "input": 5.597226206544255,
+        "stock": 5.421587073188952,
+        "gas": 0.0008789730987799054,
+        "uptake": 0.0,
+        "leach": 0.17476016025652677,
+        "residual": -4.440892098500626e-15
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "region": "XJ",
+      "soil": "sandy_loam",
+      "plant": "lettuce",
+      "load": 10,
+      "days": 30,
+      "requested_days": 30,
+      "max_daily_water_residual": 6.402167684882443e-11,
+      "max_daily_n_residual": 1.2793585635328952e-15,
+      "minimum_cell_n": 0.0,
+      "water": {
+        "initial": 1.6415963063670567,
+        "input": 1.2553200000000004,
+        "evapotranspiration": 0.03791770572559286,
+        "drainage": 0.7959740455479808,
+        "stock": 2.0630245552835653,
+        "residual": -1.900817281352829e-10
+      },
+      "nitrogen": {
+        "input": 5.585941019183981,
+        "stock": 5.5691069989236395,
+        "gas": 0.0008770300807918065,
+        "uptake": 0.0,
+        "leach": 0.01595699017954972,
+        "residual": -3.2959746043559335e-16
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "region": "HK",
+      "soil": "loam",
+      "plant": "spinach",
+      "load": 20,
+      "days": 30,
+      "requested_days": 30,
+      "max_daily_water_residual": 4.0378811405616943e-11,
+      "max_daily_n_residual": 5.717648576819556e-15,
+      "minimum_cell_n": 0.0,
+      "water": {
+        "initial": 2.324465133294261,
+        "input": 2.5489600000000006,
+        "evapotranspiration": 0.1815315943237606,
+        "drainage": 1.6901752305517235,
+        "stock": 3.0017183084736465,
+        "residual": -5.4868554144604786e-11
+      },
+      "nitrogen": {
+        "input": 19.125346918872722,
+        "stock": 18.0440572269585,
+        "gas": 0.10892785515766842,
+        "uptake": 0.0,
+        "leach": 0.9723618367565635,
+        "residual": -1.0103029524088925e-14
+      },
+      "error": null,
+      "passed": true
+    },
+    {
+      "region": "MO",
+      "soil": "clay_loam",
+      "plant": "cabbage",
+      "load": 40,
+      "days": 10,
+      "requested_days": 30,
+      "max_daily_water_residual": 4.4497738826976274e-12,
+      "max_daily_n_residual": 8.187894806610529e-16,
+      "minimum_cell_n": 0.0,
+      "water": {
+        "initial": 2.8642353790794575,
+        "input": 1.7338,
+        "evapotranspiration": 0.05066265869733209,
+        "drainage": 0.8568536109255839,
+        "stock": 3.6905191094657224,
+        "residual": -9.181544413650045e-12
+      },
+      "nitrogen": {
+        "input": 3.2414043995522634,
+        "stock": 3.234054191039333,
+        "gas": 0.003387507387116229,
+        "uptake": 0.0,
+        "leach": 0.00396270112581475,
+        "residual": -3.122502256758253e-16
+      },
+      "error": "Richards cannot converge at minimum time step; day rolled back",
+      "passed": false
+    },
+    {
+      "region": "TW",
+      "soil": "sandy_loam",
+      "plant": "tomato",
+      "load": 10,
+      "days": 30,
+      "requested_days": 30,
+      "max_daily_water_residual": 6.27635721173192e-11,
+      "max_daily_n_residual": 2.3765711620882257e-15,
+      "minimum_cell_n": 0.0,
+      "water": {
+        "initial": 1.6415963063670567,
+        "input": 1.44008,
+        "evapotranspiration": 0.17214158815068437,
+        "drainage": 0.8332729489339697,
+        "stock": 2.076261769418803,
+        "residual": -1.3640022444860733e-10
+      },
+      "nitrogen": {
+        "input": 19.227743085823697,
+        "stock": 18.757393029359697,
+        "gas": 0.151260387241459,
+        "uptake": 0.0,
+        "leach": 0.3190896692225363,
+        "residual": 4.274358644806853e-15
+      },
+      "error": null,
+      "passed": true
+    }
+  ],
+  "native": {
+    "available": true,
+    "model": "HYDRUS-1D",
+    "dimension": 1,
+    "source": "https://github.com/phydrus/source_code/tree/5796198b60002e4245d0d466f6f61bd3fae49c41",
+    "revision": "5796198b60002e4245d0d466f6f61bd3fae49c41",
+    "role": "Executable water-column verification; not a 2-D production engine",
+    "binary_sha256": "d2a0145291482ce1402b6c98241c96ab8ad93d0854199a0290cb60a5bdb59d66",
+    "executed": true,
+    "artifact_id": "298d4a7d390049ca9519bb22011e5ac9",
+    "rows": [
+      {
+        "day": 1.0,
+        "storage_m": 0.5907800000000001,
+        "cumulative_bottom_m": 0.00033923000000000004,
+        "cumulative_top_m": 0.01,
+        "head_top_m": -0.40073000000000003,
+        "head_bottom_m": -1.0
+      },
+      {
+        "day": 2.0,
+        "storage_m": 0.60044,
+        "cumulative_bottom_m": 0.00067845,
+        "cumulative_top_m": 0.02,
+        "head_top_m": -0.34419,
+        "head_bottom_m": -1.0
+      },
+      {
+        "day": 3.0,
+        "storage_m": 0.6101,
+        "cumulative_bottom_m": 0.0010177,
+        "cumulative_top_m": 0.03,
+        "head_top_m": -0.32165999999999995,
+        "head_bottom_m": -1.0
+      },
+      {
+        "day": 4.0,
+        "storage_m": 0.61976,
+        "cumulative_bottom_m": 0.0013569,
+        "cumulative_top_m": 0.04,
+        "head_top_m": -0.30995,
+        "head_bottom_m": -1.0
+      },
+      {
+        "day": 5.0,
+        "storage_m": 0.62942,
+        "cumulative_bottom_m": 0.0016961,
+        "cumulative_top_m": 0.05,
+        "head_top_m": -0.30303,
+        "head_bottom_m": -1.0
+      }
+    ],
+    "input_sha256": {
+      "Selector.in": "3942cfb684b424be89635b440e3f0c4d5b2915fd3d80b7bb9b6c3ef3239e8f44",
+      "Profile.dat": "1943844eaf8fca949e26dceb1ceff1a7108710322978f79a798d96b19561b85e",
+      "ATMOSPH.IN": "c64862b9152c3995466f5e69b0dbfdf9651e9a8e20d83ea9c1bae3dfcc3b731f"
+    },
+    "output_sha256": "47fb9d1424e7197b458f7f699565caf925d70a7c81cb0f4ca448f1c47be96655",
+    "scope": "Actual native 1-D water solve. Surface infiltration; no ET, N reactions, or lateral flow. Compare only matching column conditions.",
+    "skipped": false,
+    "comparison": [
+      {
+        "nz": 20,
+        "storage_m": 0.6294201573063014,
+        "native_storage_m": 0.62942,
+        "storage_abs_error_m": 1.5730630142929414e-07,
+        "surface_head_m": -0.29190373001905134,
+        "native_surface_head_m": -0.30303,
+        "surface_head_abs_error_m": 0.011126269980948678,
+        "bottom_m": 0.0016961260172640626,
+        "native_bottom_m": 0.0016961
+      },
+      {
+        "nz": 40,
+        "storage_m": 0.6294201573063255,
+        "native_storage_m": 0.62942,
+        "storage_abs_error_m": 1.5730632552113377e-07,
+        "surface_head_m": -0.2957640570988679,
+        "native_surface_head_m": -0.30303,
+        "surface_head_abs_error_m": 0.007265942901132139,
+        "bottom_m": 0.0016961260172640605,
+        "native_bottom_m": 0.0016961
+      },
+      {
+        "nz": 80,
+        "storage_m": 0.6294201573066728,
+        "native_storage_m": 0.62942,
+        "storage_abs_error_m": 1.5730667279889587e-07,
+        "surface_head_m": -0.2967142810685295,
+        "native_surface_head_m": -0.30303,
+        "surface_head_abs_error_m": 0.0063157189314705375,
+        "bottom_m": 0.0016961260172640605,
+        "native_bottom_m": 0.0016961
+      }
+    ],
+    "comparison_scope": "Matching 1-D surface infiltration, no ET/N, default VG parameters. Cell-centre FV versus native nodal FE; not a 2-D native validation or field calibration."
+  },
+  "seconds": 164.66142201423645,
+  "source_sha256": {
+    "backend/app.py": "864c155ee274d076a51801fa387281b3bea0c993fe0fc83bf3c1159ca5988d3a",
+    "backend/coupled.py": "8e64df421ddadde34abd1254493dad89670a58fd12557d55d1cc7b941d812d0f",
+    "backend/data_io.py": "77816b1489ebbaf7c01081d4deb2261b9c60d5c0626df1ae81325d1f0ebccfa9",
+    "backend/default_model.py": "5ec2a9b7314b3559026d028cced3dfd55448a42778503568de8a91395ef68927",
+    "backend/engine.py": "91d31467f3272710364baf2aba83576176678adf6bbf89da1b19f73762ef80a3",
+    "backend/expressions.py": "64eb8a7862a09fab78a6af7cb53fcce206f868c6c8f61259657cd1672b92d7da",
+    "backend/isolation.py": "7fdc541f0b228408d2e36af40e6687f4f19555a3b44a7dce704ce7f5cf6a99a0",
+    "backend/native_water.py": "5b360a0f9e65ff6b00053c32509277de73760827ae6bd66fca9ac4e7e36e346f",
+    "backend/spatial.py": "91f16337e42e33e047f2f6bdf255545e04c9c9cdeceb1ab1d4d258b4a99c5abd",
+    "backend/spatial_api.py": "4526d6bb4899398317f80689e6b77f325dfcee394ba79cac39b97bfaae806977",
+    "backend/theory.py": "910c78426d8b17afa452125f23a1a30059ebe46d715a03e6095a7a5ded9337da",
+    "backend/water.py": "023d15d2c947982ffdd7d0159e42f92d37f2b068349cf6674fb7ffc341c61098",
+    "backend/__init__.py": "8b6a93182298bdd1bee2a8f737176b6153f9f7f422792e31b62af9ef58f5ed98"
+  },
+  "passed": false
+}

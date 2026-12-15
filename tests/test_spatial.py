@@ -1,7 +1,10 @@
 import math
 import numpy as np
 import pytest
-from backend.spatial import Config,Plume
+from backend.spatial import Config as SpatialConfig,Plume
+
+# Regression tests of the explicitly archived pre-0.3 prescribed-flow kernel.
+def Config(**kwargs):return SpatialConfig(flow_mode="prescribed",**kwargs)
 
 def row(**changes):
     return dict(soil_org_in=0.,soil_nh_in=0.,bottom_drain=0.,temperature_c=20.,season_activity=0.,day=1.,**changes)
@@ -44,13 +47,13 @@ def test_advective_centroid_and_retardation():
     assert (run(.2)-z[10])/(run(.2/3)-z[10])==pytest.approx(3,abs=1e-8)
 
 def test_open_bottom_mass_exact_and_no_negative_cells():
-    p=Plume();p.mass[2,-1,5]=1
+    p=Plume(Config());p.mass[2,-1,5]=1
     m,leach=p.transport(p.mass[2],.1,0,.05)
     assert m.sum()+leach==pytest.approx(1,abs=1e-14)
     assert leach==pytest.approx(.05)
 
 def test_annual_source_reaction_uptake_transport_mass_balance():
-    p=Plume()
+    p=Plume(Config())
     for day in range(1,366):
         p.advance(dict(soil_org_in=2,soil_nh_in=3,bottom_drain=10,temperature_c=25,season_activity=1,day=day),40)
     b=p.snapshot()['balance']

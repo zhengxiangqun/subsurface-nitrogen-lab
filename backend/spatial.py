@@ -1,6 +1,6 @@
 """Conservative 2-D finite-volume nitrogen transport in a vertical soil section.
 
-Prescribed steady water content and downward pore velocity, not a Richards solver.
+Richards-coupled default; archived prescribed-flow cases remain reproducible.
 Mass is g N per cell (unit out-of-plane width); NH4 includes sorbed mass.
 """
 from __future__ import annotations
@@ -8,9 +8,29 @@ import copy, math
 from dataclasses import dataclass,asdict
 import numpy as np
 from .expressions import Expression
+from .water import Richards,RETENTION,CONDUCTIVITY
 
 @dataclass
 class Config:
+    flow_mode:str='richards'
+    theta_r:float=.078
+    theta_s:float=.43
+    alpha:float=3.6
+    vg_n:float=1.56
+    ksat:float=.2496
+    initial_head:float=-1.0
+    specific_storage:float=1e-5
+    max_dt:float=.1
+    wilting_theta:float=.12
+    field_capacity:float=.30
+    water_stress:str='clamp((water_content-wilting_theta)/(field_capacity-wilting_theta),0,1)'
+    bottom_boundary:str='free_drainage'
+    retention:str=RETENTION
+    conductivity:str=CONDUCTIVITY
+    pipe_water_expr:str='soil_water_mm'
+    rain_expr:str='rain_mm'
+    evaporation_expr:str='soil_evap'
+    transpiration_expr:str='pot_trans'
     width:float=4.
     depth:float=2.4
     nx:int=40
@@ -29,6 +49,19 @@ class Config:
     reaction_order:str='hydrolysis,nitrification,denitrification,uptake'
 
     def validate(self):
+        if self.flow_mode not in ('richards','prescribed'):raise ValueError('Unknown water solver')
+        if self.bottom_boundary not in ('free_drainage','closed'):raise ValueError('Unknown bottom boundary')
+        bounds={'theta_r':(0,.5),'theta_s':(.05,.8),'alpha':(.01,100),'vg_n':(1.05,5),'ksat':(1e-6,10),'initial_head':(-1000,0),'specific_storage':(1e-8,.01),'max_dt':(.001,.25)}
+        for key,(low,high) in bounds.items():
+            v=getattr(self,key)
+            if type(v) not in (int,float) or not math.isfinite(v) or not low<=v<=high:raise ValueError('Invalid hydraulic parameter: '+key)
+        if self.theta_r>=self.theta_s:raise ValueError('theta_r must be smaller than theta_s')
+        if not all(type(v) in (int,float) and math.isfinite(v) for v in (self.wilting_theta,self.field_capacity)) or not self.theta_r<self.wilting_theta<self.field_capacity<self.theta_s:raise ValueError('Require theta_r < wilting_theta < field_capacity < theta_s')
+        if not Expression(self.water_stress).dependencies <= {'water_content','wilting_theta','field_capacity','h'}:raise ValueError('Unknown water stress input')
+        for key in ('retention','conductivity'):
+            if not Expression(getattr(self,key)).dependencies <= {'h','theta_r','theta_s','alpha','n','ksat','Se'}-({'Se'} if key=='retention' else set()):raise ValueError('Unknown hydraulic function input')
+        for key in ('pipe_water_expr','rain_expr','evaporation_expr','transpiration_expr'):
+            if not Expression(getattr(self,key)).dependencies <= {'soil_water_mm','rain_mm','soil_evap','pot_trans','day','pet_mm','q_l_d','extra_water_l_d','p_area'}:raise ValueError('Unknown water boundary input')
         limits={'width':(.5,20),'depth':(.5,10),'theta':(.05,.7),'diffusivity':(0,.2),'dispersivity':(0,1),'retardation':(1,100),'pipe_depth':(0,self.depth),'source_sigma':(.01,self.width),'root_depth':(0,self.depth)}
         for key,(low,high) in limits.items():
             v=getattr(self,key)
@@ -37,7 +70,7 @@ class Config:
             if type(getattr(self,key)) is not int or not 8<=getattr(self,key)<=100:raise ValueError('Grid size must be an integer from 8 to 100')
         for name in ('hydrolysis','nitrification','denitrification','uptake'):
             expr=Expression(getattr(self,name))
-            if not expr.dependencies <= {'temperature_c','season_activity','day'}:raise ValueError('Rate expressions accept temperature_c, season_activity and day only')
+            if not expr.dependencies <= {'temperature_c','season_activity','day','water_content','water_saturation'}:raise ValueError('Unknown reaction function input')
         if not isinstance(self.reaction_order,str) or sorted(self.reaction_order.split(','))!=['denitrification','hydrolysis','nitrification','uptake']:
             raise ValueError('reaction_order must contain each of hydrolysis,nitrification,denitrification,uptake exactly once')
         return self
@@ -51,6 +84,7 @@ class Plume:
         self.history=[];self.trace={}
         self.drivers={}
         self.rates={k:Expression(getattr(c,k)) for k in ('hydrolysis','nitrification','denitrification','uptake')}
+        self.water=Richards(c) if c.flow_mode=='richards' else None
 
     def transport(self,mass,velocity,diffusion,dt):
         """Closed sides/top; no diffusive bottom flux; downward advective outflow."""
@@ -68,12 +102,16 @@ class Plume:
         # Only mutable numerical state belongs to the transaction. Copying all
         # previous history and compiled expression trees makes long runs quadratic.
         old=dict(mass=self.mass.copy(),total_in=self.total_in,gas=self.gas,uptake=self.uptake,leach=self.leach,trace=self.trace,drivers=self.drivers)
+        if self.water:old['water']=copy.deepcopy(self.water)
         length=len(self.history)
         try:return self._advance(row,area)
         except Exception:
             self.__dict__.update(old);del self.history[length:];raise
 
     def _advance(self,row,area):
+        if self.water:
+            from .coupled import advance
+            return advance(self,row,area)
         c=self.config
         if not math.isfinite(area) or area<=0:raise ValueError('Positive irrigation area required')
         required=('soil_org_in','soil_nh_in','bottom_drain','temperature_c','season_activity','day')
@@ -124,8 +162,12 @@ class Plume:
     def snapshot(self):
         c=self.config
         # g / m³ equals mg/L. NH4 concentration is aqueous mass / pore volume.
-        concentration=self.mass/(c.theta*self.dx*self.dz)
-        concentration[1]/=c.retardation
+        theta=self.water.theta if self.water else c.theta
+        concentration=self.mass/(theta*self.dx*self.dz)
+        # Fixed linear sorption capacity, referenced to the declared theta.
+        concentration[1]=self.mass[1]/((theta+c.theta*(c.retardation-1))*self.dx*self.dz) if self.water else concentration[1]/c.retardation
         return dict(config=asdict(c),drivers=self.drivers,rate_dependencies={key:sorted(expr.dependencies) for key,expr in self.rates.items()},day=len(self.history),concentration_mg_l=concentration.tolist(),trace=self.trace,history=self.history,
                     balance=dict(input=self.total_in,stock=float(self.mass.sum()),gas=self.gas,uptake=self.uptake,leach=self.leach,residual=self.total_in-float(self.mass.sum())-self.gas-self.uptake-self.leach),
-                    scope='Downstream diagnostic branch: same effluent and clock, separate soil control volume; prescribed flow, not coupled Richards physics')
+                    water=self.water.snapshot() if self.water else None,
+                    hydraulic_dependencies={key:sorted(Expression(getattr(c,key)).dependencies) for key in ('retention','conductivity','water_stress','pipe_water_expr','rain_expr','evaporation_expr','transpiration_expr')},
+                    scope=('2-D mixed Richards + conservative nitrogen flux coupling; one-way hydraulic coupling, separate downstream soil control volume' if self.water else 'Archived prescribed-flow diagnostic branch'))

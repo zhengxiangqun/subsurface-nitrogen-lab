@@ -1,0 +1,15 @@
+Pcp_File_Version=4
+*** BLOCK I
+MaxAL
+5
+lDailyVar lSinusVar lLai lBCCycles lInterc
+f f f f f
+hCritS
+0
+tAtm Prec rSoil rRoot hCritA rB hB ht tTop tBot Ampl
+1 1.0 0 0 100000 0 0 0 0 0 0
+2 1.0 0 0 100000 0 0 0 0 0 0
+3 1.0 0 0 100000 0 0 0 0 0 0
+4 1.0 0 0 100000 0 0 0 0 0 0
+5 1.0 0 0 100000 0 0 0 0 0 0
+end

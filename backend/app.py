@@ -54,13 +54,20 @@ async def lifespan(app):
     session.closed = True
 
 
-app = FastAPI(title='Subsurface Nitrogen Lab', version='0.2.0', lifespan=lifespan,
+app = FastAPI(title='Subsurface Nitrogen Lab', version='0.3.0', lifespan=lifespan,
               docs_url=None, redoc_url=None, openapi_url=None)
-from .spatial import Config as SpatialConfig
+from .spatial import Config as SpatialConfig, Plume as SpatialPlume
 from .spatial_api import register as register_spatial
+from .native_water import register as register_native_water
+register_native_water(app)
 spatial_settings=register_spatial(app,session,saved.get('spatial_config',{}) if CURRENT.exists() else {},persist_current)
 base_export=session.export_case
 session.export_case=lambda:dict(base_export(),spatial_config=spatial_settings['get']())
+
+def validate_spatial_case(case):
+    try:return SpatialPlume(SpatialConfig(**case.get('spatial_config',{})))
+    except (TypeError,ValueError) as exc:raise ModelError(str(exc)) from exc
+
 
 
 @app.middleware('http')
@@ -98,7 +105,7 @@ def bootstrap():
 
 @app.get('/api/health')
 def health():
-    return dict(service='subsurface-nitrogen-lab', version='0.2.0')
+    return dict(service='subsurface-nitrogen-lab', version='0.3.0')
 
 
 @app.get('/api/bootstrap')
@@ -255,7 +262,7 @@ def save_case(body: dict):
 def import_case(body: dict):
     case = body.get('case',{})
     if body.get('resume') and case.get('trajectory'):
-        try:SpatialConfig(**case.get('spatial_config',{})).validate()
+        try:validate_spatial_case(case)
         except (ValueError,TypeError) as exc:raise ModelError(str(exc)) from exc
         with session.lock:
             session.restore_trajectory(case)
@@ -266,7 +273,7 @@ def import_case(body: dict):
         model = CompiledModel(case['definition'])
         from .engine import validate_forcing
         rows = validate_forcing(case['forcing'],fields=model.fields)
-        SpatialConfig(**case.get('spatial_config',{})).validate()
+        validate_spatial_case(case)
     except (KeyError,TypeError,AttributeError) as exc:
         raise ModelError(' Case must include definition and forcing') from exc
     with session.lock:
