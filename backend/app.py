@@ -320,6 +320,9 @@ register_data_templates(app,lambda:session,'en')
 from .plant_api import register as register_plants
 register_plants(app,lambda:session,persist_current,bootstrap,'en')
 
+from .management import register as register_management
+register_management(app,lambda:session,persist_current,bootstrap,'en')
+
 FRONTEND = ROOT/'frontend/dist'
 if FRONTEND.exists():
     app.mount('/', StaticFiles(directory=FRONTEND, html=True),name='frontend')

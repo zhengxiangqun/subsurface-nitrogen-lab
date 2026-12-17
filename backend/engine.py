@@ -186,6 +186,8 @@ def validate_forcing(rows, start=1, fields=None):
         if record['day'] != start + index:
             raise ModelError(f' Day indices must be consecutive: Day  {index+1} Rows should be {start+index}')
         record['day'] = int(record['day'])
+        if record.get("nh4_mg_l",0)+record.get("no3_mg_l",0)>record["tn_mg_l"]+1e-10:
+            raise ModelError("NH4-N + NO3-N must not exceed TN / 铵态氮与硝态氮之和不能超过总氮")
         clean.append(record)
     return clean
 
@@ -249,9 +251,9 @@ class Session:
             seed_n=raw_planting_n(self.model.definition,raw['day'],self.state)
             export_n=values['harvest_export_n']
         else:seed_n=0.;export_n=values['crop_uptake']
-        error = math.fsum((old_stock,raw_n,seed_n,-stock,-values['gas_day'],-values['leach_day'],-export_n))
+        error = math.fsum((old_stock,raw_n,seed_n,-stock,-values['gas_day'],-values['leach_day'],-export_n,-values.get('diverted_n',0)))
         raw_water_mm = (raw['q_l_d'] + raw['extra_water_l_d']) / self.model.definition['parameters']['p_area']['value']
-        water_error = self.state['st_soil_water'] + raw_water_mm + raw['rain_mm'] - values['actual_evap'] - values['actual_trans'] - values['bottom_drain'] - new['st_soil_water']
+        water_error = self.state['st_soil_water'] + raw_water_mm + raw['rain_mm'] - values['actual_evap'] - values['actual_trans'] - values['bottom_drain'] - new['st_soil_water'] - values.get('diverted_water_l_d',0)/self.model.definition['parameters']['p_area']['value']
         n_tolerance = 1e-6 + 64*math.ulp(max(1.,old_stock,raw_n,stock))
         water_tolerance = 1e-7 + 64*math.ulp(max(1.,raw_water_mm,self.state['st_soil_water']))
         if abs(error) > n_tolerance or abs(water_error) > water_tolerance:
@@ -259,7 +261,7 @@ class Session:
         if any(values[k] < -1e-8 for k in ('gas_day', 'leach_day', 'crop_uptake', 'bottom_drain', 'actual_evap', 'actual_trans')):
             raise ModelError(' Outgoing flux is negative; not submitted today ')
         if managed:
-            expected_ledger=math.fsum((self.initial_n,new['st_cum_input'],new['st_cum_plant_input'],-stock,-new['st_cum_harvest'],-new['st_cum_gas'],-new['st_cum_leach']))
+            expected_ledger=math.fsum((self.initial_n,new['st_cum_input'],new['st_cum_plant_input'],-stock,-new['st_cum_harvest'],-new['st_cum_gas'],-new['st_cum_leach'],-new.get('st_cum_diverted',0)))
             if abs(values['n_residual']-expected_ledger)>n_tolerance:raise ModelError('Reported cumulative ledger differs from physical inventories')
             plant_error=math.fsum((self.state['st_plant_n'],seed_n,values['crop_uptake'],-new['st_plant_n'],-values['plant_litter_n'],-values['plant_replaced_n'],-values['harvest_export_n'],-values['harvest_residue_n']))
             if abs(plant_error)>n_tolerance or abs(values['planting_n']-seed_n)>n_tolerance:raise ModelError('Independent plant inventory/transplant boundary failed; day not committed')
@@ -268,6 +270,11 @@ class Session:
             for state_key,amount in [('st_cum_harvest',values['harvest_export_n']),('st_cum_plant_input',seed_n),('st_cum_residue',values['plant_litter_n']+values['plant_replaced_n']+values['harvest_residue_n'])]:
                 expected=self.state[state_key]+amount
                 if abs(new[state_key]-expected)>1e-6+64*math.ulp(max(1.,abs(expected))):raise ModelError('Independent plant cumulative ledger failed: '+state_key)
+        if self.model.definition.get('water_management'):
+            if min(values['diverted_n'],values['diverted_water_l_d'],values['soil_no_in'],values['application_fraction']) < -1e-8 or values['application_fraction']>1+1e-10:
+                raise ModelError('Invalid physical allocation fraction or diverted flux')
+            for key,amount in [('st_cum_diverted',values['diverted_n']),('st_cum_applied_n',values['applied_n']),('st_cum_diverted_water',values['diverted_water_l_d']),('st_cum_applied_water',values['soil_water_mm']*self.model.definition['parameters']['p_area']['value'])]:
+                if abs(new[key]-self.state[key]-amount)>1e-6+64*math.ulp(max(1.,abs(new[key]))):raise ModelError('Independent allocation ledger failed: '+key)
         expected_input = self.state['st_cum_input'] + raw_n
         for state_key, expected in [('st_cum_input', expected_input),
                                     ('st_cum_crop', self.state['st_cum_crop']+values['crop_uptake']),

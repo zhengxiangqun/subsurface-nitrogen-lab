@@ -129,6 +129,7 @@ def build_definition(definition,plan,language='zh'):
  plan=validate_plan(plan);d=copy.deepcopy(definition);zh=language=='zh';old=copy.deepcopy(d);old_m=d.get('plant_management',{});prior=old_m.get('generated_outputs',{})
  legacy=default_definition();legacy_expr={v:o['expr'] for n in legacy['nodes'] for v,o in n['outputs'].items()}
  custom={v:o['expr'] for n in d['nodes'] for v,o in n['outputs'].items() if (v in prior and o['expr']!=prior[v]) or (not old_m and v in legacy_expr and o['expr']!=legacy_expr[v])}
+ if old.get('water_management') and not old_m:custom.pop('n_residual',None)
  # Preserve all non-plant processes, parameters, descriptions and layout.
  owned=old_m.get('owned_nodes',[]);d['nodes']=[n for n in d['nodes'] if n['id'] not in owned]
  for k in old_m.get('owned_parameters',[]):d['parameters'].pop(k,None)
@@ -237,6 +238,12 @@ def build_definition(definition,plan,language='zh'):
  byid['nitrogen_transport']['outputs']['soil_org_new']['expr']='org_after+harvest_residue_n'
  led=byid['ledger']['outputs'];led['stock_new']['expr']='tank_liquid_n+sludge_new+soil_org_new+soil_nh_new+soil_no_new+plant_n_new'
  led['n_residual']['expr']='initial_n+cum_input+cum_plant_input-stock_new-cum_harvest-cum_gas-cum_leach'
+ if d.get('water_management'):led['n_residual']['expr']+='-cum_diverted'
+ if 'irrigation_demand' in byid:
+  for output in byid['irrigation_demand']['outputs'].values():output['expr']=re.sub(r'\bst_canopy\b','canopy_growing',output['expr'])
+  # This generated default is updated for the new calendar. Custom logic remains editable.
+  activity=byid['irrigation_demand']['outputs']['irrigation_active']
+  if activity['expr']=='1 if p_irrigation_active_only<0.5 or (season_activity>0) else 0':activity['expr']='1 if p_irrigation_active_only<0.5 or (season_activity>0 and temperature_activity>0) else 0'
  for key,expr,z,e in [('cum_harvest','st_cum_harvest+harvest_export_n','累计收获移出氮','Cumulative harvest-exported N'),('cum_plant_input','st_cum_plant_input+planting_n','累计移栽输入氮','Cumulative transplant N input'),('cum_residue','st_cum_residue+plant_litter_n+plant_replaced_n+harvest_residue_n','累计残体回归氮（内部）','Cumulative returned residue N (internal)')]:led[key]=out(key,expr,z,e)[1]
  for key,value,label,unit in [('st_plant_n',0,text('植株氮库存','Physical plant N'),'g N'),('st_plant_slot',0,text('上一日植株编号','Previous plant period'),'1'),('st_plant_age',0,text('上一日植株年龄','Previous plant age'),'d'),('st_cum_harvest',0,text('累计收获移出氮','Cumulative harvest N'),'g N'),('st_cum_plant_input',0,text('累计移栽输入氮','Cumulative transplant N'),'g N'),('st_cum_residue',0,text('累计还田氮（内部）','Cumulative residue N (internal)'),'g N')]:d['states'].setdefault(key,dict(value=value,label=label,unit=unit,model='dssat' if not key.startswith('st_cum_') else 'ledger'))
  d['states']['st_biomass']['value']=d['states']['st_biomass']['value'] if old_m else 0;d['states']['st_biomass']['label']=text('站立植株干物质','Standing plant dry matter')

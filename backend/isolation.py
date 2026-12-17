@@ -70,7 +70,7 @@ def evaluate(session,body):
         if body['kind']=='model':
             if body['id']=='adm1':
                 before=sum(original.get(f'st_tank{i}_{k}',0) for i in range(1,4) for k in ('org','nh'))+original['st_sludge']
-                balances['local_n_residual_g']=before+values['feed_n']-values['tank_liquid_n']-values['sludge_new']-values['soil_org_in']-values['soil_nh_in']
+                balances['local_n_residual_g']=before+values['feed_n']-values['tank_liquid_n']-values['sludge_new']-values.get('distribution_org',values.get('soil_org_in',0))-values.get('distribution_nh',values.get('soil_nh_in',0))-values.get('distribution_no',values.get('soil_no_in',0))
             elif body['id']=='hydrus':balances['local_water_residual_mm']=values['water_residual']
             elif body['id']=='dndc':
                 balances['local_n_residual_g']=values['org_pool']+values['nh_pool']+values['no_pool']-values['org_after']-values['nh_available']-values['no_available']-values['gas_day']

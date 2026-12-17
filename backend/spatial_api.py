@@ -31,7 +31,17 @@ def register(app,session,initial_config=None,on_change=lambda:None):
                 except ValueError as exc:raise ModelError(str(exc)) from exc
                 identities.append(current[i])
                 if monotonic()-started>1.5:break
-            return dict(cache.snapshot(),target_day=len(current),catching_up=len(identities)<len(current))
+            return dict(cache.snapshot(),target_day=len(current),catching_up=len(identities)<len(current),process_revision=current_revision)
+
+    @app.get('/api/spatial/comparison')
+    def spatial_comparison():
+        from .comparison import compare
+        # Diagnostics read the accepted cache; they must not advance a second solver.
+        with lock:view=copy.deepcopy(dict(cache.snapshot(),process_revision=revision))
+        with session.lock:
+            if view['process_revision']!=session.revision:raise ModelError('Revision changed; refresh comparison')
+            definition=copy.deepcopy(session.model.definition);history=copy.deepcopy(session.history)
+        return compare(definition,history,view)
 
     @app.post('/api/spatial/config')
     def spatial_config(body:dict):

@@ -23,3 +23,7 @@ test('Custom physical inventories remain in other inventory; legacy uptake-expor
   const f=nitrogenFates([...states,'custom'],{...base,custom:7},true);assert.equal(f.otherInventory,807);assert.equal(f.total,1007);
   const old=nitrogenFates(['soil','tank'],base,false);assert.equal(old.otherInventory,800);assert.equal(old.cropDestination,250);assert.equal(old.total,1150);
 });
+
+test('Unapplied effluent is a separate external destination, never plant uptake or treatment removal',()=>{
+ const f=nitrogenFates(states,{...base,st_cum_diverted:45},true);assert.equal(f.diverted,45);assert.equal(f.total,1045);assert.equal(f.cropDestination,100);
+});

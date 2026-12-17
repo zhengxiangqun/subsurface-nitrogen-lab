@@ -3,6 +3,8 @@ import {ReactFlow,Background,Controls,useNodesState,Position,MarkerType} from '@
 import type {Node} from '@xyflow/react';
 import type {Snapshot} from './types';
 import MathFormula from './MathFormula';
+import ModelComparison from './ModelComparison';
+import './management.css';
 import {spatialEquations,spatialRateSymbols,legacySpatialEquations,managedSpatialEquations} from './spatial_math';
 import {rateInputLinks,hydraulicInputLinks} from './spatial_wiring';
 
@@ -113,6 +115,7 @@ export default function SpatialView({snapshot,token}:{snapshot:Snapshot;token:st
    <rect x="70" y="410" width="250" height="12" fill="url(#concentration-scale)"/><text x="335" y="421" fill="#cbdde9">{minimum.toPrecision(3)} → {maximum.toPrecision(4)} {effectiveField==='nitrogen'?'mg N/L':effectiveField==='moisture'?'m³/m³':effectiveField==='head'?'m':'m/d'}</text>
   </svg>
   <div className="spatial-ledger">{Object.entries(data.balance).map(([key,value])=><span key={key}>{key}: <strong>{value.toPrecision(5)}</strong> g N</span>)}</div>
+  <ModelComparison snapshot={snapshot} data={data} language="en"/>
   {data.water&&<><h3>Independent water ledger</h3><div className="spatial-ledger">{Object.entries(data.water.balance).map(([key,value])=><span key={key}>{key}: <strong>{value.toPrecision(6)}</strong> m³</span>)}</div><div className="spatial-stages">{['water_input','water_et','water_drainage','water_stock','water_residual'].map(field=><div key={field}>{field}<Spark rows={data.history} field={field}/></div>)}</div></>}
   <h3>Executable internal circuit</h3><p>Click a block for its connected inputs, outputs, equations and role. All curves use calculated values. The operation order within each CFL substep is stated in the transport block.</p>
   <p>Drag blocks to arrange them. Drag a reaction output pin onto another reaction input pin to change the actual operator sequence; the completed days are recomputed. Current order: {String(data.config.reaction_order).replaceAll(',', ' → ')}. Transport and ledger boundary links preserve the conservative scheme.</p>

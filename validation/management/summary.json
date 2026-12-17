@@ -1,0 +1,852 @@
+{
+  "scope": "Synthetic function/physics regression; not field validation. No adjustment of solver parameter bounds or conservation thresholds.",
+  "analytical_checks": [
+    {
+      "rate_per_day": 0.01,
+      "days": 30,
+      "initial_g_N": 0.1,
+      "stock_expected": 0.0740818220681718,
+      "stock_computed": 0.07408182206817177,
+      "error": 2.7755575615628914e-17
+    },
+    {
+      "rate_per_day": 0.2613647641344075,
+      "days": 30,
+      "initial_g_N": 0.1,
+      "stock_expected": 3.9329801560760856e-05,
+      "stock_computed": 3.932980156076087e-05,
+      "error": 1.3552527156068805e-20
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "mode_0_default_2d",
+      "days": 365,
+      "settings": {
+        "speciation": 1,
+        "mode": 0,
+        "max_load": 5.0,
+        "target_theta": 0.3,
+        "active_only": 1,
+        "root_water": 1
+      },
+      "spatial_config": {
+        "flow_mode": "richards",
+        "theta_r": 0.078,
+        "theta_s": 0.43,
+        "alpha": 3.6,
+        "vg_n": 1.56,
+        "ksat": 0.2496,
+        "initial_head": -1.0,
+        "specific_storage": 1e-05,
+        "max_dt": 0.1,
+        "wilting_theta": 0.12,
+        "field_capacity": 0.3,
+        "water_stress": "clamp((water_content-wilting_theta)/(field_capacity-wilting_theta),0,1)",
+        "bottom_boundary": "free_drainage",
+        "retention": "theta_r+(theta_s-theta_r)/(1+(alpha*max(-h,0))**n)**(1-1/n)",
+        "conductivity": "ksat*Se**0.5*(1-(1-Se**(1/(1-1/n)))**(1-1/n))**2",
+        "pipe_water_expr": "soil_water_mm",
+        "rain_expr": "rain_mm",
+        "evaporation_expr": "soil_evap",
+        "transpiration_expr": "pot_trans",
+        "width": 4.0,
+        "depth": 2.4,
+        "nx": 8,
+        "nz": 12,
+        "theta": 0.3,
+        "pipe_depth": 0.3,
+        "source_sigma": 0.12,
+        "diffusivity": 0.003,
+        "dispersivity": 0.05,
+        "retardation": 3.0,
+        "root_depth": 0.6,
+        "hydrolysis": "0.02*2**((temperature_c-20)/10)",
+        "nitrification": "0.04*2**((temperature_c-20)/10)",
+        "denitrification": "0.006*2**((temperature_c-20)/10)",
+        "uptake": "0.01*max(0,season_activity)",
+        "reaction_order": "hydrolysis,nitrification,denitrification,uptake"
+      },
+      "comparison": {
+        "day": 365,
+        "process_target": 365,
+        "spatial_target": 365,
+        "aligned": true,
+        "metrics": [
+          {
+            "key": "applied_n",
+            "unit": "g N/m²",
+            "process": 199.0465476127641,
+            "spatial": 199.0465476127641,
+            "difference": 0.0
+          },
+          {
+            "key": "applied_nitrate",
+            "unit": "g N/m²",
+            "process": 36.5,
+            "spatial": 36.5,
+            "difference": 0.0
+          },
+          {
+            "key": "uptake",
+            "unit": "g N/m²",
+            "process": 64.1292402277104,
+            "spatial": 9.46407333164504,
+            "difference": -54.66516689606536
+          },
+          {
+            "key": "harvest",
+            "unit": "g N/m²",
+            "process": 36.7524419940846,
+            "spatial": 5.4569657823034685,
+            "difference": -31.29547621178113
+          },
+          {
+            "key": "gas",
+            "unit": "g N/m²",
+            "process": 56.416620805292254,
+            "spatial": 51.28283202398182,
+            "difference": -5.133788781310436
+          },
+          {
+            "key": "leach",
+            "unit": "g N/m²",
+            "process": 59.095444708052526,
+            "spatial": 88.09710051644593,
+            "difference": 29.00165580839341
+          },
+          {
+            "key": "soil_stock",
+            "unit": "g N/m²",
+            "process": 46.78204010533479,
+            "spatial": 54.209649290032814,
+            "difference": 7.427609184698028
+          },
+          {
+            "key": "plant_stock",
+            "unit": "g N/m²",
+            "process": 0.0,
+            "spatial": 0.0,
+            "difference": 0.0
+          },
+          {
+            "key": "infiltration",
+            "unit": "mm",
+            "process": 4142.0,
+            "spatial": 4142.0,
+            "difference": 0.0
+          },
+          {
+            "key": "drainage",
+            "unit": "mm",
+            "process": 2960.9790045554305,
+            "spatial": 3113.190767654055,
+            "difference": 152.2117630986245
+          },
+          {
+            "key": "evapotranspiration",
+            "unit": "mm",
+            "process": 1008.8242056472302,
+            "spatial": 826.5854705867032,
+            "difference": -182.238735060527
+          }
+        ],
+        "factors": [
+          {
+            "id": "hydrology",
+            "process": "Well-mixed finite reservoir, daily ET then gravity flushing",
+            "spatial": "Substepped 2-D Richards, local stress, signed Darcy advection and dispersion",
+            "kind": "different_equations"
+          },
+          {
+            "id": "control_volume",
+            "process": {
+              "depth_m": 1,
+              "initial_soil_n_g_m2": 0.0
+            },
+            "spatial": {
+              "depth_m": 2.4,
+              "initial_soil_n_g_m2": 0
+            },
+            "kind": "initial_and_boundary"
+          },
+          {
+            "id": "reaction_laws",
+            "process": {
+              "mineralization": "org_pool*(1-exp(-p_mineral_rate*t_factor*moisture_activity))",
+              "nitrification": "nh_after*(1-exp(-p_nitr_rate*t_factor*oxygen_activity))",
+              "denitrification": "min(no_nitr*(1-exp(-p_denit_rate*t_factor*anoxia*carbon_limit)),cod_after/p_cod_per_n)",
+              "nh3_loss": "nh_nitr*(1-exp(-p_vol_rate*t_factor))"
+            },
+            "spatial": {
+              "hydrolysis": "0.02*2**((temperature_c-20)/10)",
+              "nitrification": "0.04*2**((temperature_c-20)/10)",
+              "denitrification": "0.006*2**((temperature_c-20)/10)"
+            },
+            "kind": "different_rates_and_limiters"
+          },
+          {
+            "id": "root_supply",
+            "process": "(nh_available+no_available)*crop_root_access_coeff*root_access",
+            "spatial": "0.01*max(0,season_activity)",
+            "kind": "daily_accessible_fraction_vs_local_kinetics"
+          },
+          {
+            "id": "demand_cap",
+            "process": "growth_potential*crop_plant_n_frac",
+            "spatial": "Shares circuit n_demand as a ceiling; local transport and uptake kinetics still limit actual uptake",
+            "kind": "shared_cap_not_shared_result"
+          },
+          {
+            "id": "gas_accounting",
+            "process": "NH3 + nitrification N2O + denitrification",
+            "spatial": "Nitrate denitrification only; no NH3 or separate nitrification N2O",
+            "kind": "different_pathways"
+          },
+          {
+            "id": "timing",
+            "process": "Daily reaction -> uptake -> mixed flushing",
+            "spatial": "Accepted water substep -> advection/dispersion -> editable reaction order",
+            "kind": "operator_splitting"
+          }
+        ],
+        "local_uptake": {
+          "demand_g_N_m2": 64.1292402277104,
+          "kinetic_proposal_g_N_m2": 10.1225054605729,
+          "actual_g_N_m2": 9.46407333164504,
+          "root_exposure_g_N_d_m2": 1883.4981772840479
+        },
+        "scope": "Read-only paired diagnostics; matching totals does not validate physics. Different control volumes are not added and no automatic calibration is performed."
+      },
+      "max_daily_process_n_residual_g": 5.688782778179302e-13,
+      "max_daily_process_water_residual_mm": 0.0,
+      "max_daily_spatial_n_residual_g": 8.14071032806396e-14,
+      "max_daily_spatial_water_residual_m3": 9.013589874484751e-11,
+      "cumulative_diverted_n_g": 0.0,
+      "cumulative_diverted_water_l": 0.0,
+      "passed": true
+    },
+    {
+      "case_id": "mode_0_matched_depth",
+      "days": 365,
+      "settings": {
+        "speciation": 1,
+        "mode": 0,
+        "max_load": 5.0,
+        "target_theta": 0.3,
+        "active_only": 1,
+        "root_water": 1
+      },
+      "spatial_config": {
+        "flow_mode": "richards",
+        "theta_r": 0.078,
+        "theta_s": 0.43,
+        "alpha": 3.6,
+        "vg_n": 1.56,
+        "ksat": 0.2496,
+        "initial_head": -1.0,
+        "specific_storage": 1e-05,
+        "max_dt": 0.1,
+        "wilting_theta": 0.12,
+        "field_capacity": 0.3,
+        "water_stress": "clamp((water_content-wilting_theta)/(field_capacity-wilting_theta),0,1)",
+        "bottom_boundary": "free_drainage",
+        "retention": "theta_r+(theta_s-theta_r)/(1+(alpha*max(-h,0))**n)**(1-1/n)",
+        "conductivity": "ksat*Se**0.5*(1-(1-Se**(1/(1-1/n)))**(1-1/n))**2",
+        "pipe_water_expr": "soil_water_mm",
+        "rain_expr": "rain_mm",
+        "evaporation_expr": "soil_evap",
+        "transpiration_expr": "pot_trans",
+        "width": 4.0,
+        "depth": 1.0,
+        "nx": 8,
+        "nz": 12,
+        "theta": 0.3,
+        "pipe_depth": 0.3,
+        "source_sigma": 0.12,
+        "diffusivity": 0.003,
+        "dispersivity": 0.05,
+        "retardation": 3.0,
+        "root_depth": 0.6,
+        "hydrolysis": "0.02*2**((temperature_c-20)/10)",
+        "nitrification": "0.04*2**((temperature_c-20)/10)",
+        "denitrification": "0.006*2**((temperature_c-20)/10)",
+        "uptake": "0.01*max(0,season_activity)",
+        "reaction_order": "hydrolysis,nitrification,denitrification,uptake"
+      },
+      "comparison": {
+        "day": 365,
+        "process_target": 365,
+        "spatial_target": 365,
+        "aligned": true,
+        "metrics": [
+          {
+            "key": "applied_n",
+            "unit": "g N/m²",
+            "process": 199.0465476127641,
+            "spatial": 199.0465476127641,
+            "difference": 0.0
+          },
+          {
+            "key": "applied_nitrate",
+            "unit": "g N/m²",
+            "process": 36.5,
+            "spatial": 36.5,
+            "difference": 0.0
+          },
+          {
+            "key": "uptake",
+            "unit": "g N/m²",
+            "process": 64.1292402277104,
+            "spatial": 9.404060169519157,
+            "difference": -54.72518005819124
+          },
+          {
+            "key": "harvest",
+            "unit": "g N/m²",
+            "process": 36.7524419940846,
+            "spatial": 5.422011176500355,
+            "difference": -31.330430817584244
+          },
+          {
+            "key": "gas",
+            "unit": "g N/m²",
+            "process": 56.416620805292254,
+            "spatial": 21.347024637744784,
+            "difference": -35.06959616754747
+          },
+          {
+            "key": "leach",
+            "unit": "g N/m²",
+            "process": 59.095444708052526,
+            "spatial": 138.70539430876514,
+            "difference": 79.60994960071261
+          },
+          {
+            "key": "soil_stock",
+            "unit": "g N/m²",
+            "process": 46.78204010533479,
+            "spatial": 33.572117489753786,
+            "difference": -13.209922615581
+          },
+          {
+            "key": "plant_stock",
+            "unit": "g N/m²",
+            "process": 0.0,
+            "spatial": 0.0,
+            "difference": 0.0
+          },
+          {
+            "key": "infiltration",
+            "unit": "mm",
+            "process": 4142.0,
+            "spatial": 4142.0,
+            "difference": 0.0
+          },
+          {
+            "key": "drainage",
+            "unit": "mm",
+            "process": 2960.9790045554305,
+            "spatial": 3277.745515280958,
+            "difference": 316.7665107255275
+          },
+          {
+            "key": "evapotranspiration",
+            "unit": "mm",
+            "process": 1008.8242056472302,
+            "spatial": 799.0075738393618,
+            "difference": -209.81663180786836
+          }
+        ],
+        "factors": [
+          {
+            "id": "hydrology",
+            "process": "Well-mixed finite reservoir, daily ET then gravity flushing",
+            "spatial": "Substepped 2-D Richards, local stress, signed Darcy advection and dispersion",
+            "kind": "different_equations"
+          },
+          {
+            "id": "control_volume",
+            "process": {
+              "depth_m": 1,
+              "initial_soil_n_g_m2": 0.0
+            },
+            "spatial": {
+              "depth_m": 1.0,
+              "initial_soil_n_g_m2": 0
+            },
+            "kind": "initial_and_boundary"
+          },
+          {
+            "id": "reaction_laws",
+            "process": {
+              "mineralization": "org_pool*(1-exp(-p_mineral_rate*t_factor*moisture_activity))",
+              "nitrification": "nh_after*(1-exp(-p_nitr_rate*t_factor*oxygen_activity))",
+              "denitrification": "min(no_nitr*(1-exp(-p_denit_rate*t_factor*anoxia*carbon_limit)),cod_after/p_cod_per_n)",
+              "nh3_loss": "nh_nitr*(1-exp(-p_vol_rate*t_factor))"
+            },
+            "spatial": {
+              "hydrolysis": "0.02*2**((temperature_c-20)/10)",
+              "nitrification": "0.04*2**((temperature_c-20)/10)",
+              "denitrification": "0.006*2**((temperature_c-20)/10)"
+            },
+            "kind": "different_rates_and_limiters"
+          },
+          {
+            "id": "root_supply",
+            "process": "(nh_available+no_available)*crop_root_access_coeff*root_access",
+            "spatial": "0.01*max(0,season_activity)",
+            "kind": "daily_accessible_fraction_vs_local_kinetics"
+          },
+          {
+            "id": "demand_cap",
+            "process": "growth_potential*crop_plant_n_frac",
+            "spatial": "Shares circuit n_demand as a ceiling; local transport and uptake kinetics still limit actual uptake",
+            "kind": "shared_cap_not_shared_result"
+          },
+          {
+            "id": "gas_accounting",
+            "process": "NH3 + nitrification N2O + denitrification",
+            "spatial": "Nitrate denitrification only; no NH3 or separate nitrification N2O",
+            "kind": "different_pathways"
+          },
+          {
+            "id": "timing",
+            "process": "Daily reaction -> uptake -> mixed flushing",
+            "spatial": "Accepted water substep -> advection/dispersion -> editable reaction order",
+            "kind": "operator_splitting"
+          }
+        ],
+        "local_uptake": {
+          "demand_g_N_m2": 64.1292402277104,
+          "kinetic_proposal_g_N_m2": 10.063188494788518,
+          "actual_g_N_m2": 9.404060169519157,
+          "root_exposure_g_N_d_m2": 1881.9223401060688
+        },
+        "scope": "Read-only paired diagnostics; matching totals does not validate physics. Different control volumes are not added and no automatic calibration is performed."
+      },
+      "max_daily_process_n_residual_g": 5.688782778179302e-13,
+      "max_daily_process_water_residual_mm": 0.0,
+      "max_daily_spatial_n_residual_g": 5.820344206597383e-14,
+      "max_daily_spatial_water_residual_m3": 7.49900141983062e-11,
+      "cumulative_diverted_n_g": 0.0,
+      "cumulative_diverted_water_l": 0.0,
+      "passed": true
+    },
+    {
+      "case_id": "mode_1_default_2d",
+      "days": 365,
+      "settings": {
+        "speciation": 1,
+        "mode": 1,
+        "max_load": 5.0,
+        "target_theta": 0.3,
+        "active_only": 1,
+        "root_water": 1
+      },
+      "spatial_config": {
+        "flow_mode": "richards",
+        "theta_r": 0.078,
+        "theta_s": 0.43,
+        "alpha": 3.6,
+        "vg_n": 1.56,
+        "ksat": 0.2496,
+        "initial_head": -1.0,
+        "specific_storage": 1e-05,
+        "max_dt": 0.1,
+        "wilting_theta": 0.12,
+        "field_capacity": 0.3,
+        "water_stress": "clamp((water_content-wilting_theta)/(field_capacity-wilting_theta),0,1)",
+        "bottom_boundary": "free_drainage",
+        "retention": "theta_r+(theta_s-theta_r)/(1+(alpha*max(-h,0))**n)**(1-1/n)",
+        "conductivity": "ksat*Se**0.5*(1-(1-Se**(1/(1-1/n)))**(1-1/n))**2",
+        "pipe_water_expr": "soil_water_mm",
+        "rain_expr": "rain_mm",
+        "evaporation_expr": "soil_evap",
+        "transpiration_expr": "pot_trans",
+        "width": 4.0,
+        "depth": 2.4,
+        "nx": 8,
+        "nz": 12,
+        "theta": 0.3,
+        "pipe_depth": 0.3,
+        "source_sigma": 0.12,
+        "diffusivity": 0.003,
+        "dispersivity": 0.05,
+        "retardation": 3.0,
+        "root_depth": 0.6,
+        "hydrolysis": "0.02*2**((temperature_c-20)/10)",
+        "nitrification": "0.04*2**((temperature_c-20)/10)",
+        "denitrification": "0.006*2**((temperature_c-20)/10)",
+        "uptake": "0.01*max(0,season_activity)",
+        "reaction_order": "hydrolysis,nitrification,denitrification,uptake"
+      },
+      "comparison": {
+        "day": 365,
+        "process_target": 365,
+        "spatial_target": 365,
+        "aligned": true,
+        "metrics": [
+          {
+            "key": "applied_n",
+            "unit": "g N/m²",
+            "process": 99.52327380638205,
+            "spatial": 99.52327380638205,
+            "difference": 0.0
+          },
+          {
+            "key": "applied_nitrate",
+            "unit": "g N/m²",
+            "process": 18.25,
+            "spatial": 18.25,
+            "difference": 0.0
+          },
+          {
+            "key": "uptake",
+            "unit": "g N/m²",
+            "process": 51.069957887443266,
+            "spatial": 7.396183664579579,
+            "difference": -43.673774222863685
+          },
+          {
+            "key": "harvest",
+            "unit": "g N/m²",
+            "process": 29.272834689912933,
+            "spatial": 4.273763407864798,
+            "difference": -24.999071282048135
+          },
+          {
+            "key": "gas",
+            "unit": "g N/m²",
+            "process": 25.088122380925544,
+            "spatial": 35.38860621830422,
+            "difference": 10.300483837378675
+          },
+          {
+            "key": "leach",
+            "unit": "g N/m²",
+            "process": 16.79446502279583,
+            "spatial": 23.897686130199066,
+            "difference": 7.103221107403236
+          },
+          {
+            "key": "soil_stock",
+            "unit": "g N/m²",
+            "process": 28.367851712747722,
+            "spatial": 35.96321805001405,
+            "difference": 7.595366337266327
+          },
+          {
+            "key": "plant_stock",
+            "unit": "g N/m²",
+            "process": 0.0,
+            "spatial": 0.0,
+            "difference": 0.0
+          },
+          {
+            "key": "infiltration",
+            "unit": "mm",
+            "process": 2317.0,
+            "spatial": 2317.0,
+            "difference": 0.0
+          },
+          {
+            "key": "drainage",
+            "unit": "mm",
+            "process": 1162.9498787136042,
+            "spatial": 1400.2860854381152,
+            "difference": 237.33620672451093
+          },
+          {
+            "key": "evapotranspiration",
+            "unit": "mm",
+            "process": 1008.8242056472302,
+            "spatial": 772.3953725191739,
+            "difference": -236.42883312805634
+          }
+        ],
+        "factors": [
+          {
+            "id": "hydrology",
+            "process": "Well-mixed finite reservoir, daily ET then gravity flushing",
+            "spatial": "Substepped 2-D Richards, local stress, signed Darcy advection and dispersion",
+            "kind": "different_equations"
+          },
+          {
+            "id": "control_volume",
+            "process": {
+              "depth_m": 1,
+              "initial_soil_n_g_m2": 0.0
+            },
+            "spatial": {
+              "depth_m": 2.4,
+              "initial_soil_n_g_m2": 0
+            },
+            "kind": "initial_and_boundary"
+          },
+          {
+            "id": "reaction_laws",
+            "process": {
+              "mineralization": "org_pool*(1-exp(-p_mineral_rate*t_factor*moisture_activity))",
+              "nitrification": "nh_after*(1-exp(-p_nitr_rate*t_factor*oxygen_activity))",
+              "denitrification": "min(no_nitr*(1-exp(-p_denit_rate*t_factor*anoxia*carbon_limit)),cod_after/p_cod_per_n)",
+              "nh3_loss": "nh_nitr*(1-exp(-p_vol_rate*t_factor))"
+            },
+            "spatial": {
+              "hydrolysis": "0.02*2**((temperature_c-20)/10)",
+              "nitrification": "0.04*2**((temperature_c-20)/10)",
+              "denitrification": "0.006*2**((temperature_c-20)/10)"
+            },
+            "kind": "different_rates_and_limiters"
+          },
+          {
+            "id": "root_supply",
+            "process": "(nh_available+no_available)*crop_root_access_coeff*root_access",
+            "spatial": "0.01*max(0,season_activity)",
+            "kind": "daily_accessible_fraction_vs_local_kinetics"
+          },
+          {
+            "id": "demand_cap",
+            "process": "growth_potential*crop_plant_n_frac",
+            "spatial": "Shares circuit n_demand as a ceiling; local transport and uptake kinetics still limit actual uptake",
+            "kind": "shared_cap_not_shared_result"
+          },
+          {
+            "id": "gas_accounting",
+            "process": "NH3 + nitrification N2O + denitrification",
+            "spatial": "Nitrate denitrification only; no NH3 or separate nitrification N2O",
+            "kind": "different_pathways"
+          },
+          {
+            "id": "timing",
+            "process": "Daily reaction -> uptake -> mixed flushing",
+            "spatial": "Accepted water substep -> advection/dispersion -> editable reaction order",
+            "kind": "operator_splitting"
+          }
+        ],
+        "local_uptake": {
+          "demand_g_N_m2": 64.1292402277104,
+          "kinetic_proposal_g_N_m2": 7.690680445214225,
+          "actual_g_N_m2": 7.396183664579579,
+          "root_exposure_g_N_d_m2": 1411.5720260850064
+        },
+        "scope": "Read-only paired diagnostics; matching totals does not validate physics. Different control volumes are not added and no automatic calibration is performed."
+      },
+      "max_daily_process_n_residual_g": 3.7925218521195347e-13,
+      "max_daily_process_water_residual_mm": 5.684341886080802e-14,
+      "max_daily_spatial_n_residual_g": 6.128431095930864e-14,
+      "max_daily_spatial_water_residual_m3": 5.1302961878718634e-11,
+      "cumulative_diverted_n_g": 3980.9309522552808,
+      "cumulative_diverted_water_l": 73000.0,
+      "passed": true
+    },
+    {
+      "case_id": "mode_2_default_2d",
+      "days": 365,
+      "settings": {
+        "speciation": 1,
+        "mode": 2,
+        "max_load": 5.0,
+        "target_theta": 0.3,
+        "active_only": 1,
+        "root_water": 1
+      },
+      "spatial_config": {
+        "flow_mode": "richards",
+        "theta_r": 0.078,
+        "theta_s": 0.43,
+        "alpha": 3.6,
+        "vg_n": 1.56,
+        "ksat": 0.2496,
+        "initial_head": -1.0,
+        "specific_storage": 1e-05,
+        "max_dt": 0.1,
+        "wilting_theta": 0.12,
+        "field_capacity": 0.3,
+        "water_stress": "clamp((water_content-wilting_theta)/(field_capacity-wilting_theta),0,1)",
+        "bottom_boundary": "free_drainage",
+        "retention": "theta_r+(theta_s-theta_r)/(1+(alpha*max(-h,0))**n)**(1-1/n)",
+        "conductivity": "ksat*Se**0.5*(1-(1-Se**(1/(1-1/n)))**(1-1/n))**2",
+        "pipe_water_expr": "soil_water_mm",
+        "rain_expr": "rain_mm",
+        "evaporation_expr": "soil_evap",
+        "transpiration_expr": "pot_trans",
+        "width": 4.0,
+        "depth": 2.4,
+        "nx": 8,
+        "nz": 12,
+        "theta": 0.3,
+        "pipe_depth": 0.3,
+        "source_sigma": 0.12,
+        "diffusivity": 0.003,
+        "dispersivity": 0.05,
+        "retardation": 3.0,
+        "root_depth": 0.6,
+        "hydrolysis": "0.02*2**((temperature_c-20)/10)",
+        "nitrification": "0.04*2**((temperature_c-20)/10)",
+        "denitrification": "0.006*2**((temperature_c-20)/10)",
+        "uptake": "0.01*max(0,season_activity)",
+        "reaction_order": "hydrolysis,nitrification,denitrification,uptake"
+      },
+      "comparison": {
+        "day": 365,
+        "process_target": 365,
+        "spatial_target": 365,
+        "aligned": true,
+        "metrics": [
+          {
+            "key": "applied_n",
+            "unit": "g N/m²",
+            "process": 36.80191750455727,
+            "spatial": 36.80191750455727,
+            "difference": 0.0
+          },
+          {
+            "key": "applied_nitrate",
+            "unit": "g N/m²",
+            "process": 6.649608107216627,
+            "spatial": 6.649608107216628,
+            "difference": 8.881784197001252e-16
+          },
+          {
+            "key": "uptake",
+            "unit": "g N/m²",
+            "process": 31.863022911522005,
+            "spatial": 4.446902190712706,
+            "difference": -27.4161207208093
+          },
+          {
+            "key": "harvest",
+            "unit": "g N/m²",
+            "process": 18.283388780940022,
+            "spatial": 2.569564940714445,
+            "difference": -15.713823840225578
+          },
+          {
+            "key": "gas",
+            "unit": "g N/m²",
+            "process": 4.5300626019275665,
+            "spatial": 15.40857811022962,
+            "difference": 10.878515508302053
+          },
+          {
+            "key": "leach",
+            "unit": "g N/m²",
+            "process": 0.3848108809498306,
+            "spatial": 2.0137951765608224,
+            "difference": 1.6289842956109917
+          },
+          {
+            "key": "soil_stock",
+            "unit": "g N/m²",
+            "process": 13.60365524073986,
+            "spatial": 16.809979277052406,
+            "difference": 3.2063240363125463
+          },
+          {
+            "key": "plant_stock",
+            "unit": "g N/m²",
+            "process": 0.0,
+            "spatial": 0.0,
+            "difference": 0.0
+          },
+          {
+            "key": "infiltration",
+            "unit": "mm",
+            "process": 1156.9608107216627,
+            "spatial": 1156.960810721663,
+            "difference": 2.2737367544323206e-13
+          },
+          {
+            "key": "drainage",
+            "unit": "mm",
+            "process": 48.1366050744329,
+            "spatial": 428.69703454729796,
+            "difference": 380.56042947286505
+          },
+          {
+            "key": "evapotranspiration",
+            "unit": "mm",
+            "process": 1008.8242056472302,
+            "spatial": 660.4113210452598,
+            "difference": -348.4128846019704
+          }
+        ],
+        "factors": [
+          {
+            "id": "hydrology",
+            "process": "Well-mixed finite reservoir, daily ET then gravity flushing",
+            "spatial": "Substepped 2-D Richards, local stress, signed Darcy advection and dispersion",
+            "kind": "different_equations"
+          },
+          {
+            "id": "control_volume",
+            "process": {
+              "depth_m": 1,
+              "initial_soil_n_g_m2": 0.0
+            },
+            "spatial": {
+              "depth_m": 2.4,
+              "initial_soil_n_g_m2": 0
+            },
+            "kind": "initial_and_boundary"
+          },
+          {
+            "id": "reaction_laws",
+            "process": {
+              "mineralization": "org_pool*(1-exp(-p_mineral_rate*t_factor*moisture_activity))",
+              "nitrification": "nh_after*(1-exp(-p_nitr_rate*t_factor*oxygen_activity))",
+              "denitrification": "min(no_nitr*(1-exp(-p_denit_rate*t_factor*anoxia*carbon_limit)),cod_after/p_cod_per_n)",
+              "nh3_loss": "nh_nitr*(1-exp(-p_vol_rate*t_factor))"
+            },
+            "spatial": {
+              "hydrolysis": "0.02*2**((temperature_c-20)/10)",
+              "nitrification": "0.04*2**((temperature_c-20)/10)",
+              "denitrification": "0.006*2**((temperature_c-20)/10)"
+            },
+            "kind": "different_rates_and_limiters"
+          },
+          {
+            "id": "root_supply",
+            "process": "(nh_available+no_available)*crop_root_access_coeff*root_access",
+            "spatial": "0.01*max(0,season_activity)",
+            "kind": "daily_accessible_fraction_vs_local_kinetics"
+          },
+          {
+            "id": "demand_cap",
+            "process": "growth_potential*crop_plant_n_frac",
+            "spatial": "Shares circuit n_demand as a ceiling; local transport and uptake kinetics still limit actual uptake",
+            "kind": "shared_cap_not_shared_result"
+          },
+          {
+            "id": "gas_accounting",
+            "process": "NH3 + nitrification N2O + denitrification",
+            "spatial": "Nitrate denitrification only; no NH3 or separate nitrification N2O",
+            "kind": "different_pathways"
+          },
+          {
+            "id": "timing",
+            "process": "Daily reaction -> uptake -> mixed flushing",
+            "spatial": "Accepted water substep -> advection/dispersion -> editable reaction order",
+            "kind": "operator_splitting"
+          }
+        ],
+        "local_uptake": {
+          "demand_g_N_m2": 64.1292402277104,
+          "kinetic_proposal_g_N_m2": 4.487942988913416,
+          "actual_g_N_m2": 4.446902190712706,
+          "root_exposure_g_N_d_m2": 751.1920385593894
+        },
+        "scope": "Read-only paired diagnostics; matching totals does not validate physics. Different control volumes are not added and no automatic calibration is performed."
+      },
+      "max_daily_process_n_residual_g": 3.290701044988964e-13,
+      "max_daily_process_water_residual_mm": 5.684341886080802e-14,
+      "max_daily_spatial_n_residual_g": 2.2738755323103987e-14,
+      "max_daily_spatial_water_residual_m3": 4.409628218127182e-11,
+      "cumulative_diverted_n_g": 6489.785204328272,
+      "cumulative_diverted_water_l": 119401.56757113348,
+      "passed": true
+    }
+  ],
+  "elapsed_seconds": 355.2029999999795
+}

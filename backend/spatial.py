@@ -120,9 +120,10 @@ class Plume:
         if not math.isfinite(area) or area<=0:raise ValueError('Positive irrigation area required')
         required=('soil_org_in','soil_nh_in','bottom_drain','temperature_c','season_activity','day')
         if any(k not in row or not math.isfinite(row[k]) for k in required):raise ValueError('Missing/nonfinite spatial driver')
+        if not math.isfinite(row.get('soil_no_in',0.)) or row.get('soil_no_in',0.)<0:raise ValueError('Invalid nitrate source')
         if min(row['soil_org_in'],row['soil_nh_in'],row['bottom_drain'])<0:raise ValueError('Negative spatial inflow or drainage')
         scale=c.width/area
-        amounts=np.array([row['soil_org_in'],row['soil_nh_in'],0.])*scale
+        amounts=np.array([row['soil_org_in'],row['soil_nh_in'],row.get('soil_no_in',0.)])*scale
         edges=np.arange(c.nx+1)*self.dx
         cdf=np.array([math.erf((x-c.width/2)/(math.sqrt(2)*c.source_sigma)) for x in edges])
         weights=np.diff(cdf);weights/=weights.sum()
@@ -140,7 +141,7 @@ class Plume:
         if any(not 0<=v<=100 for v in rates.values()):raise ValueError('Reaction rates must be finite and between 0 and 100 /d')
         from .plant_spatial import roots,limit_uptake
         root=roots(row,c,self.dz)
-        hydro=nitri=denit=uptaken=escaped=0.
+        hydro=nitri=denit=uptaken=escaped=0.;capacity=exposure=0.
         for _ in range(steps):
             for species,retardation in ((1,c.retardation),(2,1.)):
                 self.mass[species],loss=self.transport(self.mass[species],velocity/retardation,diffusion/retardation,dt)
@@ -153,15 +154,15 @@ class Plume:
                 elif stage=='denitrification':
                     d=self.mass[2]*(-math.expm1(-rates[stage]*dt));self.mass[2]-=d;denit+=float(d.sum())
                 else:
-                    u=self.mass[1:]*root*(-math.expm1(-rates[stage]*dt));u=limit_uptake(u,row,scale,uptaken);self.mass[1:]-=u;uptaken+=float(u.sum())
+                    u=self.mass[1:]*root*(-math.expm1(-rates[stage]*dt));capacity+=float(u.sum());exposure+=float((self.mass[1:]*root).sum())*dt;u=limit_uptake(u,row,scale,uptaken);self.mass[1:]-=u;uptaken+=float(u.sum())
         self.gas+=denit;self.uptake+=uptaken;self.leach+=escaped
         if not np.all(np.isfinite(self.mass)) or self.mass.min() < -1e-10:raise ValueError('Spatial nonnegative/finite check failed')
         stock=float(self.mass.sum())
         residual=before+amounts.sum()-stock-(self.gas+self.uptake+self.leach-old_loss)
         if abs(residual)>1e-8*max(1,self.total_in):raise ValueError('Spatial mass balance failed')
-        record=dict(day=row['day'],input=float(amounts.sum()),hydrolysis=hydro,nitrification=nitri,denitrification=denit,uptake=uptaken,leach=escaped,stock=stock,residual=float(residual),velocity=velocity,diffusion=diffusion,substeps=steps,organic=float(self.mass[0].sum()),ammonium=float(self.mass[1].sum()),nitrate=float(self.mass[2].sum()))
+        record=dict(day=row['day'],input=float(amounts.sum()),input_no3=float(amounts[2]),uptake_capacity=capacity,root_mineral_exposure=exposure,hydrolysis=hydro,nitrification=nitri,denitrification=denit,uptake=uptaken,leach=escaped,stock=stock,residual=float(residual),velocity=velocity,diffusion=diffusion,substeps=steps,organic=float(self.mass[0].sum()),ammonium=float(self.mass[1].sum()),nitrate=float(self.mass[2].sum()))
         self.trace=record;self.history.append(record)
-        self.drivers={k:row[k] for k in required};self.drivers['area']=area
+        self.drivers={k:row[k] for k in required};self.drivers.update(area=area,soil_no_in=row.get('soil_no_in',0.))
         return record
 
     def snapshot(self):

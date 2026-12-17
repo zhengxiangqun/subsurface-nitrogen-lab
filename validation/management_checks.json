@@ -1,0 +1,34 @@
+{
+  "execution_date": "2026-12-18",
+  "scope": "Synthetic-only validation and software regression, not field validation",
+  "complete_backend_suites": {
+    "chinese": 265,
+    "english": 292
+  },
+  "additional_readonly_and_notation_tests_each_language": 2,
+  "focused_management_tests_each_language": 19,
+  "frontend_tests": {
+    "chinese": 39,
+    "english": 41
+  },
+  "frontend_builds": [
+    "zh",
+    "en"
+  ],
+  "annual_paired_cases": 4,
+  "days_each": 365,
+  "analytical_pulses": 2,
+  "solver_bounds_and_conservation_thresholds_unchanged": true,
+  "legacy_cases_preserved": true,
+  "isolated_ui_tests": [
+    "Chinese 365-day speciation/demand apply, validation, function edit and isolate controls",
+    "English isolated daily-species allocation, unchanged main progress",
+    "Common-prefix paired diagnosis"
+  ],
+  "limitations": [
+    "No field validation",
+    "One-way spatial plant demand/roots, not full bidirectional feedback",
+    "Unapplied effluent requires another destination",
+    "Simplified pretreatment nitrate is conservative bypass"
+  ]
+}

@@ -30,6 +30,10 @@ Open [the local workspace](http://127.0.0.1:8770/#spatial). Calculations require
 5. Open **2-D soil nitrogen transport**. The effluent and committed simulation clock drive a conservative spatial diagnostic branch. Inspect its internal process circuit, concentration map, daily curves and mass ledger. Spatial water functions, boundary routing, rate laws and grid/transport parameters are editable. Applying them pauses and replays the completed days.
 6. Export results, graph netlists and complete cases. New cases include historical model revisions and committed trajectories. Importing them through the UI recomputes and checks the archive before restoring it; partial function steps resume at the current day's boundary. Spatial configuration is included.
 
+### Nitrate inputs, irrigation control and paired diagnostics
+
+Open **Irrigation and nitrogen inputs** (`#management`) for daily TN/NH4-N/NO3-N, full/capped/demand allocation, explicit remaining-effluent accounts, isolated runs and editable connected functions. Existing archives are upgraded only on Apply. The 2-D page compares actual inputs, uptake constraints and distinct control-volume equations on the common completed prefix. See [usage, scientific limitations and synthetic full-year results](docs/nitrate-and-irrigation.md).
+
 ### Editable plants, planting dates and harvests
 
 Open **Plants and cultivation calendar** (`#plants`). Select a vegetable/vegetation profile or custom plant, then edit planting dates, terminal harvest, growing duration and repeated cuts through date fields or draggable bars. Rotation, cutting/regrowth and perennial overwinter retention participate in actual growth, annual uptake and physical plant-N inventories. Run drafts independently, apply/recalculate paused, or start at day 1 for step/run. All equations, pins and curves remain editable. See [management, accounting and verification](validation/PLANT_CALENDARS.md). Presets are engineering examples requiring local calibration.

@@ -47,11 +47,12 @@ def advance(p,row,area):
     if not math.isfinite(area) or area<=0:raise ValueError('Positive irrigation area required')
     required=('soil_org_in','soil_nh_in','temperature_c','season_activity','day')
     if any(k not in row or not math.isfinite(row[k]) for k in required):raise ValueError('Missing/nonfinite coupled driver')
+    if not math.isfinite(row.get('soil_no_in',0.)) or row.get('soil_no_in',0.)<0:raise ValueError('Invalid nitrate source')
     if min(row['soil_org_in'],row['soil_nh_in'])<0:raise ValueError('Negative nitrogen source')
     boundary={key:Expression(getattr(c,key)) for key in ('pipe_water_expr','rain_expr','evaporation_expr','transpiration_expr')}
     values={k:expr.evaluate(row) for k,expr in boundary.items()}
     if any(v<0 or v>10000 for v in values.values()):raise ValueError('Water boundary must be between 0 and 10000 mm/d')
-    shape=source_weights(c,p.dx,p.dz);amounts=np.array([row['soil_org_in'],row['soil_nh_in'],0.])*c.width/area
+    shape=source_weights(c,p.dx,p.dz);amounts=np.array([row['soil_org_in'],row['soil_nh_in'],row.get('soil_no_in',0.)])*c.width/area
     pipe=values['pipe_water_expr']/1000*c.width;rain=values['rain_expr']/1000*c.width
     evaporation=values['evaporation_expr']/1000*c.width;transpiration=values['transpiration_expr']/1000*c.width
     from .plant_spatial import roots,limit_uptake
@@ -59,7 +60,7 @@ def advance(p,row,area):
     root=root/max(1,float(root.sum()))
     injection=pipe*shape;injection[0]+=rain/c.nx
     initial_stock=float(p.mass.sum());initial_water=float(water.theta.sum()*vol)
-    daily=dict(input=float(amounts.sum()),hydrolysis=0.,nitrification=0.,denitrification=0.,uptake=0.,leach=0.,water_input=pipe+rain,water_et=0.,water_drainage=0.)
+    daily=dict(input=float(amounts.sum()),input_no3=float(amounts[2]),uptake_capacity=0.,root_mineral_exposure=0.,hydrolysis=0.,nitrification=0.,denitrification=0.,uptake=0.,leach=0.,water_input=pipe+rain,water_et=0.,water_drainage=0.)
     elapsed=0.;dt=c.max_dt;count=nitrogen_steps=iterations=0;max_speed=max_disp=0.
     while elapsed<1-1e-12:
         dt=min(dt,1-elapsed);old_theta=water.theta.copy()
@@ -89,7 +90,7 @@ def advance(p,row,area):
                 mass=p.mass[1]*factor;p.mass[1]-=mass;p.mass[2]+=mass
             elif stage=='denitrification':mass=p.mass[2]*factor;p.mass[2]-=mass
             else:
-                mass=p.mass[1:]*factor*root_access;mass=limit_uptake(mass,row,c.width/area,daily['uptake']);p.mass[1:]-=mass
+                mass=p.mass[1:]*factor*root_access;daily['uptake_capacity']+=float(mass.sum());daily['root_mineral_exposure']+=float((p.mass[1:]*root_access).sum())*dt;mass=limit_uptake(mass,row,c.width/area,daily['uptake']);p.mass[1:]-=mass
             daily[stage]+=float(mass.sum())
         water.h=h;water.theta=theta;water.qx=qx;water.qz=qz
         daily['water_et']+=float(sink.sum()*dt);daily['water_drainage']+=float(qz[-1].sum()*p.dx*dt)
@@ -107,6 +108,6 @@ def advance(p,row,area):
                 retention=float(water.theta.mean()),conductivity=float(water.properties(water.h)[1].mean()),water_boundary=pipe+rain,water_stress=float(np.mean(stress)),
                 organic=float(p.mass[0].sum()),ammonium=float(p.mass[1].sum()),nitrate=float(p.mass[2].sum()))
     p.trace=record;p.history.append(record);water.history.append({k:v for k,v in record.items() if k.startswith('water_') or k in ('day','retention','conductivity','velocity')})
-    deps=set(required)|set.union(*(expr.dependencies for expr in boundary.values()))
+    deps=set(required)|{'soil_no_in'}|set.union(*(expr.dependencies for expr in boundary.values()))
     p.drivers={k:row[k] for k in deps if k in row};p.drivers['area']=area
     return record

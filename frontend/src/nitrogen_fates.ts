@@ -6,6 +6,7 @@ export function nitrogenFates(massStates: string[], state: Record<string,number>
   const harvestExport=managed?state.st_cum_harvest:0;
   const plantGroup=plantInventory+harvestExport;
   const cropDestination=managed?plantGroup:state.st_cum_crop;
-  const total=otherInventory+cropDestination+state.st_cum_gas+state.st_cum_leach;
-  return {systemInventory,otherInventory,plantInventory,harvestExport,plantGroup,cropDestination,total};
+  const diverted=state.st_cum_diverted||0;
+  const total=otherInventory+cropDestination+state.st_cum_gas+state.st_cum_leach+diverted;
+  return {systemInventory,otherInventory,plantInventory,harvestExport,plantGroup,cropDestination,diverted,total};
 }

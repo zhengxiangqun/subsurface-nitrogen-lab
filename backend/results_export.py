@@ -4,7 +4,7 @@ from datetime import datetime,timezone
 from .engine import CompiledModel,ModelError
 
 EXTRA={'day':('Simulation day','d'),'revision':('Model revision','1'),'engine_n_residual':('Independent daily nitrogen residual','g N'),'engine_water_residual':('Independent daily water residual','mm')}
-SUMMARY=['day','revision','feed_n','effluent_tn','soil_org_in','soil_nh_in','mineralization','nitrification','denitrification','gas_day','crop_uptake','harvest_export_n','harvest_residue_n','plant_litter_n','planting_n','bottom_drain','actual_evap','actual_trans','water_new','stock_new','cum_input','cum_crop','cum_gas','cum_leach','cum_harvest','cum_plant_input','cum_residue','engine_n_residual','engine_water_residual','n_residual']
+SUMMARY=['day','revision','feed_n','effluent_tn','soil_org_in','soil_nh_in','soil_no_in','diverted_n','diverted_water_l_d','soil_water_mm','application_fraction','irrigation_need_mm','cum_diverted','cum_applied_n','cum_diverted_water','cum_applied_water','mineralization','nitrification','denitrification','gas_day','crop_uptake','harvest_export_n','harvest_residue_n','plant_litter_n','planting_n','bottom_drain','actual_evap','actual_trans','water_new','stock_new','cum_input','cum_crop','cum_gas','cum_leach','cum_harvest','cum_plant_input','cum_residue','engine_n_residual','engine_water_residual','n_residual']
 FUNCTION_COLUMNS=['day','revision','model_id','model_label','node_id','node_title','direction','variable_key','variable_label','unit','value','expression']
 CELL_COLUMNS=['day','row','column','x_m','depth_m','organic_equivalent_mg_N_l','ammonium_aqueous_mg_N_l','nitrate_aqueous_mg_N_l','pressure_head_m','water_content_m3_m3']
 FACE_COLUMNS=['day','axis','row','column','x_m','depth_m','darcy_flux_m_d']

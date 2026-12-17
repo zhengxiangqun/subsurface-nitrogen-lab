@@ -82,7 +82,7 @@ export default function Scene({
   const p = (key: string) => d.parameters['p_' + key].value;
   const val = (key: string) => s.trace[g.producers[key]]?.outputs[key];
   const driver = s.values.day ? s.values : s.driver;
-  const q = (driver.q_l_d || 0) + (driver.extra_water_l_d || 0),
+  const q = d.water_management ? (val('soil_water_mm') ?? 0)*p('area') : (driver.q_l_d || 0) + (driver.extra_water_l_d || 0),
     load = q / p('area');
   const cumInput = s.state.st_cum_input;
   const managed=!!d.plant_management;
@@ -92,6 +92,7 @@ export default function Scene({
     [managed?'Standing plant N + cumulative harvest export':'Crop uptake', fates.cropDestination, colors.crop],
     [' Gaseous Losses ', s.state.st_cum_gas, colors.gas],
     [' Deep Leaching ', s.state.st_cum_leach, colors.nitrogen],
+    ['N requiring another destination', fates.diverted, '#9eabb5'],
   ] as const;
   const nTotal = nParts.reduce((total, item) => total + item[1], 0);
   const rootRatio = Math.min(1, s.state.st_root_depth / p('soil_depth'));
