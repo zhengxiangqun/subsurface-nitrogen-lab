@@ -51,7 +51,7 @@
     "frontend/package.json": "a67f605cea314a81afb8da4551e483cdee8c62ec63d78b46ba9783ea55b608dd",
     "frontend/src/App.tsx": "2c98aa7c8c159f54f4d2311101d7865ebe0dc70dc1efa5eac510adb9bddfff2b",
     "frontend/src/CaseImport.tsx": "a369b6eda776233fe9add119b5eed61db45af8b611c977c86df13d7f53dd42fe",
-    "frontend/src/DriverEntry.tsx": "feb92ec81b597961567ef7a7dca7a7ab5dc492526fee6e9ade0485e8c296e57d",
+    "frontend/src/DriverEntry.tsx": "f221aeaa05175bfbe3a93ac03c9eb6737f5d0887a1b656bf843883733ebe2bde",
     "frontend/src/DriverPorts.tsx": "8e5eaac4187dabcd66cd3e95831b0aadb0d0d26e37a84fce3f27f32355f70a7d",
     "frontend/src/FormulaCatalogue.tsx": "09aec60446418c8f6ebdee642013aa6de898bb979edacc4092cbb1a20fd7d2f7",
     "frontend/src/Graph.tsx": "3d9a76f67f2057288976e27c5f630784ee6162397ac621b34457f6796cb36b8c",
@@ -64,7 +64,7 @@
     "frontend/src/dagre.d.ts": "7a7d26284e823125cf5dedf1137f8db8e576e564a6fd2c9631bee2d140980f26",
     "frontend/src/driver_entries.ts": "84893a4129f3de82d26f8901789655dd8c1c0d82569e3fdffd613fc96aa726fc",
     "frontend/src/driver_usage.ts": "89430c1c0d0a2d3c731e3f34cb4b47a0929a8234ff9d359d45204ebd3f6b5fdf",
-    "frontend/src/drivers.css": "49be55c869b8ae099e59ca9fe8f35a5b5a62e2a0b5da3af3c0d06f60bbe88d4e",
+    "frontend/src/drivers.css": "3996339fadb2e37e0fcbd6d1ae697825c3e36f2355837829b559ef8c2b2f83f3",
     "frontend/src/layout.ts": "07237506466e3ed12dadc92edb6b7633ed78ab91bee7ae48dcf1a4794d86d2e2",
     "frontend/src/main.tsx": "cca91a0f9ff05cd17b20d23197bf564f48591142b6fb921c8562fd52d4a5c96c",
     "frontend/src/math.css": "04d1c27027fc90d86bfb190adc314ebf8934619e518894928a7637cc0c3c410b",
@@ -118,7 +118,8 @@
     "frontend/src/PlantObservation.tsx": "7ac7ad3c1c5ac66d6fb00895cb643edce0286695b6282f14b5313abcfc433661",
     "frontend/src/plant-observation.css": "0f5bf52d49ee09dbf876e351206defafa7e23d143fc2057adbe1a405e0d43731",
     "frontend/tests/plant-observation.test.mjs": "aebed5ac0180f19339efe551da9c99491cfec34d2545043a4ffaff0975746523",
-    "docs/plant-onset.md": "66fd93d168632116590d2e2c919090fb56d3edfaaf9191366e0cb2f21c16b9b7"
+    "docs/plant-onset.md": "66fd93d168632116590d2e2c919090fb56d3edfaaf9191366e0cb2f21c16b9b7",
+    "docs/driver-table-layout.md": "683cb468215d9f6ebdc6535703867799b70db73f2d4cfb52a0d6f00a77a3373f"
   },
   "notation_checks": "notation_checks.json",
   "full_surface_checks": "full_surface_checks.json",
@@ -130,5 +131,6 @@
   "results_export_checks": "results_export_checks.json",
   "legacy_entry_checks": "legacy_entry_checks.json",
   "tests_scope": "Last full local model/interface regression is retained above; entry-only targeted checks and current CI are recorded separately in legacy_entry_checks.json.",
-  "plant_onset_checks": "plant_onset_checks.json"
+  "plant_onset_checks": "plant_onset_checks.json",
+  "driver_table_layout_checks": "driver_table_layout_checks.json"
 }

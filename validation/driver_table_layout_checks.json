@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-18",
+  "problem": "The modal flex column shrank the overflowing driver grid to a 2px border and 0px client height.",
+  "fix": "Use block document flow, retain grid minimum height and independent scroll; collapse downloads and show grid before defaults/weather guidance.",
+  "verification": {
+    "before": {
+      "grid_client_height": 0,
+      "grid_border_height": 2,
+      "scroll_height": 405,
+      "parent_display": "flex"
+    },
+    "after_zh": {
+      "grid_client_height": 271,
+      "border_height": 288.3984375,
+      "parent_display": "block",
+      "rows": 7
+    },
+    "after_en": {
+      "grid_client_height": 329,
+      "parent_display": "block"
+    },
+    "interactions": [
+      "Chinese example filled, first flow/TN zero retained",
+      "26-day pagination, day26 input editable, day1 draft retained",
+      "7-day mapping preview contains numeric flow/TN zero",
+      "English input flow400/TN60, file/table tabs preserve values"
+    ],
+    "frontend_tests_zh": 34,
+    "frontend_tests_en": 36,
+    "builds": "both passed"
+  },
+  "scope": "Interface layout only; no new process or spatial simulation. Main import confirmation was not clicked; no pause/reset operations.",
+  "browser": "cua_repl live DOM layout and actual form interactions"
+}
