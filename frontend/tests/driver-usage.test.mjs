@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {addDriver,driverUsage} from '../src/driver_usage.ts';
+const fields=[{key:'day',label:'Day',unit:'d',default:null,min:1,max:3660},{key:'temperature_c',label:'Temperature',unit:'C',default:20,min:-60,max:60}];
+const def={input_fields:fields,parameters:{},states:{st_n:{label:'Stored N'}},nodes:[{id:'a',model:'m',outputs:{rate:{expr:'temperature_c/20'},reaction:{expr:'rate*2'}}}],models:[{id:'m'}],model_outputs:{m:['reaction']},commits:{st_n:'reaction'}};
+const graph={output_dependencies:{rate:['temperature_c'],reaction:['rate']},connection_check:{unconnected_inputs:['day']}};
+const field={key:'input_ph',label:'pH',unit:'1',default:7,min:0,max:14};
+test('Actual dependency paths show immediate expressions, model outputs and next-day states',()=>{const u=driverUsage(def,graph,'temperature_c');assert.deepEqual(u.direct.map(d=>d.out),['rate']);assert.deepEqual(u.finals,['reaction']);assert.deepEqual(u.states,['st_n']);assert.equal(u.connected,true);assert.equal(driverUsage(def,graph,'day').connected,false);});
+test('Declaring a port does not invent a connection or change any function',()=>{const d=addDriver(def,fields,field);assert.deepEqual(d.nodes,def.nodes);assert.equal(d.input_fields.length,3);assert.equal(def.input_fields.length,2);});
+test('Connected port edits only the selected real output and must reference the exact variable',()=>{const d=addDriver(def,fields,field,{node:'a',output:'rate',expr:'temperature_c/20*input_ph/7'});assert.equal(d.nodes[0].outputs.rate.expr,'temperature_c/20*input_ph/7');assert.equal(def.nodes[0].outputs.rate.expr,'temperature_c/20');assert.throws(()=>addDriver(def,fields,field,{node:'a',output:'rate',expr:'input_ph_other'}));});
+test('Invalid and duplicate fields or defaults are rejected before changing the definition',()=>{for(const f of [{...field,key:'temperature_c'},{...field,key:'p_ph'},{...field,default:NaN},{...field,default:15},{...field,unit:''}])assert.throws(()=>addDriver(def,fields,f));});

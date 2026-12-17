@@ -267,6 +267,8 @@ def save_case(body: dict):
 @app.post('/api/case/import')
 def import_case(body: dict):
     case = body.get('case',{})
+    from .case_formats import validate_envelope
+    validate_envelope(case)
     if not isinstance(case,dict):raise ModelError('Case must be an object containing definition and forcing')
     if body.get('resume') and case.get('trajectory'):
         try:validate_spatial_case(case)
@@ -309,6 +311,8 @@ def demo(body: dict):
 def native_notice():
     return JSONResponse(dict(message='Native ADM1/HYDRUS/DNDC/DSSAT binaries are not bundled. This is an editable process approximation; external native verification requires separately licensed installations.'))
 
+from .case_formats import register as register_case_formats
+register_case_formats(app,'en')
 from .data_templates import register as register_data_templates
 register_data_templates(app,lambda:session,'en')
 from .plant_api import register as register_plants

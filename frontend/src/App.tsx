@@ -4,6 +4,9 @@ import ModelGraph, { number, colors } from './Graph';
 import Scene from './Scene';
 import PlantCalendar from './PlantCalendar';
 import DriverEntry from './DriverEntry';
+import DriverPorts from './DriverPorts';
+import CaseImport from './CaseImport';
+import type {CasePreview} from './CaseImport';
 import FormulaCatalogue from './FormulaCatalogue';
 import MathFormula,{MathProvider} from './MathFormula';
 import {spatialUnits,spatialNames} from './spatial_math';
@@ -108,7 +111,7 @@ export default function App() {
     [mapping, setMapping] = useState<Mapping>({}),
     [importMode, setImportMode] = useState('replace');
   const [modal, setModal] = useState<
-      'driverEntry' | 'data' | 'add' | 'definition' | 'input' | 'connections' | 'isolate' | 'parameter' | null
+      'caseImport' | 'driverEntry' | 'data' | 'add' | 'definition' | 'input' | 'connections' | 'isolate' | 'parameter' | null
     >(null),
     [definitionText, setDefinitionText] = useState('');
   const [newTemplate, setNewTemplate] = useState('decay'),
@@ -120,14 +123,6 @@ export default function App() {
     [busy, setBusy] = useState(false);
   const [theoryDraft, setTheoryDraft] = useState<ModelInfo | null>(null);
   const [detailsOpen, setDetailsOpen] = useState(false);
-  const [customField, setCustomField] = useState({
-    key: 'input_ph',
-    label: ' Measured value pH',
-    unit: '1',
-    default: 7,
-    min: 0,
-    max: 14,
-  });
   const [newParameter, setNewParameter] = useState({
     key: 'p_custom_rate',
     label: ' Custom reaction constant ',
@@ -141,7 +136,6 @@ export default function App() {
     [isolateValues, setIsolateValues] = useState<Record<string, number | ''>>({}),
     [isolateResult, setIsolateResult] = useState<IsolationResult | null>(null);
   const fileRef = useRef<HTMLInputElement>(null),
-    caseRef = useRef<HTMLInputElement>(null),
     revisionRef = useRef(0);
   const layoutSaveRef = useRef<Promise<unknown>>(Promise.resolve());
   const api = useCallback(
@@ -411,7 +405,7 @@ export default function App() {
         </div>
         <div className="header-actions"><FormulaCatalogue definition={def} language="en"/>
           <button onClick={() => void act(async()=>{await control('pause');setModal('driverEntry');})}> Import driver data </button>
-          <button onClick={() => caseRef.current?.click()}> Import complete case </button>
+          <button onClick={() => void act(async()=>{await control('pause');setModal('caseImport');})}> Import complete case </button>
           <button
             onClick={() => {
               void control('pause');
@@ -449,24 +443,6 @@ export default function App() {
         onChange={(e) => {
           const f = e.target.files?.[0];
           if (f) void act(() => loadFile(f));
-          e.target.value = '';
-        }}
-      />
-      <input
-        ref={caseRef}
-        type="file"
-        accept=".json"
-        hidden
-        onChange={(e) => {
-          const f = e.target.files?.[0];
-          if (f)
-            void act(async () => {
-              await control('pause');
-              const imported=JSON.parse(await f.text());
-              const b = await api<Bootstrap>('case/import', { case: imported, resume: Boolean(imported.trajectory) });
-              accept(b);
-              setNotice(imported.trajectory ? `Case trajectory verified and restored: ${b.snapshot.completed} completed days; paused.` : 'Full case loaded; ready to run from the start.');
-            });
           e.target.value = '';
         }}
       />
@@ -1723,66 +1699,8 @@ export default function App() {
           </section>
         </div>
       )}
-      {modal === 'input' && (
-        <div className="modal-backdrop">
-          <section className="modal" role="dialog" aria-label=" Add data input port ">
-            <div className="section-title">
-              <h2> Add driver input port </h2>
-              <button onClick={() => setModal(null)}> Close </button>
-            </div>
-            <p>
-               Add variable importable with daily data, e.g., measured pH,  Oxygen Concentration or Microbial Indicator. This variable is subsequently referenced in functions; connections will appear automatically. . 
-            </p>
-            <label>
-               Variable name (English) ) 
-              <input
-                value={customField.key}
-                onChange={(e) => setCustomField({ ...customField, key: e.target.value })}
-              />
-            </label>
-            <label>
-               Name 
-              <input
-                value={customField.label}
-                onChange={(e) => setCustomField({ ...customField, label: e.target.value })}
-              />
-            </label>
-            <label>
-               Unit 
-              <input
-                value={customField.unit}
-                onChange={(e) => setCustomField({ ...customField, unit: e.target.value })}
-              />
-            </label>
-            {(['default', 'min', 'max'] as const).map((key) => (
-              <label key={key}>
-                {{ default: ' Default value when not imported ', min: ' Minimum value ', max: ' Maximum value ' }[key]}
-                <input
-                  type="number"
-                  step="any"
-                  value={customField[key]}
-                  onChange={(e) => setCustomField({ ...customField, [key]: +e.target.value })}
-                />
-              </label>
-            ))}
-            <button
-              className="primary"
-              onClick={() =>
-                void act(async () => {
-                  const d = clone(def);
-                  d.input_fields = [...(d.input_fields || boot.fields), customField];
-                  await apply(d, 'current');
-                  setNotice(
-                    ' New driver pin defined. This column can be mapped when re-importing the file; reference the variable name in the module formula to integrate into calculations. . ',
-                  );
-                })
-              }
-            >
-               Validate and add driver pin 
-            </button>
-          </section>
-        </div>
-      )}
+      {modal === 'input' && <DriverPorts definition={def} graph={graph} fields={boot.fields} language="en" onClose={()=>setModal(null)} onApply={async d=>{await apply(d,'current');}} onInspect={id=>{setModal(null);setView('design');setModel('all');openEdit(id);}}/>}
+      {modal === 'caseImport' && <CaseImport language="en" onClose={()=>setModal(null)} onPreview={(value,resume)=>api<CasePreview>('case/preview',{case:value,resume})} onApply={async(value,resume)=>{await api('case/save',{});const b=await api<Bootstrap>('case/import',{case:value,resume});accept(b);setModal(null);setNotice('Complete case applied; paused.');}}/>}
       {modal === 'add' && (
         <div className="modal-backdrop">
           <section className="modal" role="dialog" aria-modal="true" aria-label=" Add Function Module ">

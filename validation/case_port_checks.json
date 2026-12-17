@@ -1,0 +1,34 @@
+{
+  "feature": "Actual driver function paths and reproducible complete case formats",
+  "tests": {
+    "chinese_backend": 236,
+    "english_backend": 263,
+    "chinese_frontend": 30,
+    "english_frontend": 32
+  },
+  "annual_template_roundtrips": [
+    {
+      "language": "zh",
+      "days": 365,
+      "history_and_state_restored_exactly": true,
+      "max_daily_N_residual_g": 4.707345624410664e-13,
+      "annual_input_g": 8760.0,
+      "passed": true
+    },
+    {
+      "language": "en",
+      "days": 365,
+      "history_and_state_restored_exactly": true,
+      "max_daily_N_residual_g": 4.707345624410664e-13,
+      "annual_input_g": 8760.0,
+      "passed": true
+    }
+  ],
+  "browser_checks": [
+    "Actual TN driver path to source formula, final outputs and state commits shown",
+    "Custom driver connected to actual t_factor expression, persisted and visible in actual dependency paths",
+    "Complete JSON selected through file chooser, validated in isolated preview, applied, then real day calculated",
+    "Current case saved as a version before application"
+  ],
+  "scope": "Input/function editor and case format changes. Scientific equations unchanged by release. Test-only custom expression edits stayed in the isolated QA case. Spatial configuration is validated during preview; spatial fields are calculated after import, not in preview."
+}

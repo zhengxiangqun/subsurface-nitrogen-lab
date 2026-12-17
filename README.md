@@ -88,3 +88,7 @@ Public source release by the repository owner. No additional general source-code
 ## Daily driver entry and import
 
 Use the header import button for online table entry, Excel/CSV templates and file mapping preview. See [entry rules and field units](docs/driver-inputs.md).
+
+## Complete case format and driver paths
+
+[Runnable JSON formats and actual driver/function paths](docs/case-format-and-ports.md).
