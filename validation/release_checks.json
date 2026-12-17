@@ -20,7 +20,7 @@
   "source_sha256": {
     ".gitattributes": "f95d9b8cb0686c405a82177f1262116145d39912390401fb2ec62b521d659ac2",
     ".github/workflows/ci.yml": "422fe30ddfec0e22b26054c0272f3d690892ce96a81bdc52fe35dea13b81cfe1",
-    "README.md": "5540630ee1167e1a00f737d810669cd0ebaeb3bd9e90b1e37ee3c2fcb64b9700",
+    "README.md": "693f173333fcadd069bf4d65d43632053937cdd3107e43a9cff55bde5b5ec32b",
     "backend/__init__.py": "8b6a93182298bdd1bee2a8f737176b6153f9f7f422792e31b62af9ef58f5ed98",
     "backend/app.py": "727ea882d5c48a69c96a9e2b74c28a25fddefcb88a1a6134a89836898aaf765b",
     "backend/assets/driver-input-en.xlsx": "cffe1e29ecb4e12941bb064e740c572c9b8977411cda644887cdc3e686a48e08",
@@ -32,6 +32,7 @@
     "backend/engine.py": "3115c4ad20daf6a6cfacff84abe3cdfdd636e0a80a715e1e2b7225b23fb4d4ff",
     "backend/expressions.py": "d0bc50b3317ebbf3ed8bdc7b5821e1fb72ac2494dc4930deeaa72242898faadc",
     "backend/isolation.py": "f9a9c31737ecfc99c31980982e985c50cdee5e479885ff789e09da7aa93042b4",
+    "backend/legacy_entry.py": "2aa2f88c8f4513a852a425cd70e9ec1a5d8b028490561f9f69ebcb03858429ef",
     "backend/native_water.py": "e80c7697285de229dc650cccfa6fac6242cd344d308e2bf7a8ffa133e64ed4c1",
     "backend/notation.py": "c4bc516a2942a7617a68afae98dbea08469c26e9606471177dcb75e1b87baea9",
     "backend/plant_api.py": "bd2a6ca5c1f5509f3af63b42917d013f578f5d045d1b64bed95d380c41201332",
@@ -45,6 +46,7 @@
     "docs/case-format-and-ports.md": "15218cc738f7b4bbfb9d294dbbd577485992bc7f7cc789bb72a412aa859c6342",
     "docs/driver-inputs.md": "28cdfe639105a60da6c7cd0ed3a4900d1b787992f81a571fc760b34328193a25",
     "docs/results-export.md": "dcbf6c9eea9c4664225c03ae8a5519a5572fae88a9c8e47c792b9f361316c3cf",
+    "docs/service-entry.md": "925508092f2c4b5cc93336062328ffc07a887e8916dc3ddcc9a8c498293c00b8",
     "frontend/package-lock.json": "d05d6ae5b9535fca616f6a133077cb003906d8c15b1d34af58f67ac3b70419d7",
     "frontend/package.json": "a67f605cea314a81afb8da4551e483cdee8c62ec63d78b46ba9783ea55b608dd",
     "frontend/src/App.tsx": "ab03a9fef705e8c568dd872b3faecdb3ebae0fac0a82d733fffa2dd00a2fab50",
@@ -87,6 +89,7 @@
     "frontend/tests/wiring.test.mjs": "3588dc061620c678041f90a3d8260302e2754eec6a3ac3f4add1cb75680e1d52",
     "requirements-dev.txt": "d014df614b8c55559e15e3762dfb8dc67c5115fa47fdf2fd741c05f93b1bfb6c",
     "requirements.txt": "ac766086cb8d5f0de3ac3fed4fc2c6a1771d91758f60ba848e00dce3cdf8cf9f",
+    "start.py": "715e455685654938ac30bf5e75abf2cfc3d9316b867f7aeda0fcaa08979f720d",
     "tests/conftest.py": "69a53b2cec0798614f29d4a59734838b11dffdac7ef2750c6c78166ca64c9492",
     "tests/test_boundary_integrity.py": "4ce82c26fd9f1ce9d2233b9c8588fbb929e0ec5a755c51fc992db9015170c87d",
     "tests/test_campaign_regressions.py": "93c9860c6d2d95f48d26f843945d5e5490a7429dd07688ce102d209b85fc236f",
@@ -96,6 +99,7 @@
     "tests/test_driver_templates.py": "d9158e565875adc04bdf0a6ec73abc52c302f74aa94568dedfb7d761f277e0c4",
     "tests/test_engine.py": "750646f0857c1116a9eb5e4b565f1b0eef79c5f0abdbdcab6d956de9552be116",
     "tests/test_isolation.py": "8ef1df2a0d7986a5719cb4919c630b1801eab4896670c9eb41f15365e5370c33",
+    "tests/test_legacy_entry.py": "57e94ff5c63458a0b252d2928eea3a9a62a7f33e1ee5131c28fdf83ee3d7c9a3",
     "tests/test_low_n.py": "1691e1115146b8442af86c40cdfbb19b3c4b4e5a516a9f36b4aa86846106e5ba",
     "tests/test_notation.py": "a14663456d1742e912fdc62e9a6340c943a06ae79daee404c3ce841dab29350a",
     "tests/test_plants.py": "4ab1f75fb2c3f05b1ece2c616b1ee7d8f938755e33643901e5fdf2684af4a541",
@@ -118,5 +122,7 @@
   "plants_current_report": "plants_current_report.json",
   "driver_input_checks": "driver_input_checks.json",
   "case_port_checks": "case_port_checks.json",
-  "results_export_checks": "results_export_checks.json"
+  "results_export_checks": "results_export_checks.json",
+  "legacy_entry_checks": "legacy_entry_checks.json",
+  "tests_scope": "Last full local model/interface regression is retained above; entry-only targeted checks and current CI are recorded separately in legacy_entry_checks.json."
 }

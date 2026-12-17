@@ -19,6 +19,9 @@ def main():
             if alive():break
             time.sleep(.25)
         else:raise SystemExit('Service did not start; inspect logs/service.log and port 8770')
+    from backend.legacy_entry import ensure_legacy_entry
+    entry=ensure_legacy_entry(8770,ROOT/'logs')
+    if entry['status'] not in ('started','already_running'):print('Legacy preview entry: '+entry['status'])
     print(URL+'/#spatial')
     if not args.no_browser:webbrowser.open(URL+'/#spatial')
 if __name__=='__main__':main()

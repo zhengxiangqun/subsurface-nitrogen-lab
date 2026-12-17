@@ -96,3 +96,7 @@ Use the header import button for online table entry, Excel/CSV templates and fil
 ## Simulation result export
 
 [Export formats, units and immutable capture](docs/results-export.md).
+
+## Local service entry compatibility
+
+[Canonical and retired preview addresses](docs/service-entry.md).

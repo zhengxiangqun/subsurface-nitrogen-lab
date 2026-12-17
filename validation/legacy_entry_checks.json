@@ -1,0 +1,16 @@
+{
+  "feature": "Retired local preview entry repair",
+  "execution_date": "2026-12-18T00:17:09.158951+08:00",
+  "root_cause": "Retired preview port 8774 was stopped while an old page remained cached. Canonical English service at 8770 was healthy.",
+  "targeted_tests": {
+    "chinese": 5,
+    "english": 5
+  },
+  "browser_checks": [
+    "Retired 8774/#plants redirects to canonical 8770/#plants",
+    "No connection alert after canonical page reload",
+    "Independent cultivation-plan calculation completed; main-session curves restored"
+  ],
+  "case_preserved": true,
+  "scope": "Launcher and loopback entry routing only. No solver or frontend calculation changes, no calculation service restart. Previous full model regression remains historical; only entry-specific tests were rerun locally."
+}
