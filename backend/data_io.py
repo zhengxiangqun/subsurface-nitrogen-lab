@@ -18,13 +18,15 @@ def preview_file(filename, encoded, fields=None):
     if len(raw) > 5_000_000:
         raise ModelError(' Import file size must be less than 5 MB')
     suffix = Path(filename).suffix.lower()
+    sheet_name = None
     if suffix == '.xlsx':
         from openpyxl import load_workbook
         try:
             book = load_workbook(io.BytesIO(raw), read_only=True, data_only=True)
-            sheet = book.active
+            sheet = book['驱动数据（导入）'] if '驱动数据（导入）' in book.sheetnames else book['Driver data (import)'] if 'Driver data (import)' in book.sheetnames else book.active
             if sheet.max_row and sheet.max_row > 3662 or sheet.max_column and sheet.max_column > 100:
                 raise ModelError('Excel Maximum 3660 Row data , 100 Column ')
+            sheet_name = sheet.title
             values = []
             for i, row in enumerate(sheet.iter_rows(values_only=True)):
                 if i > 3660:
@@ -78,9 +80,9 @@ def preview_file(filename, encoded, fields=None):
                 'cod_mg_l':['COD'], 'temperature_c':[' Temperature ',' Air Temperature '], 'rain_mm':[' Rainfall ',' Precipitation '],
                 'pet_mm':[' Potential evapotranspiration ','PET'], 'solar_mj_m2_d':[' Radiation ',' Solar radiation '], 'extra_water_l_d':[' Irrigation replenishment ',' No nitrogen replenishment ']}
     for f in fields or INPUT_FIELDS:
-        matches = [c for c in columns if c.lower() == f['key'].lower() or c in synonyms.get(f['key'], [])]
+        matches = [c for c in columns if c.lower() == f['key'].lower() or c == f['label'] or c in (f"{f['label']} [{f['unit']}]", f"{f['key']} [{f['unit']}]") or c in synonyms.get(f['key'], [])]
         suggested[f['key']] = dict(column=matches[0] if matches else '', scale=1., offset=0.)
-    return dict(filename=Path(filename).name, columns=columns, records=records, suggested=suggested,
+    return dict(filename=Path(filename).name, sheet_name=sheet_name, columns=columns, records=records, suggested=suggested,
                 rows=len(records), preview=records[:8])
 
 

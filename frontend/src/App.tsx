@@ -3,6 +3,7 @@ import type { Connection } from '@xyflow/react';
 import ModelGraph, { number, colors } from './Graph';
 import Scene from './Scene';
 import PlantCalendar from './PlantCalendar';
+import DriverEntry from './DriverEntry';
 import FormulaCatalogue from './FormulaCatalogue';
 import MathFormula,{MathProvider} from './MathFormula';
 import {spatialUnits,spatialNames} from './spatial_math';
@@ -107,7 +108,7 @@ export default function App() {
     [mapping, setMapping] = useState<Mapping>({}),
     [importMode, setImportMode] = useState('replace');
   const [modal, setModal] = useState<
-      'data' | 'add' | 'definition' | 'input' | 'connections' | 'isolate' | 'parameter' | null
+      'driverEntry' | 'data' | 'add' | 'definition' | 'input' | 'connections' | 'isolate' | 'parameter' | null
     >(null),
     [definitionText, setDefinitionText] = useState('');
   const [newTemplate, setNewTemplate] = useState('decay'),
@@ -409,7 +410,7 @@ export default function App() {
           <p>{def.scope}</p>
         </div>
         <div className="header-actions"><FormulaCatalogue definition={def} language="en"/>
-          <button onClick={() => fileRef.current?.click()}> Import driver data </button>
+          <button onClick={() => void act(async()=>{await control('pause');setModal('driverEntry');})}> Import driver data </button>
           <button onClick={() => caseRef.current?.click()}> Import complete case </button>
           <button
             onClick={() => {
@@ -1313,6 +1314,7 @@ export default function App() {
       <footer>
          Python calculations run locally. Editable source: backend and frontend/src. External native solvers are not bundled.
       </footer>
+      {modal === 'driverEntry' && <DriverEntry fields={boot.fields} totalDays={snap.total} language="en" onClose={()=>setModal(null)} onPreview={loadFile} onMode={setImportMode}/>}
       {modal === 'data' && importer && (
         <div className="modal-backdrop">
           <section
@@ -1329,6 +1331,7 @@ export default function App() {
               {importer.rows}  Row. Target units are as follows; convert to ”original value”  ×  Multiplier  +
                Offset. Unmapped optional parameters explicitly adopt default values from the table; blank numeric rows are not auto-filled. . 
             </p>
+            {importer.sheet_name && <p>Worksheet: {importer.sheet_name}</p>}
             <table className="mapping-table">
               <thead>
                 <tr>

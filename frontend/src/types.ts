@@ -120,6 +120,7 @@ export type Bootstrap = {
 };
 export type Mapping = Record<string, { column: string; scale: number; offset: number }>;
 export type ImportPreview = {
+  sheet_name?: string | null;
   upload_id: string;
   filename: string;
   columns: string[];

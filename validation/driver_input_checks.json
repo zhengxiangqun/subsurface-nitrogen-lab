@@ -1,0 +1,38 @@
+{
+  "feature": "Daily driver table entry and import formats",
+  "tests": {
+    "english_backend": 253,
+    "chinese_backend": 226,
+    "english_frontend": 28,
+    "chinese_frontend": 26
+  },
+  "workbook_roundtrip": [
+    {
+      "language": "zh",
+      "imported_rows": 365,
+      "worksheet": "驱动数据（导入）",
+      "day1_feed_N_g": 20.0,
+      "day2_feed_N_g": 0.0,
+      "computed_days": 365,
+      "max_independent_N_residual_g": 1.5006662579253316e-11,
+      "passed": true
+    },
+    {
+      "language": "en",
+      "imported_rows": 365,
+      "worksheet": "Driver data (import)",
+      "day1_feed_N_g": 20.0,
+      "day2_feed_N_g": 0.0,
+      "computed_days": 365,
+      "max_independent_N_residual_g": 1.5006662579253316e-11,
+      "passed": true
+    }
+  ],
+  "browser_checks": [
+    "Missing required flow rejected",
+    "Two-row entry with zero flow and N parsed and applied in isolated QA service",
+    "Entered drivers calculated one day through existing kernel",
+    "Seven-day CSV opened in mapping preview"
+  ],
+  "scope": "Input preparation and parsing only; scientific model formulas unchanged. Prior physical scenario campaigns are historical evidence, not rerun for this interface change."
+}

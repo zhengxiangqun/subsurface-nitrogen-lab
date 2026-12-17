@@ -248,7 +248,7 @@
   "plant_management/start.json": "fbcbfd96f6bd7b96541c25b97a344b7996dd606868c37f23d2c4acbc84ac92ec",
   "plants_before_legacy_compatibility.json": "06236709f85ff8e809bd2b2ef1effc48363b70ec3f86c9c998fe4a9f48c1a6ce",
   "plants_current_report.json": "c93e85af6c9de8d5ebc065623ba0205f4d381f9875a2c56e4147e80b931762cf",
-  "release_checks.json": "b5a07bef744202416638b749211e7f08586d7db25a9d5fc66efd5d34e722a05e",
+  "release_checks.json": "1cb9bdd047240ec33ea42f3c2290f9a8cecc96d19854606ca45dde9acaf8a1b1",
   "requirements.txt": "720b3468f9d0244aaac773358c7b9b55383dc661a86540dc75cf274a611e8fa5",
   "results/black_grey_pairs_results.json.gz": "7765bc2cbf5c6d5360c627ebb20e291087ca2c14fcc983b348d41b7ab2f71605",
   "results/black_grey_pairs_summary.json": "f744a245f7d5a62a94be9bddaa8694a60022a7c0a7f43b67086d039766f0cdff",
@@ -260,5 +260,6 @@
   "results/spatial_release_final_results.jsonl.gz": "1c1ede48867ce82f71648cc87a7a989a4a49e122771e486b2302766dc7853f25",
   "results/spatial_release_final_summary.json": "890d804065e90267bd828eab79a399b1347a8d17aab7491714adc8ac28e9971b",
   "validate_coupling.py": "e1af6ff5092963382a46b22af63f88e31bccdbba7b352c9b7bd16d84c8e4cc44",
-  "validate_plants.py": "b3fd9ea630e0e20639b69f4db5a0730ab624a15d93a030e002aac38f2d93daf8"
+  "validate_plants.py": "b3fd9ea630e0e20639b69f4db5a0730ab624a15d93a030e002aac38f2d93daf8",
+  "driver_input_checks.json": "9f3590525351c49c4d757ff6e91d6a13f7a007740b3a83532abf7d918ce348af"
 }

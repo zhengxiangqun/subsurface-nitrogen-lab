@@ -214,9 +214,11 @@ def apply_data(body: dict):
 
 
 @app.get('/api/data/template.csv')
-def template():
-    return Response(csv_bytes(demo_forcing(7)), media_type='text/csv; charset=utf-8',
-                    headers={'Content-Disposition':'attachment; filename=nitrogen-input-template.csv'})
+def template(kind: str='example',days: int=7,start: int=1):
+    from .data_templates import template_rows
+    with session.lock:rows=template_rows(session.model.fields,kind,days,start)
+    return Response(csv_bytes(rows), media_type='text/csv; charset=utf-8',
+                    headers={'Content-Disposition':f'attachment; filename=nitrogen-input-{kind}-{days}days.csv'})
 
 
 @app.get('/api/data/current.csv')
@@ -307,6 +309,8 @@ def demo(body: dict):
 def native_notice():
     return JSONResponse(dict(message='Native ADM1/HYDRUS/DNDC/DSSAT binaries are not bundled. This is an editable process approximation; external native verification requires separately licensed installations.'))
 
+from .data_templates import register as register_data_templates
+register_data_templates(app,lambda:session,'en')
 from .plant_api import register as register_plants
 register_plants(app,lambda:session,persist_current,bootstrap,'en')
 

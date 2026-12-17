@@ -84,3 +84,7 @@ MiroFish's configured LLM client supported multi-role review and synthetic stres
 - [Reported black/grey water quality, Table 1](https://doi.org/10.11833/j.issn.2095-0756.20260114)
 
 Public source release by the repository owner. No additional general source-code license has been assigned. Third-party packages and data retain their respective licenses. No private inputs, credentials or original proprietary solver files are bundled.
+
+## Daily driver entry and import
+
+Use the header import button for online table entry, Excel/CSV templates and file mapping preview. See [entry rules and field units](docs/driver-inputs.md).
