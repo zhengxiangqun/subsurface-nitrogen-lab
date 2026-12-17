@@ -43,6 +43,9 @@ class Expression:
             if isinstance(node, ast.Call):
                 if not isinstance(node.func, ast.Name) or node.func.id not in FUNCTIONS or node.keywords:
                     raise FormulaError(' Supported functions. : ' + ', '.join(FUNCTIONS))
+                count=len(node.args);name=node.func.id
+                if (name in ('min','max') and count<2) or (name=='clamp' and count!=3) or (name not in ('min','max','clamp') and count!=1):
+                    raise FormulaError('Invalid number of arguments for '+name)
             if isinstance(node, ast.Name):
                 if node.id not in FUNCTIONS:
                     if node.id.startswith('_') or not node.id.isascii():
@@ -62,7 +65,7 @@ class Expression:
             if isinstance(node, ast.BinOp):
                 a, b = visit(node.left), visit(node.right)
                 if isinstance(node.op, ast.Pow):
-                    if abs(b) > 64:
+                    if abs(b) > 64 and not (0 <= a <= 1 and b >= 0):
                         raise FormulaError(' Absolute value of exponent cannot exceed 64')
                     return a ** b
                 return OPERATORS[type(node.op)](a, b)

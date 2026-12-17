@@ -52,6 +52,10 @@ An optional **actual HYDRUS-1D** executable adapter runs fresh, independently ge
 
 ## Verification and data
 
+The full-surface campaign continued through 17 December 2026. The latest scalar checks cover all 25 functions, 134 outputs, 45 parameters and the declared drivers/states, with separate records for calculated cases and correctly rejected configurations. The coupled rerun completed 34 reference climate scenarios of 30 days each. All 11 editable spatial functions, including four water-boundary expressions, have pointwise isolation controls. See [current campaign results and limits](validation/full_surface_checks.json).
+
+One legitimate spatial stress case remains unresolved: `vg_n=1.05` can fail the near-saturated nonlinear solve. Its day is rolled back and no completed result is returned. The campaign does **not** establish correctness for all parameter combinations or field prediction accuracy. Older validation records retain their original source hashes and scientific scope.
+
 The v0.3 coupled checks and their numerical scope are in `validation/coupling_v030/`; rerun with `python validation/validate_coupling.py`. Previous 23,760 annual scenarios below belong to the v0.2 scalar/prescribed-flow baseline, **not** the new Richards solver.
 
 ```bash

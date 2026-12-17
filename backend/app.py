@@ -171,6 +171,7 @@ def definition(body: dict):
 
 @app.post('/api/layout')
 def layout(body: dict):
+    if not isinstance(body.get('positions',{}),dict):raise ModelError('Graph positions must be an object')
     with session.lock:
         clean = {}
         for key, point in body.get('positions', {}).items():
@@ -263,6 +264,7 @@ def save_case(body: dict):
 @app.post('/api/case/import')
 def import_case(body: dict):
     case = body.get('case',{})
+    if not isinstance(case,dict):raise ModelError('Case must be an object containing definition and forcing')
     if body.get('resume') and case.get('trajectory'):
         try:validate_spatial_case(case)
         except (ValueError,TypeError) as exc:raise ModelError(str(exc)) from exc

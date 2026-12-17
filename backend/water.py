@@ -16,7 +16,7 @@ CONDUCTIVITY = 'ksat*Se**0.5*(1-(1-Se**(1/(1-1/n)))**(1-1/n))**2'
 def field_expression(expression, values):
     """Array interpreter of the already validated restricted AST; never eval."""
     functions=dict(exp=np.exp,log=np.log,sqrt=np.sqrt,sin=np.sin,cos=np.cos,
-                   abs=np.abs,clamp=lambda x,a,b:np.clip(x,a,b))
+                   abs=np.abs,clamp=lambda x,a,b:np.maximum(a,np.minimum(b,x)))
     def visit(node):
         if isinstance(node,ast.Constant):return node.value
         if isinstance(node,ast.Name):return values[node.id]
@@ -24,7 +24,7 @@ def field_expression(expression, values):
         if isinstance(node,ast.BinOp):
             a,b=visit(node.left),visit(node.right)
             if isinstance(node.op,ast.Pow):
-                if np.any(np.abs(b)>64):raise ValueError('Exponent exceeds 64')
+                if np.any((np.abs(b)>64) & ~((np.asarray(a)>=0)&(np.asarray(a)<=1)&(np.asarray(b)>=0))):raise ValueError('Exponent exceeds safe bounds')
                 return np.power(a,b)
             return {ast.Add:np.add,ast.Sub:np.subtract,ast.Mult:np.multiply,ast.Div:np.divide}[type(node.op)](a,b)
         if isinstance(node,ast.Call):

@@ -463,7 +463,7 @@ export default function App() {
               const imported=JSON.parse(await f.text());
               const b = await api<Bootstrap>('case/import', { case: imported, resume: Boolean(imported.trajectory) });
               accept(b);
-              setNotice(' Full case loaded, awaiting execution from start . ');
+              setNotice(imported.trajectory ? `Case trajectory verified and restored: ${b.snapshot.completed} completed days; paused.` : 'Full case loaded; ready to run from the start.');
             });
           e.target.value = '';
         }}

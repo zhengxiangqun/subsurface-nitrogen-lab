@@ -2550,8 +2550,8 @@
     "mode": "expression"
   },
   {
-    "source": "growth_potential*min(1,crop_uptake/max(n_demand,1e-9))",
-    "latex": "\\mathrm{growth}_{\\mathrm{actual}}=\\mathrm{growth}_{\\mathrm{potential}}\\cdot \\min\\left(1,\\,\\frac{\\mathrm{crop}_{\\mathrm{uptake}}}{\\max\\left(\\mathrm{n}_{\\mathrm{demand}},\\,1\\times 10^{-9}\\right)}\\right)",
+    "source": "growth_potential if n_demand<=1e-9 else growth_potential*min(1,crop_uptake/n_demand)",
+    "latex": "\\mathrm{growth}_{\\mathrm{actual}}=\\begin{cases}\\mathrm{growth}_{\\mathrm{potential}} & \\mathrm{n}_{\\mathrm{demand}}\\le 1\\times 10^{-9}\\\\\\mathrm{growth}_{\\mathrm{potential}}\\cdot \\min\\left(1,\\,\\frac{\\mathrm{crop}_{\\mathrm{uptake}}}{\\mathrm{n}_{\\mathrm{demand}}}\\right) & \\text{otherwise}\\end{cases}",
     "variables": [
       {
         "key": "crop_uptake",
@@ -2902,67 +2902,67 @@
     "mode": "expression"
   },
   {
-    "source": "M_N=Q\u00b7C_TN/1000",
+    "source": "M_N=Q·C_TN/1000",
     "latex": "M_N=\\frac{Q C_{\\mathrm{TN}}}{1000}",
     "variables": [],
     "mode": "summary"
   },
   {
-    "source": "\u0394M_h=M_org\u00b7(1\u2212exp(\u2212k_h\u00b7fT))",
+    "source": "ΔM_h=M_org·(1−exp(−k_h·fT))",
     "latex": "\\Delta M_h=M_{\\mathrm{org}}\\left(1-e^{-k_h f_T}\\right)",
     "variables": [],
     "mode": "summary"
   },
   {
-    "source": "f_Q = 1 \u2212 exp(\u2212Q_blackwater / V)",
+    "source": "f_Q = 1 − exp(−Q_blackwater / V)",
     "latex": "f_Q=1-e^{-Q_{\\mathrm{blackwater}}/V}",
     "variables": [],
     "mode": "summary"
   },
   {
-    "source": "M_new=M_reacted\u2212M_out",
+    "source": "M_new=M_reacted−M_out",
     "latex": "M^{t+1}=M_{\\mathrm{reacted}}-M_{\\mathrm{out}}",
     "variables": [],
     "mode": "summary"
   },
   {
-    "source": "W_new=W_old+Q/A+P\u2212E\u2212T\u2212D",
+    "source": "W_new=W_old+Q/A+P−E−T−D",
     "latex": "W^{t+1}=W^t+\\frac{Q}{A}+P-E-T-D",
     "variables": [],
     "mode": "summary"
   },
   {
-    "source": "Se=(\u03b8\u2212\u03b8r)/(\u03b8s\u2212\u03b8r)",
+    "source": "Se=(θ−θr)/(θs−θr)",
     "latex": "S_e=\\frac{\\theta-\\theta_r}{\\theta_s-\\theta_r}",
     "variables": [],
     "mode": "summary"
   },
   {
-    "source": "K=Ks\u00b7Se^0.5\u00b7[1\u2212(1\u2212Se^(1/m))^m]^2",
+    "source": "K=Ks·Se^0.5·[1−(1−Se^(1/m))^m]^2",
     "latex": "K=K_s S_e^{1/2}\\left[1-\\left(1-S_e^{1/m}\\right)^m\\right]^2",
     "variables": [],
     "mode": "summary"
   },
   {
-    "source": "f_flush=1\u2212exp(\u2212D/W_new)",
+    "source": "f_flush=1−exp(−D/W_new)",
     "latex": "f_{\\mathrm{flush}}=1-e^{-D/W^{t+1}}",
     "variables": [],
     "mode": "summary"
   },
   {
-    "source": "\u0394N_min=N_org\u00b7(1\u2212exp(\u2212k_min\u00b7fT\u00b7fW))",
+    "source": "ΔN_min=N_org·(1−exp(−k_min·fT·fW))",
     "latex": "\\Delta N_{\\mathrm{min}}=N_{\\mathrm{org}}\\left(1-e^{-k_{\\mathrm{min}} f_T f_W}\\right)",
     "variables": [],
     "mode": "summary"
   },
   {
-    "source": "\u0394N_nit=N_NH4\u00b7(1\u2212exp(\u2212k_nit\u00b7fT\u00b7fO2))",
+    "source": "ΔN_nit=N_NH4·(1−exp(−k_nit·fT·fO2))",
     "latex": "\\Delta N_{\\mathrm{nit}}=N_{\\mathrm{NH}_4}\\left(1-e^{-k_{\\mathrm{nit}} f_T f_{O_2}}\\right)",
     "variables": [],
     "mode": "summary"
   },
   {
-    "source": "\u0394N_den=min(N_NO3\u00b7(1\u2212exp(\u2212k_den\u00b7fT\u00b7fAn\u00b7fC)),COD/r_CN)",
+    "source": "ΔN_den=min(N_NO3·(1−exp(−k_den·fT·fAn·fC)),COD/r_CN)",
     "latex": "\\Delta N_{\\mathrm{den}}=\\min\\left(N_{\\mathrm{NO}_3}\\left(1-e^{-k_{\\mathrm{den}} f_T f_{\\mathrm{An}} f_C}\\right),\\frac{\\mathrm{COD}}{r_{\\mathrm{CN}}}\\right)",
     "variables": [],
     "mode": "summary"
@@ -2974,19 +2974,19 @@
     "mode": "summary"
   },
   {
-    "source": "GDD_new=GDD_old+max(T\u2212Tbase,0)",
+    "source": "GDD_new=GDD_old+max(T−Tbase,0)",
     "latex": "\\mathrm{GDD}^{t+1}=\\mathrm{GDD}^t+\\max(T-T_{\\mathrm{base}},0)",
     "variables": [],
     "mode": "summary"
   },
   {
-    "source": "\u0394B_pot = R_solar \u00b7 RUE \u00b7 canopy \u00b7 area \u00b7 fWater",
+    "source": "ΔB_pot = R_solar · RUE · canopy · area · fWater",
     "latex": "\\Delta B_{\\mathrm{pot}}=R_{\\mathrm{solar}}\\,\\mathrm{RUE}\\,c_{\\mathrm{canopy}}\\,A\\,f_{\\mathrm{water}}",
     "variables": [],
     "mode": "summary"
   },
   {
-    "source": "N_demand=\u0394B_pot\u00b7fN",
+    "source": "N_demand=ΔB_pot·fN",
     "latex": "N_{\\mathrm{demand}}=\\Delta B_{\\mathrm{pot}} f_N",
     "variables": [],
     "mode": "summary"
@@ -2998,13 +2998,13 @@
     "mode": "summary"
   },
   {
-    "source": "N0+\u03a3N_in=N_stock+\u03a3N_crop+\u03a3N_gas+\u03a3N_leach",
+    "source": "N0+ΣN_in=N_stock+ΣN_crop+ΣN_gas+ΣN_leach",
     "latex": "N_0+\\sum N_{\\mathrm{in}}=N_{\\mathrm{stock}}+\\sum N_{\\mathrm{crop}}+\\sum N_{\\mathrm{gas}}+\\sum N_{\\mathrm{leach}}",
     "variables": [],
     "mode": "summary"
   },
   {
-    "source": "\u03b5_day=N_old+N_in\u2212N_new\u2212N_crop\u2212N_gas\u2212N_leach",
+    "source": "ε_day=N_old+N_in−N_new−N_crop−N_gas−N_leach",
     "latex": "\\varepsilon_d=N^t+N_{\\mathrm{in}}-N^{t+1}-N_{\\mathrm{crop}}-N_{\\mathrm{gas}}-N_{\\mathrm{leach}}",
     "variables": [],
     "mode": "summary"
@@ -3297,67 +3297,67 @@
     "mode": "expression"
   },
   {
-    "source": "M_N=Q\u00b7C_TN/1000",
+    "source": "M_N=Q·C_TN/1000",
     "latex": "M_N=\\frac{Q C_{\\mathrm{TN}}}{1000}",
     "variables": [],
     "mode": "summary"
   },
   {
-    "source": "\u0394M_h=M_org\u00b7(1\u2212exp(\u2212k_h\u00b7fT))",
+    "source": "ΔM_h=M_org·(1−exp(−k_h·fT))",
     "latex": "\\Delta M_h=M_{\\mathrm{org}}\\left(1-e^{-k_h f_T}\\right)",
     "variables": [],
     "mode": "summary"
   },
   {
-    "source": "f_Q=1\u2212exp(\u2212Q\u9ed1\u6c34/V)",
+    "source": "f_Q=1−exp(−Q黑水/V)",
     "latex": "f_Q=1-e^{-Q_{\\mathrm{blackwater}}/V}",
     "variables": [],
     "mode": "summary"
   },
   {
-    "source": "M_new=M_reacted\u2212M_out",
+    "source": "M_new=M_reacted−M_out",
     "latex": "M^{t+1}=M_{\\mathrm{reacted}}-M_{\\mathrm{out}}",
     "variables": [],
     "mode": "summary"
   },
   {
-    "source": "W_new=W_old+Q/A+P\u2212E\u2212T\u2212D",
+    "source": "W_new=W_old+Q/A+P−E−T−D",
     "latex": "W^{t+1}=W^t+\\frac{Q}{A}+P-E-T-D",
     "variables": [],
     "mode": "summary"
   },
   {
-    "source": "Se=(\u03b8\u2212\u03b8r)/(\u03b8s\u2212\u03b8r)",
+    "source": "Se=(θ−θr)/(θs−θr)",
     "latex": "S_e=\\frac{\\theta-\\theta_r}{\\theta_s-\\theta_r}",
     "variables": [],
     "mode": "summary"
   },
   {
-    "source": "K=Ks\u00b7Se^0.5\u00b7[1\u2212(1\u2212Se^(1/m))^m]^2",
+    "source": "K=Ks·Se^0.5·[1−(1−Se^(1/m))^m]^2",
     "latex": "K=K_s S_e^{1/2}\\left[1-\\left(1-S_e^{1/m}\\right)^m\\right]^2",
     "variables": [],
     "mode": "summary"
   },
   {
-    "source": "f_flush=1\u2212exp(\u2212D/W_new)",
+    "source": "f_flush=1−exp(−D/W_new)",
     "latex": "f_{\\mathrm{flush}}=1-e^{-D/W^{t+1}}",
     "variables": [],
     "mode": "summary"
   },
   {
-    "source": "\u0394N_min=N_org\u00b7(1\u2212exp(\u2212k_min\u00b7fT\u00b7fW))",
+    "source": "ΔN_min=N_org·(1−exp(−k_min·fT·fW))",
     "latex": "\\Delta N_{\\mathrm{min}}=N_{\\mathrm{org}}\\left(1-e^{-k_{\\mathrm{min}} f_T f_W}\\right)",
     "variables": [],
     "mode": "summary"
   },
   {
-    "source": "\u0394N_nit=N_NH4\u00b7(1\u2212exp(\u2212k_nit\u00b7fT\u00b7fO2))",
+    "source": "ΔN_nit=N_NH4·(1−exp(−k_nit·fT·fO2))",
     "latex": "\\Delta N_{\\mathrm{nit}}=N_{\\mathrm{NH}_4}\\left(1-e^{-k_{\\mathrm{nit}} f_T f_{O_2}}\\right)",
     "variables": [],
     "mode": "summary"
   },
   {
-    "source": "\u0394N_den=min(N_NO3\u00b7(1\u2212exp(\u2212k_den\u00b7fT\u00b7fAn\u00b7fC)),COD/r_CN)",
+    "source": "ΔN_den=min(N_NO3·(1−exp(−k_den·fT·fAn·fC)),COD/r_CN)",
     "latex": "\\Delta N_{\\mathrm{den}}=\\min\\left(N_{\\mathrm{NO}_3}\\left(1-e^{-k_{\\mathrm{den}} f_T f_{\\mathrm{An}} f_C}\\right),\\frac{\\mathrm{COD}}{r_{\\mathrm{CN}}}\\right)",
     "variables": [],
     "mode": "summary"
@@ -3369,19 +3369,19 @@
     "mode": "summary"
   },
   {
-    "source": "GDD_new=GDD_old+max(T\u2212Tbase,0)",
+    "source": "GDD_new=GDD_old+max(T−Tbase,0)",
     "latex": "\\mathrm{GDD}^{t+1}=\\mathrm{GDD}^t+\\max(T-T_{\\mathrm{base}},0)",
     "variables": [],
     "mode": "summary"
   },
   {
-    "source": "\u0394B_pot=R_solar\u00b7RUE\u00b7\u51a0\u5c42\u00b7\u9762\u79ef\u00b7fWater",
+    "source": "ΔB_pot=R_solar·RUE·冠层·面积·fWater",
     "latex": "\\Delta B_{\\mathrm{pot}}=R_{\\mathrm{solar}}\\,\\mathrm{RUE}\\,c_{\\mathrm{canopy}}\\,A\\,f_{\\mathrm{water}}",
     "variables": [],
     "mode": "summary"
   },
   {
-    "source": "N_demand=\u0394B_pot\u00b7fN",
+    "source": "N_demand=ΔB_pot·fN",
     "latex": "N_{\\mathrm{demand}}=\\Delta B_{\\mathrm{pot}} f_N",
     "variables": [],
     "mode": "summary"
@@ -3393,13 +3393,13 @@
     "mode": "summary"
   },
   {
-    "source": "N0+\u03a3N_in=N_stock+\u03a3N_crop+\u03a3N_gas+\u03a3N_leach",
+    "source": "N0+ΣN_in=N_stock+ΣN_crop+ΣN_gas+ΣN_leach",
     "latex": "N_0+\\sum N_{\\mathrm{in}}=N_{\\mathrm{stock}}+\\sum N_{\\mathrm{crop}}+\\sum N_{\\mathrm{gas}}+\\sum N_{\\mathrm{leach}}",
     "variables": [],
     "mode": "summary"
   },
   {
-    "source": "\u03b5_day=N_old+N_in\u2212N_new\u2212N_crop\u2212N_gas\u2212N_leach",
+    "source": "ε_day=N_old+N_in−N_new−N_crop−N_gas−N_leach",
     "latex": "\\varepsilon_d=N^t+N_{\\mathrm{in}}-N^{t+1}-N_{\\mathrm{crop}}-N_{\\mathrm{gas}}-N_{\\mathrm{leach}}",
     "variables": [],
     "mode": "summary"

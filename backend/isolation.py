@@ -41,6 +41,7 @@ def evaluate(session,body):
         if body.get('revision')!=session.revision:
             raise ModelError(' The main model definition has been modified; please refresh isolated inputs and re-evaluate ')
         supplied=body.get('values',{})
+        if not isinstance(supplied,dict):raise ModelError('Isolated input values must be an object keyed by pin name')
         values={}
         for field in spec['inputs']:
             key=field['key'];value=supplied.get(key);meta=field['meta']

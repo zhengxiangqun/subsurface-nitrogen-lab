@@ -52,6 +52,7 @@
   "campaign/soil.py": "6930c6697b68f9c95a53968559f4d387ac26d4053901178b0cf3317b5f398641",
   "campaign/validate_climate.py": "c66618d51852dbdbc7ab58204cbdb91ab358ebe9b567e66c928c55c52b087f09",
   "check_assets.py": "4ccd95f4036780b8491400ae1ae144c35fca7d28d32c8604968c76453f608cea",
+  "coupling_current_report.json": "76236f936b763a44741f171dbce6b61633f711f88e4bffa6f6d05d28008fd056",
   "coupling_v030/README.md": "f0e3560f8ac7583733e93f04a46c56e3a444e896ff08e3791fca3957267bd6d9",
   "coupling_v030/backend-tests.xml": "540dd8b1e122725d78e318785324b9625a653b913b06234a47b3414740b4a15a",
   "coupling_v030/initial_diagnostic.json": "fddd2c6aa418d2b4933226a6315e4caf09648e24bbc79b3846f55f4705830057",
@@ -102,8 +103,9 @@
   "data/soil_profiles.json": "38c3a190777a2bc34938e3eab88e05f77985aec19c0624443f6af342ebb9a53a",
   "data/source_registry.json": "de4ce3265e74f853d6615f8f87982a03308b491769918031532162f5b247e776",
   "environment-lock.txt": "76d7681581f086b8d41107f05c9bdb1ef1562537d78fe985f2cb0ebbb10cf19f",
+  "full_surface_checks.json": "fafec27dd240d2558f1df1b0ad0bb92b2d350f8f772a67e1d607c394a0eb5a57",
   "notation_checks.json": "dc4c66a18494ba8a7eb0ad5dcf3db7d48f495e6bc5a7e1f114fbc90be106b974",
-  "release_checks.json": "61967b859026c1522c13abb0becb669899c89b32aae18062d6980a6be4dc57bd",
+  "release_checks.json": "4b49bea94753efd3ded7f213b10306a8e17383f42a289aaab1eff2e9c3c6c8c0",
   "requirements.txt": "720b3468f9d0244aaac773358c7b9b55383dc661a86540dc75cf274a611e8fa5",
   "results/black_grey_pairs_results.json.gz": "7765bc2cbf5c6d5360c627ebb20e291087ca2c14fcc983b348d41b7ab2f71605",
   "results/black_grey_pairs_summary.json": "f744a245f7d5a62a94be9bddaa8694a60022a7c0a7f43b67086d039766f0cdff",
@@ -114,5 +116,5 @@
   "results/official_350_summary.json": "d91d177bbab9e78b185a736a5681646b949c3fa2bd97dfdccd7499fa0167f424",
   "results/spatial_release_final_results.jsonl.gz": "1c1ede48867ce82f71648cc87a7a989a4a49e122771e486b2302766dc7853f25",
   "results/spatial_release_final_summary.json": "890d804065e90267bd828eab79a399b1347a8d17aab7491714adc8ac28e9971b",
-  "validate_coupling.py": "5185a1b4afe0aeb62c280596a0aeb8a54726f6ef158f90c9b203c4291e0c0ce2"
+  "validate_coupling.py": "76cc1499b9afaf4401d7f0fe7bb649508853a6ddfdc358eae8c2ea6e11a82f81"
 }

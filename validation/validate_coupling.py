@@ -4,7 +4,8 @@ Run from repository root. Native HYDRUS benchmark is optional and clearly skippe
 when not installed; the province simulations are not field validation.
 """
 from pathlib import Path
-import argparse,hashlib,json,sys,time
+from datetime import datetime
+import argparse,hashlib,json,sys,time,gzip,platform
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0,str(Path(__file__).resolve().parent/'campaign'))
@@ -17,9 +18,15 @@ from run_campaign import inputs
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--days',type=int,default=30);parser.add_argument('--sites',type=int,default=34)
-    args=parser.parse_args();out=Path(__file__).resolve().parent/'coupling_v030';out.mkdir(exist_ok=True)
-    source_files=list((out.parents[1]/'backend').glob('*.py'))
-    source_hashes={str(p.relative_to(out.parents[1])).replace('\\','/'):hashlib.sha256(p.read_bytes()).hexdigest() for p in source_files}
+    parser.add_argument('--output-dir',type=Path)
+    args=parser.parse_args();repo=Path(__file__).resolve().parents[1]
+    out=args.output_dir or Path(__file__).resolve().parent/'coupling_runs'/datetime.now().strftime('%Y%m%d-%H%M%S')
+    if out.exists():raise SystemExit('Use a fresh output directory to preserve previous simulation records')
+    out.mkdir(parents=True)
+    source_files=list((repo/'backend').glob('*.py'))+[Path(__file__).resolve(),Path(__file__).resolve().parent/'campaign/run_campaign.py',Path(__file__).resolve().parent/'campaign/reference_data.py']
+    source_hashes={str(p.relative_to(repo)).replace('\\','/'):hashlib.sha256(p.read_bytes()).hexdigest() for p in source_files}
+    (out/'start.json').write_text(json.dumps(dict(started=datetime.now().astimezone().isoformat(),python=platform.python_version(),source_sha256=source_hashes,days=args.days,sites=args.sites),indent=2),encoding='utf-8')
+    (out/'cases').mkdir()
     started=time.time();records=[]
     for index,site in enumerate(SITES[:args.sites]):
         soil=SOILS[index%len(SOILS)];plant=PLANTS[index%len(PLANTS)]
@@ -39,7 +46,10 @@ def main():
         s=p.snapshot();record=dict(region=site['code'],soil=soil['key'],plant=plant['key'],load=case['load'],days=len(p.history),requested_days=len(rows),
                  max_daily_water_residual=max([abs(r['water_residual']) for r in p.history] or [0]),max_daily_n_residual=max([abs(r['residual']) for r in p.history] or [0]),
                  minimum_cell_n=float(p.mass.min()),water=s['water']['balance'],nitrogen=s['balance'],error=error,passed=error is None and len(p.history)==len(rows))
-        records.append(record);print(site['code'],len(p.history),'passed' if record['passed'] else error,flush=True)
+        records.append(record)
+        with gzip.open(out/'cases'/(site['code']+'.json.gz'),'wt',encoding='utf-8') as file:
+            json.dump(dict(result=record,definition=definition,forcing=rows,process_history=session.history,spatial_history=p.history,final_spatial=s),file,allow_nan=False)
+        print(site['code'],len(p.history),'passed' if record['passed'] else error,flush=True)
     native=dict(status(),skipped=True)
     if status()['available']:
         forcing=[{'infiltration_mm':10.}]*5
@@ -60,7 +70,7 @@ def main():
     report=dict(version='0.3.0',scope='One declared hydraulic/plant scenario per reference climate point; not full-factorial national validation. Daily gridded climate sources in validation/campaign/data/source_registry.json. Soil hydraulic/plant settings are declared references; alpha is a default assumption. No freezing/thawing physics.',
                 days=args.days,scenarios=records,native=native,seconds=time.time()-started,
                 source_sha256=source_hashes)
-    report['sources_unchanged_during_run']=all(hashlib.sha256((out.parents[1]/name).read_bytes()).hexdigest()==digest for name,digest in source_hashes.items())
+    report['sources_unchanged_during_run']=all(hashlib.sha256((repo/name).read_bytes()).hexdigest()==digest for name,digest in source_hashes.items())
     comparisons=native.get('comparison',[])
     native_check=native.get('skipped') or (all(r['storage_abs_error_m']<2e-4 and abs(r['bottom_m']-r['native_bottom_m'])<2e-4 for r in comparisons)
                     and comparisons[-1]['surface_head_abs_error_m']<.01 and all(a['surface_head_abs_error_m']>b['surface_head_abs_error_m'] for a,b in zip(comparisons,comparisons[1:])))
