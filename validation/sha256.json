@@ -105,7 +105,7 @@
   "environment-lock.txt": "76d7681581f086b8d41107f05c9bdb1ef1562537d78fe985f2cb0ebbb10cf19f",
   "full_surface_checks.json": "fafec27dd240d2558f1df1b0ad0bb92b2d350f8f772a67e1d607c394a0eb5a57",
   "notation_checks.json": "dc4c66a18494ba8a7eb0ad5dcf3db7d48f495e6bc5a7e1f114fbc90be106b974",
-  "release_checks.json": "4b49bea94753efd3ded7f213b10306a8e17383f42a289aaab1eff2e9c3c6c8c0",
+  "release_checks.json": "7dd82c2710f0ad577d028ca96ebf1c8c0913976bd7ddff460759471903db792b",
   "requirements.txt": "720b3468f9d0244aaac773358c7b9b55383dc661a86540dc75cf274a611e8fa5",
   "results/black_grey_pairs_results.json.gz": "7765bc2cbf5c6d5360c627ebb20e291087ca2c14fcc983b348d41b7ab2f71605",
   "results/black_grey_pairs_summary.json": "f744a245f7d5a62a94be9bddaa8694a60022a7c0a7f43b67086d039766f0cdff",
