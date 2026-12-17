@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import katex from 'katex';
-import {spatialEquations,legacySpatialEquations} from '../src/spatial_math.ts';
+import {spatialEquations,legacySpatialEquations,managedSpatialEquations} from '../src/spatial_math.ts';
 const fixture=JSON.parse(readFileSync(new URL('./notation-fixture.json',import.meta.url)));
 
 test('All executable formula fixtures render fractions, powers and MathML offline',()=>{
@@ -16,5 +16,5 @@ test('All executable formula fixtures render fractions, powers and MathML offlin
 });
 
 test('All spatial solver structure equations render independently of editable rate expressions',()=>{
- for(const expression of [...Object.values(spatialEquations),...Object.values(legacySpatialEquations)])assert.ok(katex.renderToString(expression,{throwOnError:true,trust:false,strict:'ignore'}));
+ for(const expression of [...Object.values(spatialEquations),...Object.values(legacySpatialEquations),...Object.values(managedSpatialEquations)])assert.ok(katex.renderToString(expression,{throwOnError:true,trust:false,strict:'ignore'}));
 });

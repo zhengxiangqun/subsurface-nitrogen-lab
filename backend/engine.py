@@ -20,6 +20,9 @@ class ModelError(ValueError):
 
 class CompiledModel:
     def __init__(self, definition):
+        from .plant_management import validate_definition
+        try:validate_definition(definition)
+        except (ValueError,KeyError,TypeError) as exc:raise ModelError('Plant calendar: '+str(exc)) from exc
         self.definition = copy.deepcopy(definition)
         self.producers, self.variables, self.expressions, self.dependencies = {}, {}, {}, {}
         if definition.get('schema_version') != 1:
@@ -121,7 +124,7 @@ class CompiledModel:
         p = {k: v['value'] for k, v in definition['parameters'].items()}
         if not 0 <= p['p_theta_r'] < p['p_theta_wp'] < p['p_theta_fc'] < p['p_theta_s'] <= 1:
             raise ModelError(' Water content must satisfy: residual  <  Wilting  <  Field capacity  <  Saturated ')
-        if p['p_root_initial'] > p['p_root_max'] or p['p_min_canopy'] > p['p_max_canopy']:
+        if 'p_root_initial' in p and (p['p_root_initial'] > p['p_root_max'] or p['p_min_canopy'] > p['p_max_canopy']):
             raise ModelError(' Initial root depth or canopy exceeds maximum value ')
         ancestors = set()
         frontier = list(definition['commits'].values()) + sum(definition['model_outputs'].values(), [])
@@ -240,7 +243,13 @@ class Session:
         stock = sum(new[s] for s in self.model.definition['mass_states'])
         raw = self.forcing[self.completed]
         raw_n = raw['q_l_d'] * raw['tn_mg_l'] / 1000
-        error = math.fsum((old_stock,raw_n,-stock,-values['gas_day'],-values['leach_day'],-values['crop_uptake']))
+        managed=bool(self.model.definition.get('plant_management'))
+        if managed:
+            from .plant_management import raw_planting_n
+            seed_n=raw_planting_n(self.model.definition,raw['day'],self.state)
+            export_n=values['harvest_export_n']
+        else:seed_n=0.;export_n=values['crop_uptake']
+        error = math.fsum((old_stock,raw_n,seed_n,-stock,-values['gas_day'],-values['leach_day'],-export_n))
         raw_water_mm = (raw['q_l_d'] + raw['extra_water_l_d']) / self.model.definition['parameters']['p_area']['value']
         water_error = self.state['st_soil_water'] + raw_water_mm + raw['rain_mm'] - values['actual_evap'] - values['actual_trans'] - values['bottom_drain'] - new['st_soil_water']
         n_tolerance = 1e-6 + 64*math.ulp(max(1.,old_stock,raw_n,stock))
@@ -249,6 +258,16 @@ class Session:
             raise ModelError(f' Independent conservation check failed: nitrogen residual {error:.6g} g N,  Water residual {water_error:.6g} mm;  Not submitted today ')
         if any(values[k] < -1e-8 for k in ('gas_day', 'leach_day', 'crop_uptake', 'bottom_drain', 'actual_evap', 'actual_trans')):
             raise ModelError(' Outgoing flux is negative; not submitted today ')
+        if managed:
+            expected_ledger=math.fsum((self.initial_n,new['st_cum_input'],new['st_cum_plant_input'],-stock,-new['st_cum_harvest'],-new['st_cum_gas'],-new['st_cum_leach']))
+            if abs(values['n_residual']-expected_ledger)>n_tolerance:raise ModelError('Reported cumulative ledger differs from physical inventories')
+            plant_error=math.fsum((self.state['st_plant_n'],seed_n,values['crop_uptake'],-new['st_plant_n'],-values['plant_litter_n'],-values['plant_replaced_n'],-values['harvest_export_n'],-values['harvest_residue_n']))
+            if abs(plant_error)>n_tolerance or abs(values['planting_n']-seed_n)>n_tolerance:raise ModelError('Independent plant inventory/transplant boundary failed; day not committed')
+            for key in ('planting_n','harvest_export_n','harvest_residue_n','plant_litter_n','plant_replaced_n'):
+                if values[key]<-1e-8:raise ModelError('Negative physical plant transfer: '+key)
+            for state_key,amount in [('st_cum_harvest',values['harvest_export_n']),('st_cum_plant_input',seed_n),('st_cum_residue',values['plant_litter_n']+values['plant_replaced_n']+values['harvest_residue_n'])]:
+                expected=self.state[state_key]+amount
+                if abs(new[state_key]-expected)>1e-6+64*math.ulp(max(1.,abs(expected))):raise ModelError('Independent plant cumulative ledger failed: '+state_key)
         expected_input = self.state['st_cum_input'] + raw_n
         for state_key, expected in [('st_cum_input', expected_input),
                                     ('st_cum_crop', self.state['st_cum_crop']+values['crop_uptake']),

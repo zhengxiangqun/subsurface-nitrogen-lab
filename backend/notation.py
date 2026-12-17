@@ -65,6 +65,7 @@ class Printer:
                 return r'\max\left('+lo+r',\,\min\left('+hi+r',\,'+v+r'\right)\right)'
             if len(args)!=1:raise ValueError(name+' requires one argument')
             a=args[0]
+            if name=='floor':return r'\left\lfloor '+a+r'\right\rfloor'
             if name=='sqrt':return r'\sqrt{'+a+'}'
             if name=='exp':return r'e^{'+a+'}'
             if name=='abs':return r'\left|'+a+r'\right|'

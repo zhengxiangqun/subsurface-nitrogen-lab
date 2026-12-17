@@ -1,5 +1,7 @@
 # Verification record
 
+Latest plant/calendar extension: [management and ledger scope](PLANT_CALENDARS.md), [current counts](plants_current_report.json), [51 full scenario records](plant_management/report.json). English/Chinese backend 244/217 and frontend 24/22 passed. Historical counts and missing-physics statements below apply to the explicitly dated v0.2 baseline.
+
 Current Richards repair: see [17 December 2026 low-n verification](LOW_N_FIX.md), [machine-readable results](low_n_fix_report.json) and [current coupling/native report](coupling_current_report.json). The dated annual campaigns below remain the historical v0.2 scalar/prescribed-flow baseline.
 
 Execution date: **2026-12-15, Asia/Shanghai**. These are implementation and numerical experiments, not site-calibrated predictions.

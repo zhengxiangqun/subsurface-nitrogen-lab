@@ -15,7 +15,7 @@ CONDUCTIVITY = 'ksat*Se**0.5*(1-(1-Se**(1/(1-1/n)))**(1-1/n))**2'
 
 def field_expression(expression, values):
     """Array interpreter of the already validated restricted AST; never eval."""
-    functions=dict(exp=np.exp,log=np.log,sqrt=np.sqrt,sin=np.sin,cos=np.cos,
+    functions=dict(floor=np.floor,exp=np.exp,log=np.log,sqrt=np.sqrt,sin=np.sin,cos=np.cos,
                    abs=np.abs,clamp=lambda x,a,b:np.maximum(a,np.minimum(b,x)))
     def visit(node):
         if isinstance(node,ast.Constant):return node.value

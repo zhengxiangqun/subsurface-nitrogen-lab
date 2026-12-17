@@ -80,9 +80,10 @@ export default function Scene({
     load = q / p('area');
   const physicalN = d.mass_states.reduce((total, key) => total + s.state[key], 0),
     cumInput = s.state.st_cum_input;
+  const managed=!!d.plant_management;
   const nParts = [
-    [' System pool ', physicalN, '#bea2f2'],
-    [' Crop uptake ', s.state.st_cum_crop, colors.crop],
+    [managed?'System inventory (including plant N)':'System inventory', physicalN, '#bea2f2'],
+    [managed?'Harvest export':'Crop uptake', managed?s.state.st_cum_harvest:s.state.st_cum_crop, colors.crop],
     [' Gaseous Losses ', s.state.st_cum_gas, colors.gas],
     [' Deep Leaching ', s.state.st_cum_leach, colors.nitrogen],
   ] as const;
@@ -138,7 +139,7 @@ export default function Scene({
           </strong>
         </div>
         <div>
-          <small> Cumulative crop nitrogen uptake </small>
+          <small>{managed?'Cumulative uptake (internal transfer)':'Cumulative crop nitrogen uptake'}</small>
           <strong>
             {number(s.state.st_cum_crop)} <i>g N</i>
           </strong>
@@ -484,6 +485,7 @@ export default function Scene({
           ['bottom_drain', 'hydrus', ' Water transport  ·  Current day’s drainage '],
           ['gas_day', 'dndc', ' Soil transformation  ·  Gaseous Losses '],
           ['crop_uptake', 'dssat', ' Crop module  ·  Current day’s nitrogen uptake '],
+          ...(managed?[['plant_n_new','dssat','Standing plant N'],['harvest_export_n','dssat','Harvested N export'],['harvest_residue_n','dssat','Returned harvest residue N']]:[]),
         ].map(([variable, id, label]) => (
           <div key={id} onClick={() => onModel(id)}>
             <SmallCurve snapshot={s} graph={g} variable={variable} label={label} />

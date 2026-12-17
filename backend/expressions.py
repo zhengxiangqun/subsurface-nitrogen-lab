@@ -6,7 +6,7 @@ import operator
 
 FUNCTIONS = {
     'min': min, 'max': max, 'abs': abs, 'exp': math.exp, 'log': math.log,
-    'sqrt': math.sqrt, 'sin': math.sin, 'cos': math.cos,
+    'floor': math.floor, 'sqrt': math.sqrt, 'sin': math.sin, 'cos': math.cos,
     'clamp': lambda v, low, high: max(low, min(high, v)),
 }
 OPERATORS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
@@ -35,6 +35,7 @@ class Expression:
         allowed = (ast.Constant, ast.Name, ast.Load, ast.BinOp, ast.UnaryOp,
                    ast.Call, ast.IfExp, ast.Compare, ast.BoolOp, ast.And, ast.Or,
                    ast.UAdd, ast.USub, *OPERATORS, ast.Pow, *COMPARE)
+        call_heads={id(n.func) for n in nodes if isinstance(n,ast.Call)}
         for node in nodes:
             if not isinstance(node, allowed):
                 raise FormulaError(' Mathematical expressions only; unsupported : ' + type(node).__name__)
@@ -47,7 +48,7 @@ class Expression:
                 if (name in ('min','max') and count<2) or (name=='clamp' and count!=3) or (name not in ('min','max','clamp') and count!=1):
                     raise FormulaError('Invalid number of arguments for '+name)
             if isinstance(node, ast.Name):
-                if node.id not in FUNCTIONS:
+                if id(node) not in call_heads:
                     if node.id.startswith('_') or not node.id.isascii():
                         raise FormulaError(' Variable names must consist of English letters, digits, and underscores ')
                     self.dependencies.add(node.id)

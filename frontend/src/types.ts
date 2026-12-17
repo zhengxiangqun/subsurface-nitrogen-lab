@@ -28,7 +28,9 @@ export type ModelInfo = {
   assumptions: string[];
   source_url: string;
 };
+export type PlantManagement = {version:number;origin_date:string;language:string;rows:{id:string;plant:string;name:string;kind:string;parameters:Record<string,string>;traits:Record<string,string>;cuts:Record<string,string>[]}[]};
 export type Definition = {
+  plant_management?: PlantManagement;
   schema_version: number;
   name: string;
   scope: string;

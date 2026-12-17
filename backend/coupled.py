@@ -54,7 +54,8 @@ def advance(p,row,area):
     shape=source_weights(c,p.dx,p.dz);amounts=np.array([row['soil_org_in'],row['soil_nh_in'],0.])*c.width/area
     pipe=values['pipe_water_expr']/1000*c.width;rain=values['rain_expr']/1000*c.width
     evaporation=values['evaporation_expr']/1000*c.width;transpiration=values['transpiration_expr']/1000*c.width
-    root=((np.arange(c.nz)+.5)*p.dz<c.root_depth)[:,None]*np.ones((1,c.nx))
+    from .plant_spatial import roots,limit_uptake
+    root_access=roots(row,c,p.dz);root=root_access.copy()
     root=root/max(1,float(root.sum()))
     injection=pipe*shape;injection[0]+=rain/c.nx
     initial_stock=float(p.mass.sum());initial_water=float(water.theta.sum()*vol)
@@ -88,7 +89,7 @@ def advance(p,row,area):
                 mass=p.mass[1]*factor;p.mass[1]-=mass;p.mass[2]+=mass
             elif stage=='denitrification':mass=p.mass[2]*factor;p.mass[2]-=mass
             else:
-                mass=p.mass[1:]*factor*(root>0);p.mass[1:]-=mass
+                mass=p.mass[1:]*factor*root_access;mass=limit_uptake(mass,row,c.width/area,daily['uptake']);p.mass[1:]-=mass
             daily[stage]+=float(mass.sum())
         water.h=h;water.theta=theta;water.qx=qx;water.qz=qz
         daily['water_et']+=float(sink.sum()*dt);daily['water_drainage']+=float(qz[-1].sum()*p.dx*dt)

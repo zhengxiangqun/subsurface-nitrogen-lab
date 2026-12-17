@@ -28,7 +28,8 @@ if CURRENT.exists():
     if saved.get('trajectory'):session.restore_trajectory(saved)
     session.dataset_name = saved.get('dataset_name',' Case saved on this machine ')
 else:
-    session = Session()
+    from .plant_management import build_definition,example_plan
+    session = Session(build_definition(default_definition(),example_plan('rotation','en'),'en'))
 uploads = {}
 upload_lock = threading.Lock()
 
@@ -305,6 +306,9 @@ def demo(body: dict):
 @app.get('/native')
 def native_notice():
     return JSONResponse(dict(message='Native ADM1/HYDRUS/DNDC/DSSAT binaries are not bundled. This is an editable process approximation; external native verification requires separately licensed installations.'))
+
+from .plant_api import register as register_plants
+register_plants(app,lambda:session,persist_current,bootstrap,'en')
 
 FRONTEND = ROOT/'frontend/dist'
 if FRONTEND.exists():

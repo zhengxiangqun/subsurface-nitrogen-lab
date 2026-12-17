@@ -81,6 +81,7 @@ class Plume:
         c=self.config;self.dx=c.width/c.nx;self.dz=c.depth/c.nz
         self.mass=np.zeros((3,c.nz,c.nx),dtype=float)
         self.total_in=self.gas=self.uptake=self.leach=0.
+        self.plant_managed=False;self.plant_n=self.plant_seed=self.harvest_export=self.plant_residue=0.
         self.history=[];self.trace={}
         self.drivers={}
         self.rates={k:Expression(getattr(c,k)) for k in ('hydrolysis','nitrification','denitrification','uptake')}
@@ -102,9 +103,12 @@ class Plume:
         # Only mutable numerical state belongs to the transaction. Copying all
         # previous history and compiled expression trees makes long runs quadratic.
         old=dict(mass=self.mass.copy(),total_in=self.total_in,gas=self.gas,uptake=self.uptake,leach=self.leach,trace=self.trace,drivers=self.drivers)
+        old.update({k:getattr(self,k) for k in ('plant_managed','plant_n','plant_seed','harvest_export','plant_residue')})
         if self.water:old['water']=copy.deepcopy(self.water)
         length=len(self.history)
-        try:return self._advance(row,area)
+        try:
+            from .plant_spatial import managed,advance as plant_advance
+            return plant_advance(self,row,area,self._advance) if managed(row) else self._advance(row,area)
         except Exception:
             self.__dict__.update(old);del self.history[length:];raise
 
@@ -134,7 +138,8 @@ class Plume:
         if steps>20000:raise ValueError('CFL substeps exceed 20000; reduce flow or refine settings')
         rates={k:v.evaluate(row) for k,v in self.rates.items()}
         if any(not 0<=v<=100 for v in rates.values()):raise ValueError('Reaction rates must be finite and between 0 and 100 /d')
-        root=((np.arange(c.nz)+.5)*self.dz<c.root_depth)[:,None]
+        from .plant_spatial import roots,limit_uptake
+        root=roots(row,c,self.dz)
         hydro=nitri=denit=uptaken=escaped=0.
         for _ in range(steps):
             for species,retardation in ((1,c.retardation),(2,1.)):
@@ -148,7 +153,7 @@ class Plume:
                 elif stage=='denitrification':
                     d=self.mass[2]*(-math.expm1(-rates[stage]*dt));self.mass[2]-=d;denit+=float(d.sum())
                 else:
-                    u=self.mass[1:]*root*(-math.expm1(-rates[stage]*dt));self.mass[1:]-=u;uptaken+=float(u.sum())
+                    u=self.mass[1:]*root*(-math.expm1(-rates[stage]*dt));u=limit_uptake(u,row,scale,uptaken);self.mass[1:]-=u;uptaken+=float(u.sum())
         self.gas+=denit;self.uptake+=uptaken;self.leach+=escaped
         if not np.all(np.isfinite(self.mass)) or self.mass.min() < -1e-10:raise ValueError('Spatial nonnegative/finite check failed')
         stock=float(self.mass.sum())
@@ -166,8 +171,11 @@ class Plume:
         concentration=self.mass/(theta*self.dx*self.dz)
         # Fixed linear sorption capacity, referenced to the declared theta.
         concentration[1]=self.mass[1]/((theta+c.theta*(c.retardation-1))*self.dx*self.dz) if self.water else concentration[1]/c.retardation
+        balance=dict(input=self.total_in,stock=float(self.mass.sum()),gas=self.gas,uptake=self.uptake,leach=self.leach,residual=self.total_in-float(self.mass.sum())-self.gas-self.uptake-self.leach)
+        if self.plant_managed:
+            balance.update(input=self.total_in+self.plant_seed,stock=float(self.mass.sum())+self.plant_n,soil_stock=float(self.mass.sum()),plant_stock=self.plant_n,harvest=self.harvest_export,plant_input=self.plant_seed,residue_returned=self.plant_residue,residual=self.total_in+self.plant_seed-float(self.mass.sum())-self.plant_n-self.gas-self.harvest_export-self.leach)
         return dict(config=asdict(c),drivers=self.drivers,rate_dependencies={key:sorted(expr.dependencies) for key,expr in self.rates.items()},day=len(self.history),concentration_mg_l=concentration.tolist(),trace=self.trace,history=self.history,
-                    balance=dict(input=self.total_in,stock=float(self.mass.sum()),gas=self.gas,uptake=self.uptake,leach=self.leach,residual=self.total_in-float(self.mass.sum())-self.gas-self.uptake-self.leach),
+                    balance=balance,
                     water=self.water.snapshot() if self.water else None,
                     hydraulic_dependencies={key:sorted(Expression(getattr(c,key)).dependencies) for key in ('retention','conductivity','water_stress','pipe_water_expr','rain_expr','evaporation_expr','transpiration_expr')},
                     scope=('2-D mixed Richards + conservative nitrogen flux coupling; one-way hydraulic coupling, separate downstream soil control volume' if self.water else 'Archived prescribed-flow diagnostic branch'))

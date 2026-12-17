@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {calendarErrors,dateDay,dayDate,shiftPeriod} from '../src/plant_calendar.ts';
+const row={id:'one',name:'plant',plant:'custom',kind:'regrowth',start_day:60,end_day:140,cuts:[{day:100,fraction:.8,export_fraction:.9}],traits:{},seed_n:0,seed_biomass:0,export_fraction:.9};
+test('Dates and driver-day indices round trip across leap days without timezone drift',()=>{for(const day of [1,59,60,61,365,366,367,730])assert.equal(dateDay('2024-01-01',dayDate('2024-01-01',day)),day);assert.equal(dayDate('2024-01-01',60),'2024-02-29');assert.ok(Number.isNaN(dateDay('2025-01-01','2025-02-29')));});
+test('Moving a whole crop period moves its actual cuts and preserves duration',()=>{const moved=shiftPeriod(row,14,365);assert.equal(moved.start_day,74);assert.equal(moved.end_day,154);assert.equal(moved.cuts[0].day,114);assert.equal(row.start_day,60);});
+test('Calendar dragging respects horizon and never silently discards harvests',()=>{const left=shiftPeriod(row,-500,365),right=shiftPeriod(row,500,365);assert.equal(left.start_day,1);assert.equal(right.end_day,365);assert.equal(left.cuts.length,1);assert.equal(right.end_day-right.start_day,row.end_day-row.start_day);});
+test('Overlapping crop periods and cuts outside a growing period are rejected',()=>{const p={origin_date:'2025-01-01',cycle_days:365,rows:[row,{...row,id:'two',start_day:130,end_day:200}]};assert.ok(calendarErrors(p,365).some(x=>x.includes('overlap')));assert.ok(calendarErrors({...p,rows:[{...row,cuts:[{day:60,fraction:.8,export_fraction:.9}]}]},365).some(x=>x.includes('cut')));});
+import {readFileSync} from 'node:fs';
+import katex from 'katex';
+import {variableUse,boundaryInputs} from '../src/wiring.ts';
+const fixture=JSON.parse(readFileSync(new URL('./plant-fixture.json',import.meta.url)));
+test('Every managed plant/date/harvest trait pin reaches actual executable outputs or states',()=>{const {definition,graph}=fixture;for(const key of Object.keys(definition.parameters)){const use=variableUse(definition,graph,key);assert.ok(use.direct.length,key);assert.ok(use.finals.length||use.states.length,key);}assert.ok(variableUse(definition,graph,'p_plan_spring_start_day').reached.has('crop_uptake'));assert.ok(variableUse(definition,graph,'p_plan_spring_end_day').reached.has('harvest_export_n'));});
+test('Managed internal model boundaries follow the same dependency graph',()=>{const {definition:d,graph:g}=fixture;for(const model of d.models){const ids=d.nodes.filter(n=>n.model===model.id).map(n=>n.id);for(const key of boundaryInputs(d,g,ids))assert.ok(ids.some(id=>g.dependencies[id].includes(key)));}assert.ok(g.dependencies.water_boundary.includes('root_growing'));assert.ok(g.dependencies.water_boundary.includes('canopy_growing'));});
+test('Every managed executable/overview formula typesets, including the calendar floor operator',()=>{assert.ok(fixture.formulas.some(f=>f.source.includes('floor(')));for(const f of fixture.formulas)assert.ok(katex.renderToString(f.latex,{throwOnError:true,trust:false,strict:'ignore'}),f.source);});

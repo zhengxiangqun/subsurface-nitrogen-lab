@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Connection } from '@xyflow/react';
 import ModelGraph, { number, colors } from './Graph';
 import Scene from './Scene';
+import PlantCalendar from './PlantCalendar';
 import FormulaCatalogue from './FormulaCatalogue';
 import MathFormula,{MathProvider} from './MathFormula';
 import {spatialUnits,spatialNames} from './spatial_math';
@@ -134,7 +135,7 @@ export default function App() {
     min: 0,
     max: 5,
   });
-  const [view, setView] = useState(location.hash === '#scene' ? 'scene' : location.hash === '#design' ? 'design' : 'spatial');
+  const [view, setView] = useState(location.hash === '#plants' ? 'plants' : location.hash === '#scene' ? 'scene' : location.hash === '#design' ? 'design' : 'spatial');
   const [isolate, setIsolate] = useState<IsolationSpec | null>(null),
     [isolateValues, setIsolateValues] = useState<Record<string, number | ''>>({}),
     [isolateResult, setIsolateResult] = useState<IsolationResult | null>(null);
@@ -544,6 +545,7 @@ export default function App() {
       </div>
       <nav className="workspace-views" aria-label=" Synchronized view ">
         <button aria-pressed={view === 'spatial'} onClick={() => switchView('spatial')}>2-D soil nitrogen transport</button>
+        <button aria-pressed={view === 'plants'} onClick={()=>switchView('plants')}>Plants and cultivation calendar</button>
         <button aria-pressed={view === 'design'} onClick={() => switchView('design')}>
            Circuit design and simulation 
         </button>
@@ -552,7 +554,7 @@ export default function App() {
         </button>
         <span> Same session  ·  Same revision  ·  Same clock and pause state </span>
       </nav>
-      <main className={`main-layout ${detailsOpen && view !== 'spatial' ? 'with-inspector' : ''}`}>
+      <main className={`main-layout ${detailsOpen && view !== 'spatial' && view !== 'plants' ? 'with-inspector' : ''}`}>
         <section className="diagram-panel">
           {view === 'design' ? (
             <>
@@ -681,7 +683,7 @@ export default function App() {
                 <span> Solid lines indicate current computational dependencies; dashed ’next-day’ links represent state feedback. Arrows indicate execution direction . </span>
               </div>
             </>
-          ) : view === 'spatial' ? <SpatialView snapshot={snap} token={boot.token}/> : (
+          ) : view === 'plants' ? <PlantCalendar token={boot.token} snapshot={snap} language="en" onApplied={accept} onInspect={id=>{if(!def.nodes.some(n=>n.id===id))return;setSelected(id);setModel('dssat');setTab('process');setDetailsOpen(true);switchView('design');}}/> : view === 'spatial' ? <SpatialView snapshot={snap} token={boot.token}/> : (
             <Scene
               definition={def}
               graph={graph}
@@ -703,7 +705,7 @@ export default function App() {
             />
           )}
         </section>
-        <aside className={`inspector ${detailsOpen && view !== 'spatial' ? 'is-open' : ''}`}>
+        <aside className={`inspector ${detailsOpen && view !== 'spatial' && view !== 'plants' ? 'is-open' : ''}`}>
           <button className="drawer-close" onClick={() => setDetailsOpen(false)}>
              Close help  /  Edit panel 
           </button>
@@ -881,7 +883,7 @@ export default function App() {
                       </button>
                       <button onClick={() => setEditor(null)}> Cancel Editing </button>
                       <p className="muted">
-                         Variables can be copied from the table below; supported min, max, exp, log, sqrt, sin, cos, clamp and Python Conditional expression. Exponents use 
+                         Variables can be copied from the table below; supported min, max, exp, log, sqrt, sin, cos, floor, clamp and Python Conditional expression. Exponents use
                         **. 
                       </p>
                     </div>

@@ -75,6 +75,8 @@ def evaluate(session,body):
             elif body['id']=='dndc':
                 balances['local_n_residual_g']=values['org_pool']+values['nh_pool']+values['no_pool']-values['org_after']-values['nh_available']-values['no_available']-values['gas_day']
             elif body['id']=='dssat':balances['uptake_split_residual_g']=values['crop_uptake']-values['uptake_nh']-values['uptake_no']
+        if body['kind']=='model' and body['id']=='dssat' and session.model.definition.get('plant_management'):
+            balances['plant_n_residual_g']=original['st_plant_n']+values['planting_n']+values['crop_uptake']-values['plant_n_new']-values['plant_litter_n']-values['plant_replaced_n']-values['harvest_export_n']-values['harvest_residue_n']
         return dict(kind=spec['kind'],id=spec['id'],title=spec['title'],revision=session.revision,
                     inputs=original,outputs={v:values[v] for v in spec['outputs']},trace=trace,
                     balances=balances,main_session_unchanged=True)
