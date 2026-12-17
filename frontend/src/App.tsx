@@ -6,6 +6,8 @@ import PlantCalendar from './PlantCalendar';
 import DriverEntry from './DriverEntry';
 import DriverPorts from './DriverPorts';
 import CaseImport from './CaseImport';
+import ResultsExport from './ResultsExport';
+import type {ExportCapture} from './ResultsExport';
 import type {CasePreview} from './CaseImport';
 import FormulaCatalogue from './FormulaCatalogue';
 import MathFormula,{MathProvider} from './MathFormula';
@@ -111,7 +113,7 @@ export default function App() {
     [mapping, setMapping] = useState<Mapping>({}),
     [importMode, setImportMode] = useState('replace');
   const [modal, setModal] = useState<
-      'caseImport' | 'driverEntry' | 'data' | 'add' | 'definition' | 'input' | 'connections' | 'isolate' | 'parameter' | null
+      'resultsExport' | 'caseImport' | 'driverEntry' | 'data' | 'add' | 'definition' | 'input' | 'connections' | 'isolate' | 'parameter' | null
     >(null),
     [definitionText, setDefinitionText] = useState('');
   const [newTemplate, setNewTemplate] = useState('decay'),
@@ -461,6 +463,7 @@ export default function App() {
            Run for one day 
         </button>
         <button onClick={() => void act(() => control('reset'))}> Reset </button>
+        <button onClick={()=>setModal('resultsExport')}>Export simulation results</button>
         <div className="progress-label">
           <strong>
             {snap.completed} / {snap.total}  day 
@@ -1700,6 +1703,7 @@ export default function App() {
         </div>
       )}
       {modal === 'input' && <DriverPorts definition={def} graph={graph} fields={boot.fields} language="en" onClose={()=>setModal(null)} onApply={async d=>{await apply(d,'current');}} onInspect={id=>{setModal(null);setView('design');setModel('all');openEdit(id);}}/>}
+      {modal === 'resultsExport' && <ResultsExport language="en" onClose={()=>setModal(null)} onPrepare={()=>api<ExportCapture>('results/prepare',{})} onSpatial={()=>{setModal(null);setView('spatial');}}/>}
       {modal === 'caseImport' && <CaseImport language="en" onClose={()=>setModal(null)} onPreview={(value,resume)=>api<CasePreview>('case/preview',{case:value,resume})} onApply={async(value,resume)=>{await api('case/save',{});const b=await api<Bootstrap>('case/import',{case:value,resume});accept(b);setModal(null);setNotice('Complete case applied; paused.');}}/>}
       {modal === 'add' && (
         <div className="modal-backdrop">

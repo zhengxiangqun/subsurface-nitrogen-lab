@@ -1,0 +1,19 @@
+{
+  "feature": "Immutable simulation result export",
+  "execution_completed_at": "2026-12-18T00:05:45.024964+08:00",
+  "tests": {
+    "chinese_backend": 243,
+    "english_backend": 270,
+    "chinese_frontend": 30,
+    "english_frontend": 32
+  },
+  "checks": [
+    "Actual toolbar ZIP/CSV download, date range rejection and partial-day observation verified in browser",
+    "Archived formulas/units, true zero values and numeric JSON verified",
+    "Cell-centre coordinates and staggered Darcy faces checked against real solver arrays",
+    "Stale spatial caches and fields outside selected dates excluded",
+    "Frozen captures do not advance, pause or replace live sessions; expiry and bounded cache verified",
+    "Production result ZIP hashes and every daily value checked against the captured trajectory"
+  ],
+  "scope": "Read-only export extension. No scientific formula changes and no rerun of historical national scenario campaigns. Exported spatial coverage is explicit; missing daily fields are not fabricated."
+}

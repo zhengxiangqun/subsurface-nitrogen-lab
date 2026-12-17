@@ -1,0 +1,9 @@
+# Export simulation results
+
+Click **Export simulation results** in the run toolbar, choose committed days and a format, then download. The recommended ZIP includes daily summaries, all internal values, function inputs/outputs with actual expressions and units, historical variable dictionaries, actual drivers, current module observations, model principles, a reproducible case, spatial daily records, cell fields, staggered face fluxes and a SHA256 manifest. CSV uses UTF-8 BOM for Excel.
+
+Each dialog capture is immutable and does not run, pause or change the model. Captures last 10 minutes; the two most recent are retained. Refresh after expiry. Circuit and spatial completed-day counts are explicit. Historical days use historical definitions, labels and units. Uncommitted module observations retain their dates/revisions and are separate from daily balances.
+
+Date filtering applies to result tables. case.json and current observations retain the complete captured content. Unzip case.json for import. Curves can be replotted from daily numeric values, which are not rounded. st_ values are beginning-of-day states; *_new values update next-day states.
+
+Spatial daily records contain actual completed calculations. Only the last stored spatial field within the selected range is exported, not reconstructed historical fields. Complete desired spatial calculation in its view and refresh the capture for newer fields. Coordinates are metres, depth positive downward. Organic N is an immobile equivalent; ammonium/nitrate are aqueous mg N/L. Darcy face fluxes are m/day at the end of the last substep, not daily means; positive x is rightward and positive z is downward. Legacy prescribed-flow results have empty Richards heads and Darcy faces. Circuit and spatial soil are separate control volumes; do not add their inventories or losses.

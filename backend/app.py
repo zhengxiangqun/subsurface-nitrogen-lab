@@ -311,6 +311,8 @@ def demo(body: dict):
 def native_notice():
     return JSONResponse(dict(message='Native ADM1/HYDRUS/DNDC/DSSAT binaries are not bundled. This is an editable process approximation; external native verification requires separately licensed installations.'))
 
+from .results_export import register as register_results_export
+register_results_export(app,lambda:session,lambda:spatial_settings,'en')
 from .case_formats import register as register_case_formats
 register_case_formats(app,'en')
 from .data_templates import register as register_data_templates

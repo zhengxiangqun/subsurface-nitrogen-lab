@@ -92,3 +92,7 @@ Use the header import button for online table entry, Excel/CSV templates and fil
 ## Complete case format and driver paths
 
 [Runnable JSON formats and actual driver/function paths](docs/case-format-and-ports.md).
+
+## Simulation result export
+
+[Export formats, units and immutable capture](docs/results-export.md).

@@ -2,6 +2,7 @@
 from dataclasses import asdict
 from threading import RLock
 from time import monotonic
+import copy
 from .spatial import Config,Plume
 from .engine import ModelError
 from .expressions import Expression
@@ -81,6 +82,12 @@ def register(app,session,initial_config=None,on_change=lambda:None):
         # Config objects are immutable after atomic replacement. A main-clock
         # pause must not wait for a long spatial replay to persist its archive.
         return asdict(config)
+    def export_cached(expected_revision,expected_identities):
+        """Read only: export completed spatial days from the same circuit prefix."""
+        with lock:
+            valid=revision==expected_revision and identities==expected_identities[:len(identities)] and len(identities)==len(cache.history)
+            return dict(config=asdict(config),data=copy.deepcopy(cache.snapshot()) if valid and identities else None,
+                        day=len(identities) if valid else 0,reason='ready' if valid and identities else 'not_computed_or_stale')
     def reset_config(body):
         nonlocal config,cache,identities,revision
         body=dict(body)
@@ -88,4 +95,4 @@ def register(app,session,initial_config=None,on_change=lambda:None):
         candidate_config=Config(**body).validate();candidate=Plume(candidate_config)
         with session.lock,lock:
             config=candidate_config;cache=candidate;identities=[];revision=None
-    return dict(get=get_config,reset=reset_config)
+    return dict(get=get_config,reset=reset_config,export=export_cached)

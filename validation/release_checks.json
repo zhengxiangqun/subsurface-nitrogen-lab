@@ -5,10 +5,10 @@
   "baseline": "baseline_v020_checks.json",
   "baseline_scope": "Historical v0.2 tests/coverage and 23,760 scenarios are not attributed to the Richards kernel.",
   "tests": {
-    "english_backend": 263,
-    "chinese_backend": 236,
-    "english_frontend": 32,
-    "chinese_frontend": 30
+    "chinese_backend": 243,
+    "english_backend": 270,
+    "chinese_frontend": 30,
+    "english_frontend": 32
   },
   "coupled_scenarios": {
     "count": 34,
@@ -20,9 +20,9 @@
   "source_sha256": {
     ".gitattributes": "f95d9b8cb0686c405a82177f1262116145d39912390401fb2ec62b521d659ac2",
     ".github/workflows/ci.yml": "422fe30ddfec0e22b26054c0272f3d690892ce96a81bdc52fe35dea13b81cfe1",
-    "README.md": "f4a2b10f850c782987baebdd2749fc261031376ccb6925f7d24977f1b6ac22a7",
+    "README.md": "5540630ee1167e1a00f737d810669cd0ebaeb3bd9e90b1e37ee3c2fcb64b9700",
     "backend/__init__.py": "8b6a93182298bdd1bee2a8f737176b6153f9f7f422792e31b62af9ef58f5ed98",
-    "backend/app.py": "fdaef35ac49c5ffd2d6368d521a93bb2da5b1af3dbac421a027846b11fa0f2be",
+    "backend/app.py": "727ea882d5c48a69c96a9e2b74c28a25fddefcb88a1a6134a89836898aaf765b",
     "backend/assets/driver-input-en.xlsx": "cffe1e29ecb4e12941bb064e740c572c9b8977411cda644887cdc3e686a48e08",
     "backend/case_formats.py": "d260c30f8ac50a19bb4366486d6baea268e95fdb9bb18885969af08548c0c46a",
     "backend/coupled.py": "409ca8527daad8693641b5e1929262d84cbeec451661183a779ad02e217a01e2",
@@ -37,15 +37,17 @@
     "backend/plant_api.py": "bd2a6ca5c1f5509f3af63b42917d013f578f5d045d1b64bed95d380c41201332",
     "backend/plant_management.py": "cab85ca0d456f34817df93aaf4d4ef993c3e3ceda6546f51ce58b46530225cb8",
     "backend/plant_spatial.py": "e60a74e87b7bcc9ca929fa51092df593ec5618198d4249a6d79f03a34fe5f14a",
+    "backend/results_export.py": "3a89502ed09cb6a223ddddfb4041d23d498589caaa32e9f7c4a8bc6566e51edd",
     "backend/spatial.py": "8d2629fea047744a55ce4cde659568824ea3f926d67096ef9bf3e414baec097a",
-    "backend/spatial_api.py": "e60c24d0a1950270cebe2905d72edeea94766b9e7c3103319f9742e3d1790ef3",
+    "backend/spatial_api.py": "483ced9482ace2db9d792be48a24bceddf0a84ad8f62267dcd1f4185daf818b3",
     "backend/theory.py": "910c78426d8b17afa452125f23a1a30059ebe46d715a03e6095a7a5ded9337da",
     "backend/water.py": "fca3d64c0f21139724eb5ceff90f9b79d70f8ca3a024efbf0a07fd97fff8e0dd",
     "docs/case-format-and-ports.md": "15218cc738f7b4bbfb9d294dbbd577485992bc7f7cc789bb72a412aa859c6342",
     "docs/driver-inputs.md": "28cdfe639105a60da6c7cd0ed3a4900d1b787992f81a571fc760b34328193a25",
+    "docs/results-export.md": "dcbf6c9eea9c4664225c03ae8a5519a5572fae88a9c8e47c792b9f361316c3cf",
     "frontend/package-lock.json": "d05d6ae5b9535fca616f6a133077cb003906d8c15b1d34af58f67ac3b70419d7",
     "frontend/package.json": "a67f605cea314a81afb8da4551e483cdee8c62ec63d78b46ba9783ea55b608dd",
-    "frontend/src/App.tsx": "464394c532a63a4b88a022691cf520dabb5763aef0ad855184ecad8cb8cc8a34",
+    "frontend/src/App.tsx": "ab03a9fef705e8c568dd872b3faecdb3ebae0fac0a82d733fffa2dd00a2fab50",
     "frontend/src/CaseImport.tsx": "a369b6eda776233fe9add119b5eed61db45af8b611c977c86df13d7f53dd42fe",
     "frontend/src/DriverEntry.tsx": "feb92ec81b597961567ef7a7dca7a7ab5dc492526fee6e9ade0485e8c296e57d",
     "frontend/src/DriverPorts.tsx": "8e5eaac4187dabcd66cd3e95831b0aadb0d0d26e37a84fce3f27f32355f70a7d",
@@ -53,6 +55,7 @@
     "frontend/src/Graph.tsx": "3d9a76f67f2057288976e27c5f630784ee6162397ac621b34457f6796cb36b8c",
     "frontend/src/MathFormula.tsx": "c77c4e84bb55477e8221d4f987d98f35bf7c4a187cfccabf828bf48281a03882",
     "frontend/src/PlantCalendar.tsx": "ee7c6e5c94acfdbe971a3378df57ff683bc7da05d8ee18e6dac6ef7d9f18adff",
+    "frontend/src/ResultsExport.tsx": "cf93ad998370fe5e8549ba991fb5d892e4c63ff3dc5e669942b9d83d39697257",
     "frontend/src/Scene.tsx": "5b796b6ce4e80695be46121a97603adb37c75265347516c693fba1df67b95420",
     "frontend/src/SpatialView.tsx": "12b41aa06bec5f31e451c685a4816e6e60c3185e7f880557d55504fbd3626cb0",
     "frontend/src/case-inputs.css": "65df01f46531fb180646f64d40b902144529c8be1756fac4013ee2814d1e44d2",
@@ -97,6 +100,7 @@
     "tests/test_notation.py": "a14663456d1742e912fdc62e9a6340c943a06ae79daee404c3ce841dab29350a",
     "tests/test_plants.py": "4ab1f75fb2c3f05b1ece2c616b1ee7d8f938755e33643901e5fdf2684af4a541",
     "tests/test_process_references.py": "330d2f11ef5294b43434ab608c6fcbe2f34ffac5874dc5822b330ea04cd1ce4d",
+    "tests/test_results_export.py": "b9ca16019e1c7139295c674e80a92ba27ab17164ecb6c7677d6590804023b177",
     "tests/test_spatial.py": "256e134b5855c954b1aa163a42154ffa12a6ac85dcb8015dd3f85b56a6edba3a",
     "tests/test_spatial_api.py": "28c9abd8f3a448a2986dfbcb52878bdc2f8f33a9854d6de82982d8d78fe054f3",
     "tests/test_spatial_function_surface.py": "a36b9fa0196d6de15b58208f2cf216f29903cec2bd847b3231b376918bdcc047",
@@ -113,5 +117,6 @@
   "low_n_fix_report": "low_n_fix_report.json",
   "plants_current_report": "plants_current_report.json",
   "driver_input_checks": "driver_input_checks.json",
-  "case_port_checks": "case_port_checks.json"
+  "case_port_checks": "case_port_checks.json",
+  "results_export_checks": "results_export_checks.json"
 }
