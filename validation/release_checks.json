@@ -58,7 +58,7 @@
     "frontend/src/MathFormula.tsx": "c77c4e84bb55477e8221d4f987d98f35bf7c4a187cfccabf828bf48281a03882",
     "frontend/src/PlantCalendar.tsx": "ee7c6e5c94acfdbe971a3378df57ff683bc7da05d8ee18e6dac6ef7d9f18adff",
     "frontend/src/ResultsExport.tsx": "cf93ad998370fe5e8549ba991fb5d892e4c63ff3dc5e669942b9d83d39697257",
-    "frontend/src/Scene.tsx": "870df2f2ee5dcb4433f4637ca3bc9775b465f3df0c4c48c7b7cdb7fe6a9024d7",
+    "frontend/src/Scene.tsx": "b8212eae38cb412c8698fcd4197d08e62b3b10bebe89e01729914161f2dc75c6",
     "frontend/src/SpatialView.tsx": "12b41aa06bec5f31e451c685a4816e6e60c3185e7f880557d55504fbd3626cb0",
     "frontend/src/case-inputs.css": "65df01f46531fb180646f64d40b902144529c8be1756fac4013ee2814d1e44d2",
     "frontend/src/dagre.d.ts": "7a7d26284e823125cf5dedf1137f8db8e576e564a6fd2c9631bee2d140980f26",
@@ -119,7 +119,11 @@
     "frontend/src/plant-observation.css": "0f5bf52d49ee09dbf876e351206defafa7e23d143fc2057adbe1a405e0d43731",
     "frontend/tests/plant-observation.test.mjs": "aebed5ac0180f19339efe551da9c99491cfec34d2545043a4ffaff0975746523",
     "docs/plant-onset.md": "66fd93d168632116590d2e2c919090fb56d3edfaaf9191366e0cb2f21c16b9b7",
-    "docs/driver-table-layout.md": "683cb468215d9f6ebdc6535703867799b70db73f2d4cfb52a0d6f00a77a3373f"
+    "docs/driver-table-layout.md": "683cb468215d9f6ebdc6535703867799b70db73f2d4cfb52a0d6f00a77a3373f",
+    "frontend/src/nitrogen_fates.ts": "d97f8ad935ff5ecd0184497fe6576466e2a3ccb68d40835b8a0de83ad492523e",
+    "frontend/src/nitrogen-fates.css": "09a0ca909b7cb014f5632e31fd79da61725d93eb0d49bfd03edc25ecff161893",
+    "frontend/tests/nitrogen-fates.test.mjs": "252e069236dc4f4aad42b54321cf503401c2c7fb84c951ad903d30f38bf8fb98",
+    "docs/nitrogen-fates.md": "4e751226a5d621007fa98e2aed7bbbc39e24b99d9ba059a42387ffd5b4de1fdf"
   },
   "notation_checks": "notation_checks.json",
   "full_surface_checks": "full_surface_checks.json",
@@ -132,5 +136,6 @@
   "legacy_entry_checks": "legacy_entry_checks.json",
   "tests_scope": "Last full local model/interface regression is retained above; entry-only targeted checks and current CI are recorded separately in legacy_entry_checks.json.",
   "plant_onset_checks": "plant_onset_checks.json",
-  "driver_table_layout_checks": "driver_table_layout_checks.json"
+  "driver_table_layout_checks": "driver_table_layout_checks.json",
+  "plant_fate_group_checks": "plant_fate_group_checks.json"
 }

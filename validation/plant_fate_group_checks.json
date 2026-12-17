@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-18",
+  "scope": "Display regrouping only; no model equations or export fields changed",
+  "rule": "Green = standing plant N + cumulative harvest export; purple = physical system inventories excluding standing plants; gas and leaching unchanged",
+  "tests": {
+    "frontend_zh": 38,
+    "frontend_en": 40,
+    "builds": "both passed",
+    "new_arithmetic_cases": "Standing inventory; terminal harvest; regrowth/residue return; initial/transplant inventory; custom inventory; legacy export accounting"
+  },
+  "existing_history_audit": [
+    {
+      "port": 8767,
+      "committed_days": 158,
+      "max_grouping_difference_gN": 2.2737367544323206e-13,
+      "scope": "Read-only arithmetic audit of existing committed history; no simulations run"
+    },
+    {
+      "port": 8770,
+      "committed_days": 365,
+      "max_grouping_difference_gN": 1.8189894035458565e-12,
+      "scope": "Read-only arithmetic audit of existing committed history; no simulations run"
+    }
+  ],
+  "browser": {
+    "zh": "Combined group and separate operands displayed at same committed day, no alerts",
+    "en": "Combined group with zero standing stock and positive cumulative harvest displayed"
+  },
+  "main_session": "Read-only observations; no pause, reset or model writes"
+}

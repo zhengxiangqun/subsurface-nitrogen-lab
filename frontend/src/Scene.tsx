@@ -3,6 +3,8 @@ import type { KeyboardEvent } from 'react';
 import { number, colors } from './Graph';
 import PlantObservation from './PlantObservation';
 import {showStandingPlant} from './plant_observation';
+import {nitrogenFates} from './nitrogen_fates';
+import './nitrogen-fates.css';
 
 type Props = {
   definition: Definition;
@@ -82,12 +84,12 @@ export default function Scene({
   const driver = s.values.day ? s.values : s.driver;
   const q = (driver.q_l_d || 0) + (driver.extra_water_l_d || 0),
     load = q / p('area');
-  const physicalN = d.mass_states.reduce((total, key) => total + s.state[key], 0),
-    cumInput = s.state.st_cum_input;
+  const cumInput = s.state.st_cum_input;
   const managed=!!d.plant_management;
+  const fates=nitrogenFates(d.mass_states,s.state,managed);
   const nParts = [
-    [managed?'System inventory (including plant N)':'System inventory', physicalN, '#bea2f2'],
-    [managed?'Harvest export':'Crop uptake', managed?s.state.st_cum_harvest:s.state.st_cum_crop, colors.crop],
+    [managed?'Other system inventory (excluding plants)':'System inventory', fates.otherInventory, '#bea2f2'],
+    [managed?'Standing plant N + cumulative harvest export':'Crop uptake', fates.cropDestination, colors.crop],
     [' Gaseous Losses ', s.state.st_cum_gas, colors.gas],
     [' Deep Leaching ', s.state.st_cum_leach, colors.nitrogen],
   ] as const;
@@ -528,6 +530,10 @@ export default function Scene({
             </span>
           ))}
         </div>
+        {managed&&<div className="scene-plant-fate" aria-label="Plant and harvested N breakdown">
+          Standing plant N <strong>{number(fates.plantInventory)}</strong> + cumulative harvest export <strong>{number(fates.harvestExport)}</strong> = <strong>{number(fates.plantGroup)}</strong> g N
+          <small>Same committed day: {s.completed}. Standing plants remain inventory; harvest is exported; returned residues enter other system inventory.</small>
+        </div>}
       </div>
     </div>
   );
