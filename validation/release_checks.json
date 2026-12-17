@@ -131,7 +131,7 @@
     "frontend/src/management.css": "323ef3955c7f3fb03a7e184577b359abe61b2ebd89ed2055c32e35b7b1b711f3",
     "tests/test_management.py": "4544bfdb55a981e6bdbd04d8d3c49bc69c32ccd498957c8e111f281a69267fe8",
     "docs/nitrate-and-irrigation.md": "3fec6a5559fc9a4eabbb70fa0711cb3b91be105abb02c5e9ab66205a8f223d79",
-    "validation/validate_management.py": "e27d6af116b7e8c72e5b0c8c189926e925cf7d4c00c53e0f57d6bbbf8a1929da"
+    "validation/validate_management.py": "cb95f8f24ce302e930e0a269b36d8603a64f20af9eea26d6e338ae6a7db8592c"
   },
   "notation_checks": "notation_checks.json",
   "full_surface_checks": "full_surface_checks.json",

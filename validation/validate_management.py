@@ -39,7 +39,7 @@ def main():
     # An explicit artificial annual cycle, independent of all field datasets.
     for i,row in enumerate(forcing):
         row.update(tn_mg_l=60.,nh4_mg_l=20.,no3_mg_l=10.,q_l_d=400.,extra_water_l_d=0.,temperature_c=18+12*math.sin(2*math.pi*(i-80)/365),rain_mm=12. if i%9==0 else 0.,pet_mm=3.5,solar_mj_m2_d=16.)
-    inputs=dict(scope='Synthetic only; not a field reconstruction',forcing=forcing,calendar=example_plan(),settings=[]) 
+    inputs=dict(scope='Synthetic only; not a field reconstruction',forcing=forcing,calendar=example_plan(),settings=[])
     for mode in (0,1,2):
         settings=dict(speciation=1,mode=mode,max_load=5.,target_theta=.30,active_only=1,root_water=1)
         d=configure(build_definition(default_definition(),example_plan()),settings)
