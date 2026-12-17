@@ -1,6 +1,8 @@
 import type { Definition, Graph, Snapshot } from './types';
 import type { KeyboardEvent } from 'react';
 import { number, colors } from './Graph';
+import PlantObservation from './PlantObservation';
+import {showStandingPlant} from './plant_observation';
 
 type Props = {
   definition: Definition;
@@ -10,6 +12,7 @@ type Props = {
   onProcess: (id: string) => void;
   onScenario: (load: number) => void;
   onDesign: () => void;
+  onPlants: () => void;
 };
 
 function SmallCurve({
@@ -72,6 +75,7 @@ export default function Scene({
   onProcess,
   onScenario,
   onDesign,
+  onPlants,
 }: Props) {
   const p = (key: string) => d.parameters['p_' + key].value;
   const val = (key: string) => s.trace[g.producers[key]]?.outputs[key];
@@ -358,7 +362,7 @@ export default function Scene({
             }}
             aria-label=" View crop growth model principle "
           >
-            {[739, 868, 996, 1128].map((x, i) => (
+            {(showStandingPlant(s.state,managed)?[739, 868, 996, 1128]:[]).map((x, i) => (
               <g key={x}>
                 <g
                   transform={`translate(${x} 274) scale(${biomassScale * (0.88 + (i % 2) * 0.12)})`}
@@ -379,7 +383,7 @@ export default function Scene({
                Root depth  {number(s.state.st_root_depth)} m
             </text>
             <text x="945" y="123" textAnchor="middle" className="scene-dark-small">
-               Cumulative dry matter  {number(s.state.st_biomass)} g DM ·  Plant size represents relative biomass 
+              {showStandingPlant(s.state,managed)?`Standing dry matter ${number(s.state.st_biomass)} g DM · Plant size represents relative biomass`:'Committed state: bare plot, no standing plant'}
             </text>
           </g>
           <g {...click('crop_uptake')} aria-label=" View crop nitrogen uptake function ">
@@ -479,6 +483,7 @@ export default function Scene({
         ))}
         <span> Dotted lines represent pathways; tanks and plants are process schematics . </span>
       </div>
+      <PlantObservation definition={d} snapshot={s} language="en" onCalendar={onPlants} onProcess={onProcess}/>
       <div className="scene-curves">
         {[
           ['effluent_tn', 'adm1', ' Anaerobic pretreatment  ·  Distribution TN'],
@@ -487,7 +492,7 @@ export default function Scene({
           ['crop_uptake', 'dssat', ' Crop module  ·  Current day’s nitrogen uptake '],
           ...(managed?[['plant_n_new','dssat','Standing plant N'],['harvest_export_n','dssat','Harvested N export'],['harvest_residue_n','dssat','Returned harvest residue N']]:[]),
         ].map(([variable, id, label]) => (
-          <div key={id} onClick={() => onModel(id)}>
+          <div key={variable} onClick={() => onModel(id)}>
             <SmallCurve snapshot={s} graph={g} variable={variable} label={label} />
           </div>
         ))}

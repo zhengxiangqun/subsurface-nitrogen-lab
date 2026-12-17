@@ -1,0 +1,7 @@
+.plant-observation{padding:1rem 1.3rem;border-top:1px solid #345365;background:#102633;color:#cce5ee;overflow-wrap:anywhere}
+.plant-observation .section-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+.plant-observation h3{margin:.3rem 0}.plant-observation p,.plant-observation li{line-height:1.6}.plant-observation ul{padding-left:1.3rem}
+.plant-observation .plant-zero-reason{border-left:3px solid #8bd5aa;padding-left:.7rem}.plant-observation .muted{color:#a9c5d4}
+.plant-observation table{width:100%;border-collapse:collapse}.plant-observation td,.plant-observation th{text-align:left;padding:.4rem;border-bottom:1px solid #345365}.plant-observation code{font-size:.85em}
+.plant-observation details{margin:.7rem 0}.plant-observation summary{cursor:pointer;line-height:1.6}
+@media(max-width:700px){.plant-observation{padding:1rem}.plant-observation .section-title button{width:100%}.plant-observation td code{display:block}}

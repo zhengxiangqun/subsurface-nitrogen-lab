@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-18",
+  "scope": "Plant-onset interface explanations and isolated process regressions; no growth/transport equation changes",
+  "tests": {
+    "frontend_zh": 34,
+    "frontend_en": 36,
+    "frontend_builds": "both passed",
+    "plant_backend_zh": 26,
+    "plant_backend_en": 26,
+    "local_scope": "full frontend suites and targeted plant backend suites; other full backend results belong to earlier releases"
+  },
+  "scenarios": [
+    {
+      "language": "zh",
+      "total": 7,
+      "days": 2555,
+      "results": [
+        {
+          "scenario": "as_applied",
+          "first_uptake": 60,
+          "first_plant_n": 60,
+          "max_system_residual": 2.62456723021387e-13,
+          "max_plant_residual": 9.392486788328824e-14
+        },
+        {
+          "scenario": "plant_day_1",
+          "first_uptake": 2,
+          "first_plant_n": 2,
+          "max_system_residual": 2.473576898864849e-13,
+          "max_plant_residual": 9.392486788328824e-14
+        },
+        {
+          "scenario": "plant_day_30",
+          "first_uptake": 30,
+          "first_plant_n": 30,
+          "max_system_residual": 3.042011087472929e-13,
+          "max_plant_residual": 9.392486788328824e-14
+        },
+        {
+          "scenario": "plant_day_1_warm",
+          "first_uptake": 1,
+          "first_plant_n": 1,
+          "max_system_residual": 3.197442310920451e-13,
+          "max_plant_residual": 1.0302869668521453e-13
+        },
+        {
+          "scenario": "planted_but_cold",
+          "first_uptake": null,
+          "first_plant_n": null,
+          "max_system_residual": 5.266898028821743e-13,
+          "max_plant_residual": 0.0
+        },
+        {
+          "scenario": "planted_no_n",
+          "first_uptake": null,
+          "first_plant_n": null,
+          "max_system_residual": 0.0,
+          "max_plant_residual": 0.0
+        },
+        {
+          "scenario": "initial_perennial_dormant",
+          "first_uptake": 60,
+          "first_plant_n": 1,
+          "max_system_residual": 5.808686864838819e-13,
+          "max_plant_residual": 1.900701818158268e-13
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "total": 7,
+      "days": 2555,
+      "results": [
+        {
+          "scenario": "as_applied",
+          "first_uptake": 60,
+          "first_plant_n": 60,
+          "max_system_residual": 4.707345624410664e-13,
+          "max_plant_residual": 9.29256671611256e-14
+        },
+        {
+          "scenario": "plant_day_1",
+          "first_uptake": 1,
+          "first_plant_n": 1,
+          "max_system_residual": 5.417888360170764e-13,
+          "max_plant_residual": 9.29256671611256e-14
+        },
+        {
+          "scenario": "plant_day_30",
+          "first_uptake": 30,
+          "first_plant_n": 30,
+          "max_system_residual": 5.329070518200751e-13,
+          "max_plant_residual": 9.29256671611256e-14
+        },
+        {
+          "scenario": "plant_day_1_warm",
+          "first_uptake": 1,
+          "first_plant_n": 1,
+          "max_system_residual": 5.417888360170764e-13,
+          "max_plant_residual": 6.628031457012185e-14
+        },
+        {
+          "scenario": "planted_but_cold",
+          "first_uptake": null,
+          "first_plant_n": null,
+          "max_system_residual": 9.467981954003335e-13,
+          "max_plant_residual": 0.0
+        },
+        {
+          "scenario": "planted_no_n",
+          "first_uptake": null,
+          "first_plant_n": null,
+          "max_system_residual": 0.0,
+          "max_plant_residual": 0.0
+        },
+        {
+          "scenario": "initial_perennial_dormant",
+          "first_uptake": 60,
+          "first_plant_n": 1,
+          "max_system_residual": 5.808686864838819e-13,
+          "max_plant_residual": 1.900701818158268e-13
+        }
+      ]
+    }
+  ],
+  "browser": {
+    "zh": "Observed bare-plot symbols absent, dated zero interval, live partial-day disclaimer, calendar navigation and actual uptake-function inspector",
+    "en": "Observed days 1–59 zero, day-60 onset, calendar navigation",
+    "alerts": 0
+  },
+  "main_cases": "Read-only capture and isolated trials; definitions, forcing and pre-existing history prefixes unchanged. User-operated live clock continued.",
+  "scientific_scope": "No new 2-D or field validation. Default dates were not changed."
+}

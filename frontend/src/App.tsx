@@ -682,6 +682,7 @@ export default function App() {
                 })
               }
               onDesign={() => switchView('design')}
+              onPlants={() => switchView('plants')}
             />
           )}
         </section>

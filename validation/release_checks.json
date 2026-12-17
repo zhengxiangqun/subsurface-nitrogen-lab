@@ -49,7 +49,7 @@
     "docs/service-entry.md": "925508092f2c4b5cc93336062328ffc07a887e8916dc3ddcc9a8c498293c00b8",
     "frontend/package-lock.json": "d05d6ae5b9535fca616f6a133077cb003906d8c15b1d34af58f67ac3b70419d7",
     "frontend/package.json": "a67f605cea314a81afb8da4551e483cdee8c62ec63d78b46ba9783ea55b608dd",
-    "frontend/src/App.tsx": "ab03a9fef705e8c568dd872b3faecdb3ebae0fac0a82d733fffa2dd00a2fab50",
+    "frontend/src/App.tsx": "2c98aa7c8c159f54f4d2311101d7865ebe0dc70dc1efa5eac510adb9bddfff2b",
     "frontend/src/CaseImport.tsx": "a369b6eda776233fe9add119b5eed61db45af8b611c977c86df13d7f53dd42fe",
     "frontend/src/DriverEntry.tsx": "feb92ec81b597961567ef7a7dca7a7ab5dc492526fee6e9ade0485e8c296e57d",
     "frontend/src/DriverPorts.tsx": "8e5eaac4187dabcd66cd3e95831b0aadb0d0d26e37a84fce3f27f32355f70a7d",
@@ -58,7 +58,7 @@
     "frontend/src/MathFormula.tsx": "c77c4e84bb55477e8221d4f987d98f35bf7c4a187cfccabf828bf48281a03882",
     "frontend/src/PlantCalendar.tsx": "ee7c6e5c94acfdbe971a3378df57ff683bc7da05d8ee18e6dac6ef7d9f18adff",
     "frontend/src/ResultsExport.tsx": "cf93ad998370fe5e8549ba991fb5d892e4c63ff3dc5e669942b9d83d39697257",
-    "frontend/src/Scene.tsx": "5b796b6ce4e80695be46121a97603adb37c75265347516c693fba1df67b95420",
+    "frontend/src/Scene.tsx": "870df2f2ee5dcb4433f4637ca3bc9775b465f3df0c4c48c7b7cdb7fe6a9024d7",
     "frontend/src/SpatialView.tsx": "12b41aa06bec5f31e451c685a4816e6e60c3185e7f880557d55504fbd3626cb0",
     "frontend/src/case-inputs.css": "65df01f46531fb180646f64d40b902144529c8be1756fac4013ee2814d1e44d2",
     "frontend/src/dagre.d.ts": "7a7d26284e823125cf5dedf1137f8db8e576e564a6fd2c9631bee2d140980f26",
@@ -113,7 +113,12 @@
     "validation/check_assets.py": "4ccd95f4036780b8491400ae1ae144c35fca7d28d32c8604968c76453f608cea",
     "validation/validate_coupling.py": "e1af6ff5092963382a46b22af63f88e31bccdbba7b352c9b7bd16d84c8e4cc44",
     "validation/validate_low_n.py": "90dddb318ed4e2e02cd85a1fe011cd239a62d4fad08bdbaccb9d1be16f601335",
-    "validation/validate_plants.py": "b3fd9ea630e0e20639b69f4db5a0730ab624a15d93a030e002aac38f2d93daf8"
+    "validation/validate_plants.py": "b3fd9ea630e0e20639b69f4db5a0730ab624a15d93a030e002aac38f2d93daf8",
+    "frontend/src/plant_observation.ts": "456b84944ba14708bbd634b56f9dda66ba9d3e2f208c00997617d060e1b595d0",
+    "frontend/src/PlantObservation.tsx": "7ac7ad3c1c5ac66d6fb00895cb643edce0286695b6282f14b5313abcfc433661",
+    "frontend/src/plant-observation.css": "0f5bf52d49ee09dbf876e351206defafa7e23d143fc2057adbe1a405e0d43731",
+    "frontend/tests/plant-observation.test.mjs": "aebed5ac0180f19339efe551da9c99491cfec34d2545043a4ffaff0975746523",
+    "docs/plant-onset.md": "66fd93d168632116590d2e2c919090fb56d3edfaaf9191366e0cb2f21c16b9b7"
   },
   "notation_checks": "notation_checks.json",
   "full_surface_checks": "full_surface_checks.json",
@@ -124,5 +129,6 @@
   "case_port_checks": "case_port_checks.json",
   "results_export_checks": "results_export_checks.json",
   "legacy_entry_checks": "legacy_entry_checks.json",
-  "tests_scope": "Last full local model/interface regression is retained above; entry-only targeted checks and current CI are recorded separately in legacy_entry_checks.json."
+  "tests_scope": "Last full local model/interface regression is retained above; entry-only targeted checks and current CI are recorded separately in legacy_entry_checks.json.",
+  "plant_onset_checks": "plant_onset_checks.json"
 }
