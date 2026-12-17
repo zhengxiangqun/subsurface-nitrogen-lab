@@ -5,9 +5,9 @@
   "baseline": "baseline_v020_checks.json",
   "baseline_scope": "Historical v0.2 tests/coverage and 23,760 scenarios are not attributed to the Richards kernel.",
   "tests": {
-    "english_backend": 244,
+    "english_backend": 245,
+    "chinese_backend": 218,
     "english_frontend": 24,
-    "chinese_backend": 217,
     "chinese_frontend": 22
   },
   "coupled_scenarios": {
@@ -31,7 +31,7 @@
     "backend/native_water.py": "e80c7697285de229dc650cccfa6fac6242cd344d308e2bf7a8ffa133e64ed4c1",
     "backend/notation.py": "c4bc516a2942a7617a68afae98dbea08469c26e9606471177dcb75e1b87baea9",
     "backend/plant_api.py": "bd2a6ca5c1f5509f3af63b42917d013f578f5d045d1b64bed95d380c41201332",
-    "backend/plant_management.py": "c4fb13d535f369ceb5f2659ba5b029dc758e2c09f543c1d5bd2c1cd923a22d02",
+    "backend/plant_management.py": "cab85ca0d456f34817df93aaf4d4ef993c3e3ceda6546f51ce58b46530225cb8",
     "backend/plant_spatial.py": "e60a74e87b7bcc9ca929fa51092df593ec5618198d4249a6d79f03a34fe5f14a",
     "backend/spatial.py": "8d2629fea047744a55ce4cde659568824ea3f926d67096ef9bf3e414baec097a",
     "backend/spatial_api.py": "e60c24d0a1950270cebe2905d72edeea94766b9e7c3103319f9742e3d1790ef3",
@@ -61,7 +61,7 @@
     "frontend/tests/layout.test.mjs": "4e3f82d51d63482edab76517cc2a63e3d4b969cfba88c980a999c9ee7d627546",
     "frontend/tests/notation-fixture.json": "6651b9b74fb62d290c3edf6f79d083e8459e1ed25b8659b7f047ffdd63b9401d",
     "frontend/tests/notation.test.mjs": "c3e399d19d4e4f0841dd0ddd80569f99eba056c87d68788b6761bf66b6aa0e60",
-    "frontend/tests/plant-fixture.json": "314eea70c426658f886498b62551f6076f994fe196e5d1d52fa50005dc0d1226",
+    "frontend/tests/plant-fixture.json": "13778d2e945e05745b8b17a356eaeb9f116d7661faaf1d1c3d43281d7224185c",
     "frontend/tests/plants.test.mjs": "b4271fcc753a327968f432ebd9337574d0bacaf28666553c7036913c95c15002",
     "frontend/tests/spatial-wiring-fixture.json": "2f0f6d50459d7bf5fc92e151403829562b528fbb32b14f04a9b6b11158c3eed9",
     "frontend/tests/spatial-wiring.test.mjs": "449430735d242ad5861389bb9ed30067fd1c2751b262264dcbab2435db8fe104",
@@ -78,7 +78,7 @@
     "tests/test_isolation.py": "8ef1df2a0d7986a5719cb4919c630b1801eab4896670c9eb41f15365e5370c33",
     "tests/test_low_n.py": "1691e1115146b8442af86c40cdfbb19b3c4b4e5a516a9f36b4aa86846106e5ba",
     "tests/test_notation.py": "a14663456d1742e912fdc62e9a6340c943a06ae79daee404c3ce841dab29350a",
-    "tests/test_plants.py": "39d01eec4ea9d01fcb3ae0b11be976374f28076515c67fbf303b2225b5291eaf",
+    "tests/test_plants.py": "4ab1f75fb2c3f05b1ece2c616b1ee7d8f938755e33643901e5fdf2684af4a541",
     "tests/test_process_references.py": "330d2f11ef5294b43434ab608c6fcbe2f34ffac5874dc5822b330ea04cd1ce4d",
     "tests/test_spatial.py": "256e134b5855c954b1aa163a42154ffa12a6ac85dcb8015dd3f85b56a6edba3a",
     "tests/test_spatial_api.py": "28c9abd8f3a448a2986dfbcb52878bdc2f8f33a9854d6de82982d8d78fe054f3",

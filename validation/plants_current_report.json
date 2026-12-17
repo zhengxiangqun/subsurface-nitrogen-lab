@@ -2,9 +2,9 @@
   "updated": "2026-12-17",
   "report": "plant_management/report.json",
   "tests": {
-    "english_backend": 244,
+    "english_backend": 245,
+    "chinese_backend": 218,
     "english_frontend": 24,
-    "chinese_backend": 217,
     "chinese_frontend": 22
   },
   "passed": true,
@@ -34,7 +34,7 @@
     "backend/native_water.py": "e80c7697285de229dc650cccfa6fac6242cd344d308e2bf7a8ffa133e64ed4c1",
     "backend/notation.py": "c4bc516a2942a7617a68afae98dbea08469c26e9606471177dcb75e1b87baea9",
     "backend/plant_api.py": "bd2a6ca5c1f5509f3af63b42917d013f578f5d045d1b64bed95d380c41201332",
-    "backend/plant_management.py": "c4fb13d535f369ceb5f2659ba5b029dc758e2c09f543c1d5bd2c1cd923a22d02",
+    "backend/plant_management.py": "cab85ca0d456f34817df93aaf4d4ef993c3e3ceda6546f51ce58b46530225cb8",
     "backend/plant_spatial.py": "e60a74e87b7bcc9ca929fa51092df593ec5618198d4249a6d79f03a34fe5f14a",
     "backend/spatial.py": "8d2629fea047744a55ce4cde659568824ea3f926d67096ef9bf3e414baec097a",
     "backend/spatial_api.py": "e60c24d0a1950270cebe2905d72edeea94766b9e7c3103319f9742e3d1790ef3",
@@ -42,5 +42,7 @@
     "backend/water.py": "fca3d64c0f21139724eb5ceff90f9b79d70f8ca3a024efbf0a07fd97fff8e0dd",
     "backend/__init__.py": "8b6a93182298bdd1bee2a8f737176b6153f9f7f422792e31b62af9ef58f5ed98",
     "validation/validate_plants.py": "b3fd9ea630e0e20639b69f4db5a0730ab624a15d93a030e002aac38f2d93daf8"
-  }
+  },
+  "compatibility_fix": "Custom formulas referencing legacy planting-day thresholds retain those constants; the threshold is never replaced with the current clock.",
+  "previous_report": "plants_before_legacy_compatibility.json"
 }

@@ -203,3 +203,18 @@ def test_calendar_floor_function_keeps_same_named_data_inputs_distinct():
     assert Expression('floor((day-1)/365)').dependencies=={'day'}
     assert Expression('floor+1').dependencies=={'floor'}
     assert Expression('floor+floor(2.8)').evaluate({'floor':5})==7
+
+
+def test_legacy_custom_sowing_threshold_is_never_replaced_with_current_clock():
+    d=default_definition();d['parameters']['p_sowing_day']['value']=30
+    n=next(n for n in d['nodes'] if n['id']=='phenology')
+    n['outputs']['degree_days']['expr']='max(0,temperature_c-p_tbase) if day>=p_sowing_day+10 else 0'
+    plan=example_plan();plan['rows']=plan['rows'][:1];plan['rows'][0].update(start_day=1,end_day=90)
+    managed=build_definition(d,plan,'en')
+    assert managed['parameters']['p_sowing_day']['value']==30
+    s=run(days=45,definition=managed,forcing=constant(45))
+    assert s.history[38]['degree_days']==0 and s.history[39]['degree_days']>0
+    rebuilt=build_definition(managed,export_plan(managed),'en')
+    assert rebuilt['parameters']['p_sowing_day']['value']==30
+    assert 'p_sowing_day+10' in next(n for n in rebuilt['nodes'] if n['id']=='phenology')['outputs']['degree_days']['expr']
+    assert CompiledModel(rebuilt).graph()['connection_check']['ready']

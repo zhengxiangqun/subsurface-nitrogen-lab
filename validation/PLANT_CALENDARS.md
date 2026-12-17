@@ -26,7 +26,7 @@ The 2-D branch uses the same calendar events, growing root depth and demand, sca
 
 - 51 scalar scenarios: 19,345 simulated days; three management templates, nine choices including custom, planting-date shifts, two-year retention/replacement, cold/warm/dry/wet/zero-N/high-N/zero-radiation and individual trait limits.
 - Six annual spatial runs: 2,190 days; all three templates with both Richards and prescribed flow, independent plant and total-N ledgers.
-- English/Chinese backend: 244/217 tests passed; frontend: 24/22 tests passed and both production builds succeeded. Tests cover every managed function/model isolation, graph wiring, changed planting dates/species, cut partitions, retained roots, pause/step/rewind, formula preservation, invalid-plan atomicity and archive replay.
+- English/Chinese backend: 245/218 tests passed; frontend: 24/22 tests passed and both production builds succeeded. Tests cover every managed function/model isolation, graph wiring, changed planting dates/species, cut partitions, retained roots, pause/step/rewind, formula preservation, invalid-plan atomicity and archive replay.
 - Full input definitions, forcings, trajectories and spatial fields are in [plant_management](plant_management/report.json); machine-readable summary and hashes are in [plants_current_report.json](plants_current_report.json). Earlier development attempts remain locally archived; only the source-matching final batch is release evidence.
 
 MiroFish's actual qwen-plus LLMClient completed functional and physical advisory reviews after one failed physical request. Its six substantive proposed corrections were checked against full expressions and independent ledgers. They misread existing guards/root persistence or treated internal residues as external inputs; those changes were rejected. For example, soil 100 g plus plant 10 g, uptake 2 g, turnover 1 g, harvest export 3 g and harvest residue 1 g leave soil 100 g and plant 7 g: total residual 110−100−7−3=0, plant residual 10+2−1−3−1−7=0. Adding turnover to the total boundary or removing harvest residue from the plant ledger would introduce errors. Its proposed test directions were included; MiroFish did not supply measured ground truth or execute a soil solver.
@@ -38,3 +38,5 @@ Reproduce from the repository root, with a fresh output directory:
 ```bash
 python validation/validate_plants.py --output-dir validation/plant_reproduction
 ```
+
+Legacy custom-formula compatibility: a retained `p_sowing_day` remains a planting threshold with its original value, never an alias of the current calendar clock. Other legacy constants still referenced by additional custom outputs are retained as real parameters. A regression checks a custom `day >= p_sowing_day + 10` threshold at days 39/40 and after another calendar edit. The previous public report remains linked from the current summary; its complete evidence is also available in the preceding Git revision.

@@ -254,7 +254,7 @@ def build_definition(definition,plan,language='zh'):
   if model['id']=='ledger':model.update(principle=byid['ledger']['principle'],equations=['latex:N_0+\\sum N_{waste}+\\sum N_{seed}=N_{stock}+\\sum N_{harvest}+\\sum N_{gas}+\\sum N_{leach}'])
  # Preserve genuinely edited functions. Calendar generated expressions are not
  # immutable: normal graph edits are retained when the calendar is applied again.
- aliases={f'p_{k}':'crop_'+k for k in TRAITS};aliases['p_sowing_day']='plant_calendar_day'
+ aliases={f'p_{k}':'crop_'+k for k in TRAITS}
  for n in d['nodes']:
   for v,o in n['outputs'].items():
    managed['generated_outputs'].setdefault(v,o['expr'])
@@ -262,6 +262,11 @@ def build_definition(definition,plan,language='zh'):
     expr=custom[v]
     for a,b in aliases.items():expr=re.sub(r'\b'+a+r'\b',b,expr)
     o['expr']=expr
+ # Keep legacy constants still used by custom formulas. A planting threshold
+ # is not the current calendar clock; replacing one with the other changes meaning.
+ for suffix in list(TRAITS)+['sowing_day']:
+  key='p_'+suffix
+  if key in old['parameters'] and any(re.search(r'\b'+key+r'\b',o['expr']) for n in d['nodes'] for o in n['outputs'].values()):d['parameters'][key]=copy.deepcopy(old['parameters'][key])
  if old_m and old['states'].get('st_plant_slot',{}).get('value',0)>0:
   slot=int(old['states']['st_plant_slot']['value'])
   source=next((r for i,r in enumerate(old_m['rows'],1) if r.get('slot',i)==slot),None)
