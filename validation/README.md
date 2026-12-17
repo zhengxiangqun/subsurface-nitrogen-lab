@@ -1,5 +1,7 @@
 # Verification record
 
+Current Richards repair: see [17 December 2026 low-n verification](LOW_N_FIX.md), [machine-readable results](low_n_fix_report.json) and [current coupling/native report](coupling_current_report.json). The dated annual campaigns below remain the historical v0.2 scalar/prescribed-flow baseline.
+
 Execution date: **2026-12-15, Asia/Shanghai**. These are implementation and numerical experiments, not site-calibrated predictions.
 
 ## Completed annual scenarios

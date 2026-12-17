@@ -16,3 +16,5 @@ frontend/dist/
 validation/campaign/data/raw/
 validation/campaign/results/
 validation/coupling_runs/
+
+validation/low_n_runs/

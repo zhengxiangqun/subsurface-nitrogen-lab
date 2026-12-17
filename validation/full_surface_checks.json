@@ -35,18 +35,11 @@
     }
   ],
   "spatial": {
-    "checks": 89,
-    "passed": 88,
-    "days": 261,
-    "failures": [
-      {
-        "case_id": "vg_n-low",
-        "error": "Richards cannot converge at minimum time step; day rolled back: Richards Newton line search failed (residual=0.00921, h=[-1.37,-1.86e-06] m)",
-        "days": 0
-      }
-    ],
-    "max_N_residual_g": 2.2565697584240162e-14,
-    "max_water_residual_m3": 1.6044938121184682e-10
+    "scenarios": 89,
+    "passed": 89,
+    "days": 263,
+    "maximum_N_residual_g": 2.1414233217360394e-14,
+    "maximum_water_residual_m3": 1.7166078541269725e-10
   },
   "national": {
     "scenarios": 34,
@@ -55,8 +48,8 @@
     "report": "coupling_current_report.json"
   },
   "tests": {
-    "english_backend": 207,
-    "chinese_backend": 180,
+    "english_backend": 219,
+    "chinese_backend": 192,
     "english_frontend": 17,
     "chinese_frontend": 15
   },
@@ -68,7 +61,7 @@
     "spatial_functions_evaluated": 11,
     "coverage": "Named core workflows, not every UI state combination"
   },
-  "known_issue": "Spatial vg_n=1.05 can fail near-saturated nonlinear convergence; day rolled back, no successful result emitted.",
+  "known_issue": null,
   "source_sha256": {
     "backend/app.py": "351bf383e4b52a574fe39176fe25185536a6a0226a370b3da531ef864c373134",
     "backend/coupled.py": "8e64df421ddadde34abd1254493dad89670a58fd12557d55d1cc7b941d812d0f",
@@ -77,15 +70,25 @@
     "backend/engine.py": "91d31467f3272710364baf2aba83576176678adf6bbf89da1b19f73762ef80a3",
     "backend/expressions.py": "d73c8f41b7d1ddfc79d2ebebcda8723b19209b299b363347f077923710519790",
     "backend/isolation.py": "2b51289b2cfd7bedc7d6699f2177e763be97e35d1fc7adb0a4d2b588e268ec62",
-    "backend/native_water.py": "7ba454d16b0b983fa1b4b2cbe24c0dbe900905fcd2df4d2ebf53cd08ac91030f",
+    "backend/native_water.py": "e80c7697285de229dc650cccfa6fac6242cd344d308e2bf7a8ffa133e64ed4c1",
     "backend/notation.py": "e91d6b8d1505b0c79211a63f6f2865756b26e9209793d23de6656cedb604d0d2",
     "backend/spatial.py": "91f16337e42e33e047f2f6bdf255545e04c9c9cdeceb1ab1d4d258b4a99c5abd",
     "backend/spatial_api.py": "e60c24d0a1950270cebe2905d72edeea94766b9e7c3103319f9742e3d1790ef3",
     "backend/theory.py": "910c78426d8b17afa452125f23a1a30059ebe46d715a03e6095a7a5ded9337da",
-    "backend/water.py": "feda8bb0475136f34bbf3151c2e8d57a10b80ec1c7222787b0922ca8b37793a0",
+    "backend/water.py": "a95217fa3ba255fb23899488bc7f1eccc23dfbdb6a8b519e9d46854fc6820c81",
     "backend/__init__.py": "8b6a93182298bdd1bee2a8f737176b6153f9f7f422792e31b62af9ef58f5ed98",
-    "validation/validate_coupling.py": "76cc1499b9afaf4401d7f0fe7bb649508853a6ddfdc358eae8c2ea6e11a82f81",
+    "validation/validate_coupling.py": "e1af6ff5092963382a46b22af63f88e31bccdbba7b352c9b7bd16d84c8e4cc44",
     "validation/campaign/run_campaign.py": "93fdf777198de3d01504d9266288c36de02c0af50f2857c6525fef19ea36baab",
     "validation/campaign/reference_data.py": "7183717a7455eed711ef2b06ad7f79dc8375c78cffdc58aeace90188a0431364"
-  }
+  },
+  "resolved_issue_report": "low_n_fix_report.json",
+  "limitations": [
+    "Synthetic numerical verification and reference climate scenarios; no field calibration.",
+    "Upstream mobility is first order in space and can add numerical diffusion.",
+    "The earlier surface-point error was not monotone; this remains explicitly recorded. Whole-profile head AND moisture RMS errors decrease on each refinement, with all original absolute head/storage/drainage tolerances retained.",
+    "Arbitrary edited functions or every parameter combination are not guaranteed to converge.",
+    "Earlier failed and interrupted attempts remain in the local append-only archive."
+  ],
+  "scalar_checks_from_previous_release_retained": true,
+  "current_rerun_scope": "Spatial, water-native adapter, full backend and frontend regression; scalar formula sweep records retain their original provenance."
 }

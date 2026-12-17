@@ -1,0 +1,22 @@
+{
+  "started": "2026-12-17T15:26:27.821567+08:00",
+  "source_sha256": {
+    "backend\\app.py": "351bf383e4b52a574fe39176fe25185536a6a0226a370b3da531ef864c373134",
+    "backend\\coupled.py": "8e64df421ddadde34abd1254493dad89670a58fd12557d55d1cc7b941d812d0f",
+    "backend\\data_io.py": "77816b1489ebbaf7c01081d4deb2261b9c60d5c0626df1ae81325d1f0ebccfa9",
+    "backend\\default_model.py": "2eb602b3a682674a40749d800789313aefee73d67e9262714746076051cda3ba",
+    "backend\\engine.py": "91d31467f3272710364baf2aba83576176678adf6bbf89da1b19f73762ef80a3",
+    "backend\\expressions.py": "d73c8f41b7d1ddfc79d2ebebcda8723b19209b299b363347f077923710519790",
+    "backend\\isolation.py": "2b51289b2cfd7bedc7d6699f2177e763be97e35d1fc7adb0a4d2b588e268ec62",
+    "backend\\native_water.py": "e80c7697285de229dc650cccfa6fac6242cd344d308e2bf7a8ffa133e64ed4c1",
+    "backend\\notation.py": "e91d6b8d1505b0c79211a63f6f2865756b26e9209793d23de6656cedb604d0d2",
+    "backend\\spatial.py": "91f16337e42e33e047f2f6bdf255545e04c9c9cdeceb1ab1d4d258b4a99c5abd",
+    "backend\\spatial_api.py": "e60c24d0a1950270cebe2905d72edeea94766b9e7c3103319f9742e3d1790ef3",
+    "backend\\theory.py": "910c78426d8b17afa452125f23a1a30059ebe46d715a03e6095a7a5ded9337da",
+    "backend\\water.py": "a95217fa3ba255fb23899488bc7f1eccc23dfbdb6a8b519e9d46854fc6820c81",
+    "backend\\__init__.py": "8b6a93182298bdd1bee2a8f737176b6153f9f7f422792e31b62af9ef58f5ed98",
+    "validation/validate_low_n.py": "90dddb318ed4e2e02cd85a1fe011cd239a62d4fad08bdbaccb9d1be16f601335"
+  },
+  "scope": "Synthetic numerical verification, not field calibration",
+  "parameter_n": 1.05
+}

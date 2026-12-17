@@ -68,7 +68,7 @@ dt dtMin dtMax dMul dMul2 ItMin ItMax MPL
 tInit tMax
 0 {days}
 lPrint nPrintSteps tPrintInterval lEnter
-f 1 1 f
+t 1 1 f
 TPrint
 {times}
 *** END
@@ -101,9 +101,17 @@ tAtm Prec rSoil rRoot hCritA rB hB ht tTop tBot Ampl
         table=[list(map(float,line.split())) for line in output.read_text(errors='replace').splitlines() if re.match(r'^\s*\d+\.\d+',line)]
         if len(table)!=days or any(abs(r[0]-(i+1))>1e-6 or len(r)<17 or not all(map(math.isfinite,r)) for i,r in enumerate(table)):raise ValueError('Native HYDRUS did not produce all requested daily rows')
         records=[dict(day=r[0],storage_m=r[16]/100,cumulative_bottom_m=-r[10]/100,cumulative_top_m=-r[8]/100,head_top_m=r[11]/100,head_bottom_m=r[13]/100) for r in table]
+        # Retain the final measured native nodal field for spatial error norms.
+        # A single extrapolated surface point is not a grid-convergence norm.
+        nodal=path/'NOD_INF.OUT'
+        block=nodal.read_text(errors='replace').split('Time:')[-1]
+        if abs(float(block.splitlines()[0])-days)>1e-6:raise ValueError('Native final nodal field has the wrong time')
+        profile=[list(map(float,line.split())) for line in block.splitlines() if re.match(r'^\s*\d+\s+-?\d',line)]
+        if len(profile)!=nodes or any(len(r)<4 or not all(map(math.isfinite,r)) for r in profile):raise ValueError('Native final nodal field is incomplete')
+        profile=[dict(depth_m=-r[1]/100,head_m=r[2]/100,water_content=r[3]) for r in profile]
         artifact=uuid.uuid4().hex
         shutil.copytree(path,scratch_root/artifact)
-        return dict(**status(),executed=True,artifact_id=artifact,rows=records,input_sha256={k:hashlib.sha256((path/k).read_bytes()).hexdigest() for k in inputs},output_sha256=hashlib.sha256(output.read_bytes()).hexdigest(),
+        return dict(**status(),executed=True,artifact_id=artifact,rows=records,final_profile=profile,profile_time_d=days,input_sha256={k:hashlib.sha256((path/k).read_bytes()).hexdigest() for k in inputs},output_sha256=hashlib.sha256(output.read_bytes()).hexdigest(),
                     scope='Actual native 1-D water solve. Surface infiltration; no ET, N reactions, or lateral flow. Compare only matching column conditions.')
 
 def register(app):

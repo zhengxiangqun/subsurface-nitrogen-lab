@@ -1,24 +1,24 @@
 {
   "version": "0.3.0",
-  "execution_date": "2026-12-15",
+  "execution_date": "2026-12-17",
   "timezone": "Asia/Shanghai",
   "baseline": "baseline_v020_checks.json",
   "baseline_scope": "Historical v0.2 tests/coverage and 23,760 scenarios are not attributed to the Richards kernel.",
   "tests": {
-    "english_backend": 207,
-    "chinese_backend": 180,
+    "english_backend": 219,
+    "chinese_backend": 192,
     "english_frontend": 17,
     "chinese_frontend": 15
   },
   "coupled_scenarios": {
     "count": 34,
     "days_each": 30,
-    "max_daily_water_residual_m3": 1.1460565829679581e-10,
-    "max_daily_n_residual_g": 7.299716386910404e-15
+    "max_daily_water_residual_m3": 8.568301623768093e-11,
+    "max_daily_n_residual_g": 7.0915495697931874e-15
   },
   "native_scope": "Matching 1-D surface infiltration, no ET/N, default VG parameters. Cell-centre FV versus native nodal FE; not a 2-D native validation or field calibration.",
   "source_sha256": {
-    "README.md": "26500daa9bccca6eeb9a1d0ae538179827dc957bad4a80f71397cbf98518e592",
+    "README.md": "083e46562ba9b01fad79731f556d4285892059d16ecd3a064420685ebb0d25cd",
     "backend/__init__.py": "8b6a93182298bdd1bee2a8f737176b6153f9f7f422792e31b62af9ef58f5ed98",
     "backend/app.py": "351bf383e4b52a574fe39176fe25185536a6a0226a370b3da531ef864c373134",
     "backend/coupled.py": "8e64df421ddadde34abd1254493dad89670a58fd12557d55d1cc7b941d812d0f",
@@ -27,12 +27,12 @@
     "backend/engine.py": "91d31467f3272710364baf2aba83576176678adf6bbf89da1b19f73762ef80a3",
     "backend/expressions.py": "d73c8f41b7d1ddfc79d2ebebcda8723b19209b299b363347f077923710519790",
     "backend/isolation.py": "2b51289b2cfd7bedc7d6699f2177e763be97e35d1fc7adb0a4d2b588e268ec62",
-    "backend/native_water.py": "7ba454d16b0b983fa1b4b2cbe24c0dbe900905fcd2df4d2ebf53cd08ac91030f",
+    "backend/native_water.py": "e80c7697285de229dc650cccfa6fac6242cd344d308e2bf7a8ffa133e64ed4c1",
     "backend/notation.py": "e91d6b8d1505b0c79211a63f6f2865756b26e9209793d23de6656cedb604d0d2",
     "backend/spatial.py": "91f16337e42e33e047f2f6bdf255545e04c9c9cdeceb1ab1d4d258b4a99c5abd",
     "backend/spatial_api.py": "e60c24d0a1950270cebe2905d72edeea94766b9e7c3103319f9742e3d1790ef3",
     "backend/theory.py": "910c78426d8b17afa452125f23a1a30059ebe46d715a03e6095a7a5ded9337da",
-    "backend/water.py": "feda8bb0475136f34bbf3151c2e8d57a10b80ec1c7222787b0922ca8b37793a0",
+    "backend/water.py": "a95217fa3ba255fb23899488bc7f1eccc23dfbdb6a8b519e9d46854fc6820c81",
     "frontend/package-lock.json": "d05d6ae5b9535fca616f6a133077cb003906d8c15b1d34af58f67ac3b70419d7",
     "frontend/package.json": "a67f605cea314a81afb8da4551e483cdee8c62ec63d78b46ba9783ea55b608dd",
     "frontend/src/App.tsx": "66ee5c3c62e5b45448cece5084bbf41825b5d9a568bca6ded0465f48332b8980",
@@ -40,13 +40,13 @@
     "frontend/src/Graph.tsx": "3d9a76f67f2057288976e27c5f630784ee6162397ac621b34457f6796cb36b8c",
     "frontend/src/MathFormula.tsx": "c77c4e84bb55477e8221d4f987d98f35bf7c4a187cfccabf828bf48281a03882",
     "frontend/src/Scene.tsx": "c4d5a511eb782c45e707b3b1449308316e60ea37931fbf9cddfbf368d1ebf132",
-    "frontend/src/SpatialView.tsx": "1c902edb57c7462a06abdf271a7ae7b6922dcd71b2161062611a8065901b6275",
+    "frontend/src/SpatialView.tsx": "b40118e89dd7ce202cc1017850e9d387a81374631c228b41c36f5f6f7b12d10e",
     "frontend/src/dagre.d.ts": "7a7d26284e823125cf5dedf1137f8db8e576e564a6fd2c9631bee2d140980f26",
     "frontend/src/layout.ts": "07237506466e3ed12dadc92edb6b7633ed78ab91bee7ae48dcf1a4794d86d2e2",
     "frontend/src/main.tsx": "cca91a0f9ff05cd17b20d23197bf564f48591142b6fb921c8562fd52d4a5c96c",
     "frontend/src/math.css": "04d1c27027fc90d86bfb190adc314ebf8934619e518894928a7637cc0c3c410b",
     "frontend/src/spatial.css": "f43fa00d82250754d1f065fc1432850ee53962549c71395668b189e4d3fd9079",
-    "frontend/src/spatial_math.ts": "194f2b9f3a862a1097ac2289dcb8d1a6a3f26a470cb834f0798d8795aee35b18",
+    "frontend/src/spatial_math.ts": "2ce56d5b131a3ea50af6698eac298c48d216bc41b16f9ae3f13c773707a9d648",
     "frontend/src/spatial_wiring.ts": "3417f4d6d74100cdcb1e7455bdf3dea6658f12e9262b25ecc45d3b3d15e5f5e8",
     "frontend/src/style.css": "5e1470e3d646102bb7cd9eac8ce0cb27a523e37211ad612f9f43038042a62abd",
     "frontend/src/types.ts": "321494b5939c2a949c5a3f1f801fe0df86ae57f1de1fec4659a827cc75e37b9c",
@@ -67,6 +67,7 @@
     "tests/test_data_api.py": "f656bb25f12c23bfea9e9b18f67e970cf10f8558823e2e22dd07d55c362ab60f",
     "tests/test_engine.py": "750646f0857c1116a9eb5e4b565f1b0eef79c5f0abdbdcab6d956de9552be116",
     "tests/test_isolation.py": "8ef1df2a0d7986a5719cb4919c630b1801eab4896670c9eb41f15365e5370c33",
+    "tests/test_low_n.py": "1691e1115146b8442af86c40cdfbb19b3c4b4e5a516a9f36b4aa86846106e5ba",
     "tests/test_notation.py": "a14663456d1742e912fdc62e9a6340c943a06ae79daee404c3ce841dab29350a",
     "tests/test_process_references.py": "330d2f11ef5294b43434ab608c6fcbe2f34ffac5874dc5822b330ea04cd1ce4d",
     "tests/test_spatial.py": "256e134b5855c954b1aa163a42154ffa12a6ac85dcb8015dd3f85b56a6edba3a",
@@ -74,9 +75,11 @@
     "tests/test_spatial_function_surface.py": "a36b9fa0196d6de15b58208f2cf216f29903cec2bd847b3231b376918bdcc047",
     "tests/test_trajectory.py": "fc5123ea13c1dc4535d6baeb73dea5b50ba1e579d9f1475a3888b23bceb13dd2",
     "tests/test_validation_surface.py": "e5b9ceadfaf89d8580363deafbb426285519cf8bf8590b3374f639b2378c7923",
-    "validation/validate_coupling.py": "76cc1499b9afaf4401d7f0fe7bb649508853a6ddfdc358eae8c2ea6e11a82f81"
+    "validation/validate_coupling.py": "e1af6ff5092963382a46b22af63f88e31bccdbba7b352c9b7bd16d84c8e4cc44",
+    "validation/validate_low_n.py": "90dddb318ed4e2e02cd85a1fe011cd239a62d4fad08bdbaccb9d1be16f601335"
   },
   "notation_checks": "notation_checks.json",
   "full_surface_checks": "full_surface_checks.json",
-  "current_coupled_campaign": "coupling_current_report.json"
+  "current_coupled_campaign": "coupling_current_report.json",
+  "low_n_fix_report": "low_n_fix_report.json"
 }

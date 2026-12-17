@@ -10,24 +10,24 @@
       "load": 10,
       "days": 30,
       "requested_days": 30,
-      "max_daily_water_residual": 4.583489143783481e-11,
-      "max_daily_n_residual": 1.9632732939367514e-15,
+      "max_daily_water_residual": 7.334577389883634e-11,
+      "max_daily_n_residual": 2.0469737016526324e-15,
       "minimum_cell_n": 0.0,
       "water": {
         "initial": 1.6415963063670567,
         "input": 1.2174000000000005,
-        "evapotranspiration": 0.06397835617267077,
-        "drainage": 0.7812473339852086,
-        "stock": 2.0137706162967666,
-        "residual": -8.758860303714755e-11
+        "evapotranspiration": 0.06400510407387888,
+        "drainage": 0.6602094899872888,
+        "stock": 2.1347817125512156,
+        "residual": -2.45325537662211e-10
       },
       "nitrogen": {
         "input": 9.325583184839765,
-        "stock": 9.295317644162319,
-        "gas": 0.002060155043000394,
+        "stock": 9.312139964234978,
+        "gas": 0.0021252070265563917,
         "uptake": 0.0,
-        "leach": 0.028205385634447175,
-        "residual": -1.6583956430338276e-15
+        "leach": 0.01131801357823509,
+        "residual": -4.949166076961831e-15
       },
       "error": null,
       "passed": true
@@ -39,24 +39,24 @@
       "load": 20,
       "days": 30,
       "requested_days": 30,
-      "max_daily_water_residual": 3.702282924678002e-11,
-      "max_daily_n_residual": 1.5838025335668249e-15,
+      "max_daily_water_residual": 4.8259174434406304e-11,
+      "max_daily_n_residual": 3.684552662974738e-15,
       "minimum_cell_n": 0.0,
       "water": {
         "initial": 2.324465133294261,
         "input": 2.411600000000001,
-        "evapotranspiration": 0.06326942329735558,
-        "drainage": 1.695221000238923,
-        "stock": 2.977574709791519,
-        "residual": -3.353539668182748e-11
+        "evapotranspiration": 0.06847861358278556,
+        "drainage": 1.3041873120001695,
+        "stock": 3.363399207827794,
+        "residual": -1.1648682018972067e-10
       },
       "nitrogen": {
         "input": 9.351068882283043,
-        "stock": 9.150430160230904,
-        "gas": 0.002383283353657852,
+        "stock": 9.29206329478591,
+        "gas": 0.0026990894392145905,
         "uptake": 0.0,
-        "leach": 0.198255438698476,
-        "residual": 4.773959005888173e-15
+        "leach": 0.05630649805791499,
+        "residual": 3.1155633628543455e-15
       },
       "error": null,
       "passed": true
@@ -68,24 +68,24 @@
       "load": 40,
       "days": 30,
       "requested_days": 30,
-      "max_daily_water_residual": 4.410205534099987e-11,
-      "max_daily_n_residual": 1.519617764955683e-15,
+      "max_daily_water_residual": 6.986855538571035e-12,
+      "max_daily_n_residual": 1.6930901125533637e-15,
       "minimum_cell_n": 0.0,
       "water": {
         "initial": 2.8642353790794575,
         "input": 4.823800000000001,
-        "evapotranspiration": 0.0778559460212434,
-        "drainage": 3.9742105682245716,
-        "stock": 3.635968865016808,
-        "residual": -1.8316415051344848e-10
+        "evapotranspiration": 0.08529691723003927,
+        "drainage": 3.7554608907103475,
+        "stock": 3.847277571151008,
+        "residual": -1.1935785693140133e-11
       },
       "nitrogen": {
         "input": 9.399031316943484,
-        "stock": 9.062049101674775,
-        "gas": 0.003656057072548493,
+        "stock": 9.092372625873427,
+        "gas": 0.0037415029560559643,
         "uptake": 0.0,
-        "leach": 0.33332615819615913,
-        "residual": 8.881784197001252e-16
+        "leach": 0.30291718811399976,
+        "residual": 1.1102230246251565e-15
       },
       "error": null,
       "passed": true
@@ -97,24 +97,24 @@
       "load": 10,
       "days": 30,
       "requested_days": 30,
-      "max_daily_water_residual": 3.0906388559515108e-12,
-      "max_daily_n_residual": 2.105954299835844e-15,
+      "max_daily_water_residual": 4.8960835385969403e-11,
+      "max_daily_n_residual": 3.1387652893455353e-15,
       "minimum_cell_n": 0.0,
       "water": {
         "initial": 1.6415963063670567,
         "input": 1.2218000000000004,
-        "evapotranspiration": 0.0702552055063098,
-        "drainage": 0.7814154023666419,
-        "stock": 2.0117256985016048,
-        "residual": -7.499334486738007e-12
+        "evapotranspiration": 0.07040907015103262,
+        "drainage": 0.6634323516958396,
+        "stock": 2.129554884691332,
+        "residual": -1.7114709649490578e-10
       },
       "nitrogen": {
         "input": 9.356837908582959,
-        "stock": 9.322696087541825,
-        "gas": 0.002507321754205951,
+        "stock": 9.341068772095461,
+        "gas": 0.0025870500324594635,
         "uptake": 0.0,
-        "leach": 0.03163449928693085,
-        "residual": -3.0808688933348094e-15
+        "leach": 0.013182086455042387,
+        "residual": -4.4009934585531596e-15
       },
       "error": null,
       "passed": true
@@ -126,24 +126,24 @@
       "load": 20,
       "days": 30,
       "requested_days": 30,
-      "max_daily_water_residual": 3.983702256959987e-11,
-      "max_daily_n_residual": 1.9359513991901167e-15,
+      "max_daily_water_residual": 5.652722734339477e-11,
+      "max_daily_n_residual": 3.282096816548119e-15,
       "minimum_cell_n": 0.0,
       "water": {
         "initial": 2.324465133294261,
         "input": 2.409360000000001,
-        "evapotranspiration": 0.037619649893152064,
-        "drainage": 1.6917777614640603,
-        "stock": 3.0044277219770716,
-        "residual": -4.002176368089749e-11
+        "evapotranspiration": 0.039667950724022905,
+        "drainage": 1.3204460334252475,
+        "stock": 3.3737111492703558,
+        "residual": -1.2536371940541358e-10
       },
       "nitrogen": {
         "input": 10.652072875047224,
-        "stock": 10.456780882191921,
-        "gas": 0.0010316372984558576,
+        "stock": 10.597232759970233,
+        "gas": 0.0011672380105705983,
         "uptake": 0.0,
-        "leach": 0.19426035555684149,
-        "residual": 5.6343818499726694e-15
+        "leach": 0.05367287706641319,
+        "residual": 8.146261443187086e-15
       },
       "error": null,
       "passed": true
@@ -155,24 +155,24 @@
       "load": 40,
       "days": 30,
       "requested_days": 30,
-      "max_daily_water_residual": 3.639488710405203e-11,
-      "max_daily_n_residual": 4.40619762898109e-15,
+      "max_daily_water_residual": 1.6859402762747777e-11,
+      "max_daily_n_residual": 3.760880495917718e-15,
       "minimum_cell_n": 0.0,
       "water": {
         "initial": 2.8642353790794575,
         "input": 4.8287200000000015,
-        "evapotranspiration": 0.025580196351624705,
-        "drainage": 3.9989043207252957,
-        "stock": 3.6684708622041735,
-        "residual": -2.0163470892953228e-10
+        "evapotranspiration": 0.026482087892584466,
+        "drainage": 3.8054628841594726,
+        "stock": 3.8610104070502875,
+        "residual": -2.2885693340413127e-11
       },
       "nitrogen": {
         "input": 10.641377206658257,
-        "stock": 10.333466908060277,
-        "gas": 0.0009941910672559228,
+        "stock": 10.356021517099247,
+        "gas": 0.0010135520911628143,
         "uptake": 0.0,
-        "leach": 0.30691610753072146,
-        "residual": 2.4424906541753444e-15
+        "leach": 0.28434213746784126,
+        "residual": 5.828670879282072e-15
       },
       "error": null,
       "passed": true
@@ -184,24 +184,24 @@
       "load": 10,
       "days": 30,
       "requested_days": 30,
-      "max_daily_water_residual": 5.3362203544793374e-11,
-      "max_daily_n_residual": 4.222750621396543e-15,
+      "max_daily_water_residual": 4.0249581445550575e-11,
+      "max_daily_n_residual": 2.1308909498030104e-15,
       "minimum_cell_n": 0.0,
       "water": {
         "initial": 1.6415963063670567,
         "input": 1.2139200000000003,
         "evapotranspiration": 0.019349471801404575,
-        "drainage": 0.7900225794407176,
-        "stock": 2.0461442553015132,
-        "residual": -1.765787516205819e-10
+        "drainage": 0.6833504914321208,
+        "stock": 2.1528163432537,
+        "residual": -1.2016876382858754e-10
       },
       "nitrogen": {
         "input": 10.615963172891988,
-        "stock": 10.59260419828165,
-        "gas": 0.0008724122171307471,
+        "stock": 10.605734871425096,
+        "gas": 0.0008981636777936302,
         "uptake": 0.0,
-        "leach": 0.022486562393215268,
-        "residual": -8.701372955499664e-15
+        "leach": 0.009330137789104284,
+        "residual": -5.8945903713691905e-15
       },
       "error": null,
       "passed": true
@@ -213,24 +213,24 @@
       "load": 20,
       "days": 30,
       "requested_days": 30,
-      "max_daily_water_residual": 6.044054146059352e-13,
-      "max_daily_n_residual": 2.4320823133194835e-15,
+      "max_daily_water_residual": 5.661604518536478e-11,
+      "max_daily_n_residual": 1.5944277148571828e-15,
       "minimum_cell_n": 0.0,
       "water": {
         "initial": 2.324465133294261,
         "input": 2.41324,
-        "evapotranspiration": 0.012364186527255834,
-        "drainage": 1.6920907959310434,
-        "stock": 3.033250150836825,
-        "residual": -8.628653347386717e-13
+        "evapotranspiration": 0.01276635444199787,
+        "drainage": 1.3369562334088156,
+        "stock": 3.387982545571202,
+        "residual": -1.2775425162203646e-10
       },
       "nitrogen": {
         "input": 10.590691759310566,
-        "stock": 10.416033870710148,
-        "gas": 0.000518286895844691,
+        "stock": 10.542822559598386,
+        "gas": 0.0005822741994560709,
         "uptake": 0.0,
-        "leach": 0.17413960170457102,
-        "residual": 2.275957200481571e-15
+        "leach": 0.04728692551272735,
+        "residual": -3.795574965437254e-15
       },
       "error": null,
       "passed": true
@@ -242,24 +242,24 @@
       "load": 40,
       "days": 30,
       "requested_days": 30,
-      "max_daily_water_residual": 1.0230039038106042e-11,
-      "max_daily_n_residual": 5.023759186428833e-15,
+      "max_daily_water_residual": 8.802736317647941e-12,
+      "max_daily_n_residual": 7.0915495697931874e-15,
       "minimum_cell_n": 0.0,
       "water": {
         "initial": 2.8642353790794575,
         "input": 5.0366800000000005,
-        "evapotranspiration": 0.0946983727197569,
-        "drainage": 4.094038758481818,
-        "stock": 3.712178247902791,
-        "residual": -2.4907631512860462e-11
+        "evapotranspiration": 0.09723601906995431,
+        "drainage": 3.9473651418345113,
+        "stock": 3.856314218187273,
+        "residual": -1.2280398919983782e-11
       },
       "nitrogen": {
         "input": 18.608180561047256,
-        "stock": 17.647000412363226,
-        "gas": 0.02056003440670036,
+        "stock": 17.71569259800733,
+        "gas": 0.020946858024055354,
         "uptake": 0.0,
-        "leach": 0.940620114277325,
-        "residual": 3.885780586188048e-15
+        "leach": 0.8715411050158689,
+        "residual": 1.7763568394002505e-15
       },
       "error": null,
       "passed": true
@@ -271,24 +271,24 @@
       "load": 10,
       "days": 30,
       "requested_days": 30,
-      "max_daily_water_residual": 5.134559444286424e-12,
-      "max_daily_n_residual": 4.846817391879199e-15,
+      "max_daily_water_residual": 8.118838934478845e-12,
+      "max_daily_n_residual": 4.3038489438984584e-15,
       "minimum_cell_n": 0.0,
       "water": {
         "initial": 1.6415963063670567,
         "input": 1.3409600000000004,
         "evapotranspiration": 0.09550611994639854,
-        "drainage": 0.8096074288238694,
-        "stock": 2.07744275761074,
-        "residual": -1.3951062527439717e-11
+        "drainage": 0.7205522493750462,
+        "stock": 2.166497937062006,
+        "residual": -1.639355318161506e-11
       },
       "nitrogen": {
         "input": 18.547121296826337,
-        "stock": 18.396961774275994,
-        "gas": 0.019568058600156528,
+        "stock": 18.460394841809233,
+        "gas": 0.02009589049193751,
         "uptake": 0.0,
-        "leach": 0.13059146395017604,
-        "residual": 1.0352829704629585e-14
+        "leach": 0.06663056452515578,
+        "residual": 1.033895191682177e-14
       },
       "error": null,
       "passed": true
@@ -300,24 +300,24 @@
       "load": 20,
       "days": 30,
       "requested_days": 30,
-      "max_daily_water_residual": 5.8482108045154746e-12,
-      "max_daily_n_residual": 3.969047313034935e-15,
+      "max_daily_water_residual": 1.2239542712677576e-11,
+      "max_daily_n_residual": 2.8102520310824275e-15,
       "minimum_cell_n": 0.0,
       "water": {
         "initial": 2.324465133294261,
         "input": 2.6070800000000007,
-        "evapotranspiration": 0.09233098586995543,
-        "drainage": 1.7220676186298076,
-        "stock": 3.1171465288071825,
-        "residual": -1.2683631922527638e-11
+        "evapotranspiration": 0.09365251924037173,
+        "drainage": 1.4347684649456236,
+        "stock": 3.403124149156077,
+        "residual": -4.781064433245774e-11
       },
       "nitrogen": {
         "input": 18.60747577303706,
-        "stock": 17.933625717893484,
-        "gas": 0.020543358258619897,
-        "uptake": 0.0787922415263036,
-        "leach": 0.5745144553586584,
-        "residual": -6.994405055138486e-15
+        "stock": 18.25376568292524,
+        "gas": 0.022643596217354657,
+        "uptake": 0.08666565110892814,
+        "leach": 0.24440084278554253,
+        "residual": -7.382983113757291e-15
       },
       "error": null,
       "passed": true
@@ -329,24 +329,24 @@
       "load": 40,
       "days": 30,
       "requested_days": 30,
-      "max_daily_water_residual": 2.9105606813573104e-12,
-      "max_daily_n_residual": 2.9351521213527576e-15,
+      "max_daily_water_residual": 1.127631321651279e-11,
+      "max_daily_n_residual": 1.6982942829812941e-15,
       "minimum_cell_n": 0.0,
       "water": {
         "initial": 2.8642353790794575,
         "input": 4.936600000000001,
-        "evapotranspiration": 0.09685280901292403,
-        "drainage": 4.033223484924259,
-        "stock": 3.67075908515479,
-        "residual": -1.2515322111994465e-11
+        "evapotranspiration": 0.10037343955255353,
+        "drainage": 3.849501621883652,
+        "stock": 3.850960317657803,
+        "residual": -1.4550138871527452e-11
       },
       "nitrogen": {
         "input": 10.938991763412508,
-        "stock": 10.427061866930423,
-        "gas": 0.009465850963948473,
-        "uptake": 0.029650681449184427,
-        "leach": 0.47281336406895,
-        "residual": 2.3869795029440866e-15
+        "stock": 10.466709614093087,
+        "gas": 0.009673931040760623,
+        "uptake": 0.02989200177323294,
+        "leach": 0.4327162165054223,
+        "residual": 4.829470157119431e-15
       },
       "error": null,
       "passed": true
@@ -358,24 +358,24 @@
       "load": 10,
       "days": 30,
       "requested_days": 30,
-      "max_daily_water_residual": 7.766676191067745e-12,
-      "max_daily_n_residual": 4.184153024056059e-15,
+      "max_daily_water_residual": 2.545252897334649e-11,
+      "max_daily_n_residual": 4.975186929101483e-15,
       "minimum_cell_n": 0.0,
       "water": {
         "initial": 1.6415963063670567,
         "input": 1.4802799999999998,
         "evapotranspiration": 0.11461360052830089,
-        "drainage": 0.8795990291004286,
-        "stock": 2.1276636767624124,
-        "residual": -2.4085178296218146e-11
+        "drainage": 0.8270435430507732,
+        "stock": 2.180219162840248,
+        "residual": -5.226574728567357e-11
       },
       "nitrogen": {
         "input": 18.844743087583655,
-        "stock": 18.56880811584718,
-        "gas": 0.05540073116642748,
+        "stock": 18.654443928137145,
+        "gas": 0.05653610975097352,
         "uptake": 0.0,
-        "leach": 0.22053424057004262,
-        "residual": 5.551115123125783e-15
+        "leach": 0.13376304969553257,
+        "residual": 4.579669976578771e-15
       },
       "error": null,
       "passed": true
@@ -387,24 +387,24 @@
       "load": 20,
       "days": 30,
       "requested_days": 30,
-      "max_daily_water_residual": 2.0726087512912272e-11,
-      "max_daily_n_residual": 2.2343238370581275e-15,
+      "max_daily_water_residual": 1.0890399693153086e-11,
+      "max_daily_n_residual": 1.7520707107365752e-15,
       "minimum_cell_n": 0.0,
       "water": {
         "initial": 2.324465133294261,
         "input": 2.727520000000001,
-        "evapotranspiration": 0.10339540160618901,
-        "drainage": 1.7826197997316235,
-        "stock": 3.1659699320067367,
-        "residual": -5.028732985579154e-11
+        "evapotranspiration": 0.1046523749139667,
+        "drainage": 1.5491245683595363,
+        "stock": 3.3982081900611942,
+        "residual": -4.043476664605805e-11
       },
       "nitrogen": {
         "input": 11.042061001863438,
-        "stock": 10.671670559993693,
-        "gas": 0.016484215089884593,
+        "stock": 10.856045339477186,
+        "gas": 0.018100176179754773,
         "uptake": 0.0,
-        "leach": 0.35390622677986383,
-        "residual": -3.608224830031759e-15
+        "leach": 0.16791548620649932,
+        "residual": -2.192690473634684e-15
       },
       "error": null,
       "passed": true
@@ -416,24 +416,24 @@
       "load": 40,
       "days": 30,
       "requested_days": 30,
-      "max_daily_water_residual": 3.553379812615276e-11,
-      "max_daily_n_residual": 2.9698465908722937e-15,
+      "max_daily_water_residual": 6.799005802804459e-12,
+      "max_daily_n_residual": 2.796374243274613e-15,
       "minimum_cell_n": 0.0,
       "water": {
         "initial": 2.8642353790794575,
         "input": 4.8165200000000015,
-        "evapotranspiration": 0.06602809651440335,
-        "drainage": 3.975653743276993,
-        "stock": 3.6390735395004303,
-        "residual": -2.123683451316083e-10
+        "evapotranspiration": 0.07207361775072818,
+        "drainage": 3.7583237378372236,
+        "stock": 3.8503580234987025,
+        "residual": -7.1955774672005646e-12
       },
       "nitrogen": {
         "input": 9.404656106667678,
-        "stock": 9.064574811959954,
-        "gas": 0.0036243648121334114,
+        "stock": 9.09446016074332,
+        "gas": 0.003706151213977424,
         "uptake": 0.0,
-        "leach": 0.3364569298955903,
-        "residual": 8.326672684688674e-16
+        "leach": 0.3064897947103789,
+        "residual": 1.3877787807814457e-15
       },
       "error": null,
       "passed": true
@@ -445,24 +445,24 @@
       "load": 10,
       "days": 30,
       "requested_days": 30,
-      "max_daily_water_residual": 1.3339995774686031e-11,
-      "max_daily_n_residual": 2.7131075164277263e-15,
+      "max_daily_water_residual": 8.568301623768093e-11,
+      "max_daily_n_residual": 2.439454888092385e-15,
       "minimum_cell_n": 0.0,
       "water": {
         "initial": 1.6415963063670567,
         "input": 1.2512800000000004,
-        "evapotranspiration": 0.10568536891881895,
-        "drainage": 0.7833280983894501,
-        "stock": 2.0038628390892277,
-        "residual": -3.043920671075284e-11
+        "evapotranspiration": 0.10711521512898085,
+        "drainage": 0.6687372124058769,
+        "stock": 2.1170238789516898,
+        "residual": -1.1949019551593665e-10
       },
       "nitrogen": {
         "input": 10.83641627008211,
-        "stock": 10.778552847625008,
-        "gas": 0.0074559648542702325,
+        "stock": 10.807195326495442,
+        "gas": 0.007664511456939001,
         "uptake": 0.0,
-        "leach": 0.05040745760282943,
-        "residual": 1.8596235662471372e-15
+        "leach": 0.021556432129721543,
+        "residual": 6.5052130349130266e-15
       },
       "error": null,
       "passed": true
@@ -474,24 +474,24 @@
       "load": 20,
       "days": 30,
       "requested_days": 30,
-      "max_daily_water_residual": 3.084199562408685e-12,
-      "max_daily_n_residual": 2.7131075164277263e-15,
+      "max_daily_water_residual": 1.1603162874962436e-11,
+      "max_daily_n_residual": 5.221517662690189e-15,
       "minimum_cell_n": 0.0,
       "water": {
         "initial": 2.324465133294261,
         "input": 2.505480000000001,
-        "evapotranspiration": 0.11028620893920188,
-        "drainage": 1.6982167370160748,
-        "stock": 3.0214421873363992,
-        "residual": 2.5850432905372145e-12
+        "evapotranspiration": 0.11455245319174051,
+        "drainage": 1.3496526166071454,
+        "stock": 3.36574006353467,
+        "residual": -3.929523373358279e-11
       },
       "nitrogen": {
         "input": 10.960878551701636,
-        "stock": 10.598407448405505,
-        "gas": 0.01157513459865072,
-        "uptake": 0.04223407151152316,
-        "leach": 0.30866189718596315,
-        "residual": -5.162537064506978e-15
+        "stock": 10.789677025012791,
+        "gas": 0.012884193391484217,
+        "uptake": 0.04634024179385239,
+        "leach": 0.11197709150351279,
+        "residual": -4.038436252074007e-15
       },
       "error": null,
       "passed": true
@@ -503,24 +503,24 @@
       "load": 40,
       "days": 30,
       "requested_days": 30,
-      "max_daily_water_residual": 3.1230573682705653e-11,
-      "max_daily_n_residual": 2.2898349882893854e-15,
+      "max_daily_water_residual": 6.079581282847357e-12,
+      "max_daily_n_residual": 2.0122792321330962e-15,
       "minimum_cell_n": 0.0,
       "water": {
         "initial": 2.8642353790794575,
         "input": 4.927800000000001,
-        "evapotranspiration": 0.11124860573949327,
-        "drainage": 4.01788898047541,
-        "stock": 3.6628977929106763,
-        "residual": -4.612088488897825e-11
+        "evapotranspiration": 0.11489064413205827,
+        "drainage": 3.8287816409018127,
+        "stock": 3.8483630940590845,
+        "residual": -1.3496315176553253e-11
       },
       "nitrogen": {
         "input": 11.040602004633868,
-        "stock": 10.41254281110062,
-        "gas": 0.015436845568580042,
-        "uptake": 0.08410248700938011,
-        "leach": 0.5285198609552841,
-        "residual": 4.218847493575595e-15
+        "stock": 10.454180815516656,
+        "gas": 0.015744228683772843,
+        "uptake": 0.08502033747307602,
+        "leach": 0.48565662296036194,
+        "residual": 1.4432899320127035e-15
       },
       "error": null,
       "passed": true
@@ -532,24 +532,24 @@
       "load": 10,
       "days": 30,
       "requested_days": 30,
-      "max_daily_water_residual": 8.383960192759332e-12,
-      "max_daily_n_residual": 4.385380947269368e-15,
+      "max_daily_water_residual": 6.686873277317318e-12,
+      "max_daily_n_residual": 3.427813588530171e-15,
       "minimum_cell_n": 0.0,
       "water": {
         "initial": 1.6415963063670567,
         "input": 1.4510000000000003,
-        "evapotranspiration": 0.16804704225096276,
-        "drainage": 0.8668216885689317,
-        "stock": 2.0577275755674207,
-        "residual": -2.0258017485730306e-11
+        "evapotranspiration": 0.16932175721858184,
+        "drainage": 0.8004819859113393,
+        "stock": 2.1227925632565863,
+        "residual": -1.9450219213013042e-11
       },
       "nitrogen": {
         "input": 18.991417371190664,
-        "stock": 18.661082836523626,
-        "gas": 0.08154886419033913,
+        "stock": 18.76818381917704,
+        "gas": 0.08326396181276935,
         "uptake": 0.0,
-        "leach": 0.24878567047670025,
-        "residual": -1.0547118733938987e-15
+        "leach": 0.13996959020085983,
+        "residual": -4.579669976578771e-15
       },
       "error": null,
       "passed": true
@@ -561,24 +561,24 @@
       "load": 20,
       "days": 30,
       "requested_days": 30,
-      "max_daily_water_residual": 2.6902924332716793e-12,
-      "max_daily_n_residual": 1.9741153156616065e-15,
+      "max_daily_water_residual": 1.4311218876628118e-11,
+      "max_daily_n_residual": 2.661065812148422e-15,
       "minimum_cell_n": 0.0,
       "water": {
         "initial": 2.324465133294261,
         "input": 2.5267200000000005,
-        "evapotranspiration": 0.17297443380306549,
-        "drainage": 1.6904808666027835,
-        "stock": 2.987729832886325,
-        "residual": 2.0881074647149944e-12
+        "evapotranspiration": 0.18426492355327978,
+        "drainage": 1.3274011122807616,
+        "stock": 3.3395190975159212,
+        "residual": -5.5700777323863804e-11
       },
       "nitrogen": {
         "input": 9.780163177800082,
-        "stock": 9.360633340898293,
-        "gas": 0.03425844333796838,
+        "stock": 9.592866558141335,
+        "gas": 0.03790436365274627,
         "uptake": 0.0,
-        "leach": 0.38527139356381834,
-        "residual": 2.7200464103316335e-15
+        "leach": 0.14939225600599793,
+        "residual": 3.1363800445660672e-15
       },
       "error": null,
       "passed": true
@@ -590,24 +590,24 @@
       "load": 40,
       "days": 30,
       "requested_days": 30,
-      "max_daily_water_residual": 7.912781541108416e-12,
-      "max_daily_n_residual": 2.55351295663786e-15,
+      "max_daily_water_residual": 1.418909434391935e-11,
+      "max_daily_n_residual": 2.1094237467877974e-15,
       "minimum_cell_n": 0.0,
       "water": {
         "initial": 2.8642353790794575,
         "input": 5.051240000000001,
-        "evapotranspiration": 0.1400107497405284,
-        "drainage": 4.0860360330823555,
-        "stock": 3.689428596271355,
-        "residual": -1.4780621171439634e-11
+        "evapotranspiration": 0.1411240447050583,
+        "drainage": 3.9209006190057982,
+        "stock": 3.8534507153582878,
+        "residual": 1.0314415987977554e-11
       },
       "nitrogen": {
         "input": 19.280601439092813,
-        "stock": 17.447717030488732,
-        "gas": 0.1561784955499509,
+        "stock": 17.54946795833573,
+        "gas": 0.15831830667182384,
         "uptake": 0.0,
-        "leach": 1.6767059130541306,
-        "residual": -1.3322676295501878e-15
+        "leach": 1.572815174085261,
+        "residual": -1.1102230246251565e-15
       },
       "error": null,
       "passed": true
@@ -619,24 +619,24 @@
       "load": 10,
       "days": 30,
       "requested_days": 30,
-      "max_daily_water_residual": 2.8699265186560297e-12,
-      "max_daily_n_residual": 3.587408148320037e-15,
+      "max_daily_water_residual": 5.725553364754887e-11,
+      "max_daily_n_residual": 2.9325500361387924e-15,
       "minimum_cell_n": 0.0,
       "water": {
         "initial": 1.6415963063670567,
         "input": 1.2345600000000003,
-        "evapotranspiration": 0.08827733673551215,
-        "drainage": 0.7820668545928814,
-        "stock": 2.0058121150471364,
-        "residual": -8.472778034729345e-12
+        "evapotranspiration": 0.08922820862196774,
+        "drainage": 0.666486574065209,
+        "stock": 2.1204415238892196,
+        "residual": -2.0933921263122102e-10
       },
       "nitrogen": {
         "input": 9.552907388767347,
-        "stock": 9.480071739729647,
-        "gas": 0.0136415680852698,
+        "stock": 9.513660624400238,
+        "gas": 0.014007102206670684,
         "uptake": 0.0,
-        "leach": 0.05919408095243074,
-        "residual": -9.71445146547012e-16
+        "leach": 0.025239662160436653,
+        "residual": 1.2732870313669764e-15
       },
       "error": null,
       "passed": true
@@ -648,24 +648,24 @@
       "load": 20,
       "days": 30,
       "requested_days": 30,
-      "max_daily_water_residual": 5.018208071305708e-13,
-      "max_daily_n_residual": 2.4320823133194835e-15,
+      "max_daily_water_residual": 4.515721130360362e-11,
+      "max_daily_n_residual": 1.4276774207289122e-15,
       "minimum_cell_n": 0.0,
       "water": {
         "initial": 2.324465133294261,
         "input": 2.4130000000000003,
-        "evapotranspiration": 0.08511007190747125,
-        "drainage": 1.689630391863019,
-        "stock": 2.9627246695239218,
-        "residual": -1.509903313490213e-13
+        "evapotranspiration": 0.0945122227120172,
+        "drainage": 1.2918901421693514,
+        "stock": 3.3510627685604657,
+        "residual": -1.475735089684349e-10
       },
       "nitrogen": {
         "input": 9.475985523857489,
-        "stock": 9.222971953775259,
-        "gas": 0.0072937286993230155,
+        "stock": 9.392050166770135,
+        "gas": 0.008202596418309378,
         "uptake": 0.0,
-        "leach": 0.24571984138290412,
-        "residual": 2.4424906541753444e-15
+        "leach": 0.07573276066904262,
+        "residual": 1.7763568394002505e-15
       },
       "error": null,
       "passed": true
@@ -677,24 +677,24 @@
       "load": 40,
       "days": 30,
       "requested_days": 30,
-      "max_daily_water_residual": 1.4433787498546735e-11,
-      "max_daily_n_residual": 2.435551760271437e-15,
+      "max_daily_water_residual": 1.1976197811236489e-11,
+      "max_daily_n_residual": 1.5404344466674047e-15,
       "minimum_cell_n": 0.0,
       "water": {
         "initial": 2.8642353790794575,
         "input": 4.84604,
-        "evapotranspiration": 0.1009170856785952,
-        "drainage": 3.950977527777461,
-        "stock": 3.6583807656423484,
-        "residual": -1.894617795983322e-11
+        "evapotranspiration": 0.10550080564926917,
+        "drainage": 3.7564829151080703,
+        "stock": 3.848291658361517,
+        "residual": -3.9398706519477855e-11
       },
       "nitrogen": {
         "input": 9.540479161046491,
-        "stock": 9.117699666819945,
-        "gas": 0.009124072060795753,
-        "uptake": 0.03614744737606848,
-        "leach": 0.37750797478968623,
-        "residual": -4.3298697960381105e-15
+        "stock": 9.12708046518351,
+        "gas": 0.00916939965993532,
+        "uptake": 0.03589375535417094,
+        "leach": 0.3683355408488789,
+        "residual": -4.6074255521944e-15
       },
       "error": null,
       "passed": true
@@ -706,24 +706,24 @@
       "load": 10,
       "days": 30,
       "requested_days": 30,
-      "max_daily_water_residual": 2.6425528432127976e-12,
-      "max_daily_n_residual": 1.870031907102998e-15,
+      "max_daily_water_residual": 2.0313084547751714e-11,
+      "max_daily_n_residual": 2.596013681799292e-15,
       "minimum_cell_n": 0.0,
       "water": {
         "initial": 1.6415963063670567,
         "input": 1.2048800000000004,
-        "evapotranspiration": 0.11455473630380753,
-        "drainage": 0.7664993949001663,
-        "stock": 1.965422175169913,
-        "residual": -6.829647958284113e-12
+        "evapotranspiration": 0.15467712789167062,
+        "drainage": 0.6101601346013006,
+        "stock": 2.081639043943927,
+        "residual": -6.98414659439095e-11
       },
       "nitrogen": {
         "input": 9.589852369937532,
-        "stock": 9.50548080946956,
-        "gas": 0.018501194505986918,
+        "stock": 9.54875892114951,
+        "gas": 0.019001215352625993,
         "uptake": 0.0,
-        "leach": 0.06587036596198963,
-        "residual": -4.98212582300539e-15
+        "leach": 0.022092233435402772,
+        "residual": -6.862566070964249e-15
       },
       "error": null,
       "passed": true
@@ -735,24 +735,24 @@
       "load": 20,
       "days": 30,
       "requested_days": 30,
-      "max_daily_water_residual": 1.5134560271690134e-12,
-      "max_daily_n_residual": 2.7547408798511697e-15,
+      "max_daily_water_residual": 4.558531330189908e-11,
+      "max_daily_n_residual": 2.7651492207070305e-15,
       "minimum_cell_n": 0.0,
       "water": {
         "initial": 2.324465133294261,
         "input": 2.400000000000001,
-        "evapotranspiration": 0.11323615252276482,
-        "drainage": 1.6855871387381212,
-        "stock": 2.925641842032079,
-        "residual": 1.2962964035523328e-12
+        "evapotranspiration": 0.1427019063471177,
+        "drainage": 1.2537057595770191,
+        "stock": 3.3280574674820937,
+        "residual": -1.1196954474712584e-10
       },
       "nitrogen": {
         "input": 9.306298543809195,
-        "stock": 9.115976105876287,
-        "gas": 0.0027015183500260155,
+        "stock": 9.257276380054394,
+        "gas": 0.0030325211354213758,
         "uptake": 0.0,
-        "leach": 0.18762091958288252,
-        "residual": -7.216449660063518e-16
+        "leach": 0.045989642619381106,
+        "residual": -1.7555401576885288e-15
       },
       "error": null,
       "passed": true
@@ -764,24 +764,24 @@
       "load": 40,
       "days": 30,
       "requested_days": 30,
-      "max_daily_water_residual": 4.724309832226936e-11,
-      "max_daily_n_residual": 2.112893193739751e-15,
+      "max_daily_water_residual": 5.679456904772451e-12,
+      "max_daily_n_residual": 1.4085954624931674e-15,
       "minimum_cell_n": 0.0,
       "water": {
         "initial": 2.8642353790794575,
         "input": 4.8196400000000015,
-        "evapotranspiration": 0.08322531548933658,
-        "drainage": 3.96870236216526,
-        "stock": 3.6319477016426998,
-        "residual": -2.1783730375091181e-10
+        "evapotranspiration": 0.09284304925523051,
+        "drainage": 3.742403661697344,
+        "stock": 3.848628668135772,
+        "residual": -8.887557356729303e-12
       },
       "nitrogen": {
         "input": 5.660838667030402,
-        "stock": 5.451127145672766,
-        "gas": 0.0026025492004044305,
+        "stock": 5.469591376830465,
+        "gas": 0.002664869550615719,
         "uptake": 0.0,
-        "leach": 0.20710897215723645,
-        "residual": -5.162537064506978e-15
+        "leach": 0.188582420649324,
+        "residual": -3.0253577421035516e-15
       },
       "error": null,
       "passed": true
@@ -793,24 +793,24 @@
       "load": 10,
       "days": 30,
       "requested_days": 30,
-      "max_daily_water_residual": 3.696332129266011e-11,
-      "max_daily_n_residual": 1.111090386363145e-15,
+      "max_daily_water_residual": 5.440048411742282e-11,
+      "max_daily_n_residual": 2.1933409949381755e-15,
       "minimum_cell_n": 0.0,
       "water": {
         "initial": 1.6415963063670567,
         "input": 1.2162400000000002,
-        "evapotranspiration": 0.0730031700271834,
-        "drainage": 0.7790907579861671,
-        "stock": 2.005742378416235,
-        "residual": -6.252864892530852e-11
+        "evapotranspiration": 0.07321665315924862,
+        "drainage": 0.6549024248741403,
+        "stock": 2.1297172285327832,
+        "residual": -1.9911494675284303e-10
       },
       "nitrogen": {
         "input": 5.596937007036075,
-        "stock": 5.578669389268168,
-        "gas": 0.0011718633375157365,
+        "stock": 5.588861613327407,
+        "gas": 0.0012139373158508416,
         "uptake": 0.0,
-        "leach": 0.017095754430393365,
-        "residual": -1.349614864309956e-15
+        "leach": 0.006861456392816907,
+        "residual": 4.172009959724221e-16
       },
       "error": null,
       "passed": true
@@ -822,24 +822,24 @@
       "load": 20,
       "days": 30,
       "requested_days": 30,
-      "max_daily_water_residual": 1.1460565829679581e-10,
-      "max_daily_n_residual": 1.519617764955683e-15,
+      "max_daily_water_residual": 4.5273562676584334e-11,
+      "max_daily_n_residual": 1.4276774207289122e-15,
       "minimum_cell_n": 0.0,
       "water": {
         "initial": 2.324465133294261,
         "input": 2.402240000000001,
-        "evapotranspiration": 0.07160857320835368,
-        "drainage": 1.6911049226399912,
-        "stock": 2.9639916375573665,
-        "residual": -1.1144996037160126e-10
+        "evapotranspiration": 0.07949986238621992,
+        "drainage": 1.2916309548117164,
+        "stock": 3.3555743162129,
+        "residual": -1.1657430576406114e-10
       },
       "nitrogen": {
         "input": 5.582156826087723,
-        "stock": 5.471511772494939,
-        "gas": 0.001004655890946318,
+        "stock": 5.551852679157706,
+        "gas": 0.0011445201445489139,
         "uptake": 0.0,
-        "leach": 0.10964039770183989,
-        "residual": -1.9012569296705806e-15
+        "leach": 0.029159626785469118,
+        "residual": -1.3253287356462806e-15
       },
       "error": null,
       "passed": true
@@ -851,24 +851,24 @@
       "load": 40,
       "days": 30,
       "requested_days": 30,
-      "max_daily_water_residual": 4.192601821273456e-11,
-      "max_daily_n_residual": 1.4554329963445412e-15,
+      "max_daily_water_residual": 2.0312640458541864e-12,
+      "max_daily_n_residual": 2.130240428499519e-15,
       "minimum_cell_n": 0.0,
       "water": {
         "initial": 2.8642353790794575,
         "input": 4.806320000000002,
-        "evapotranspiration": 0.06550580084592345,
-        "drainage": 3.9703111472693644,
-        "stock": 3.6347384312720292,
-        "residual": -3.078577393011983e-10
+        "evapotranspiration": 0.07267248302054345,
+        "drainage": 3.746284086262282,
+        "stock": 3.8515988098016574,
+        "residual": -5.023093052614058e-12
       },
       "nitrogen": {
         "input": 5.597226206544255,
-        "stock": 5.421947880516338,
-        "gas": 0.0008792652452838578,
+        "stock": 5.437454739726915,
+        "gas": 0.00090100803814201,
         "uptake": 0.0,
-        "leach": 0.17439906078263737,
-        "residual": -4.9682480351975755e-15
+        "leach": 0.15887045877920272,
+        "residual": -5.162537064506978e-15
       },
       "error": null,
       "passed": true
@@ -880,24 +880,24 @@
       "load": 10,
       "days": 30,
       "requested_days": 30,
-      "max_daily_water_residual": 6.402167684882443e-11,
-      "max_daily_n_residual": 1.2793585635328952e-15,
+      "max_daily_water_residual": 2.5718982499256526e-11,
+      "max_daily_n_residual": 2.045889499480147e-15,
       "minimum_cell_n": 0.0,
       "water": {
         "initial": 1.6415963063670567,
         "input": 1.2553200000000004,
         "evapotranspiration": 0.03791770572559286,
-        "drainage": 0.7959740455479808,
-        "stock": 2.0630245552835653,
-        "residual": -1.900817281352829e-10
+        "drainage": 0.6955122402475783,
+        "stock": 2.1634863605186947,
+        "residual": -1.24808607893101e-10
       },
       "nitrogen": {
         "input": 5.585941019183981,
-        "stock": 5.5691069989236395,
-        "gas": 0.0008770300807918065,
+        "stock": 5.577781040818079,
+        "gas": 0.0009068042025427391,
         "uptake": 0.0,
-        "leach": 0.01595699017954972,
-        "residual": -3.2959746043559335e-16
+        "leach": 0.007253174163361079,
+        "residual": -1.7199783264310042e-15
       },
       "error": null,
       "passed": true
@@ -909,24 +909,24 @@
       "load": 20,
       "days": 30,
       "requested_days": 30,
-      "max_daily_water_residual": 4.0396130884801096e-11,
-      "max_daily_n_residual": 7.299716386910404e-15,
+      "max_daily_water_residual": 2.0334400829824517e-11,
+      "max_daily_n_residual": 5.342948306008566e-15,
       "minimum_cell_n": 0.0,
       "water": {
         "initial": 2.324465133294261,
         "input": 2.5489600000000006,
-        "evapotranspiration": 0.1815236714346699,
-        "drainage": 1.6908685353145045,
-        "stock": 3.0010329266016056,
-        "residual": -5.651834555919777e-11
+        "evapotranspiration": 0.19066876914586858,
+        "drainage": 1.3371775948599898,
+        "stock": 3.345578769339549,
+        "residual": -5.114531020922186e-11
       },
       "nitrogen": {
         "input": 19.125346918872722,
-        "stock": 18.041859767722016,
-        "gas": 0.10887789646387006,
+        "stock": 18.608505812505697,
+        "gas": 0.12015893728317655,
         "uptake": 0.0,
-        "leach": 0.9746092546868396,
-        "residual": -3.552713678800501e-15
+        "leach": 0.39668216908385295,
+        "residual": -4.6629367034256575e-15
       },
       "error": null,
       "passed": true
@@ -938,24 +938,24 @@
       "load": 40,
       "days": 30,
       "requested_days": 30,
-      "max_daily_water_residual": 9.094058839309582e-12,
-      "max_daily_n_residual": 2.9282132274488504e-15,
+      "max_daily_water_residual": 1.639133273556581e-11,
+      "max_daily_n_residual": 4.163336342344337e-15,
       "minimum_cell_n": 0.0,
       "water": {
         "initial": 2.8642353790794575,
         "input": 5.01376,
-        "evapotranspiration": 0.18051987721227383,
-        "drainage": 4.051339700884719,
-        "stock": 3.646135800998302,
-        "residual": -1.5836665312463083e-11
+        "evapotranspiration": 0.19031928811842952,
+        "drainage": 3.8583234622043943,
+        "stock": 3.829352628779195,
+        "residual": -2.256062003880288e-11
       },
       "nitrogen": {
         "input": 19.17840059991545,
-        "stock": 17.503834803545537,
-        "gas": 0.12315027409768768,
+        "stock": 17.619971839702096,
+        "gas": 0.12545840605161557,
         "uptake": 0.0,
-        "leach": 1.5514155222722161,
-        "residual": 7.771561172376096e-15
+        "leach": 1.432970354161735,
+        "residual": 2.4424906541753444e-15
       },
       "error": null,
       "passed": true
@@ -967,24 +967,24 @@
       "load": 10,
       "days": 30,
       "requested_days": 30,
-      "max_daily_water_residual": 6.27635721173192e-11,
-      "max_daily_n_residual": 2.3765711620882257e-15,
+      "max_daily_water_residual": 1.0544454198679887e-11,
+      "max_daily_n_residual": 4.6351811278100286e-15,
       "minimum_cell_n": 0.0,
       "water": {
         "initial": 1.6415963063670567,
         "input": 1.44008,
         "evapotranspiration": 0.17214158815068437,
-        "drainage": 0.8332729489339697,
-        "stock": 2.076261769418803,
-        "residual": -1.3640022444860733e-10
+        "drainage": 0.7618160424997458,
+        "stock": 2.147718675746737,
+        "residual": -3.0110136606253946e-11
       },
       "nitrogen": {
         "input": 19.227743085823697,
-        "stock": 18.757393029359697,
-        "gas": 0.151260387241459,
+        "stock": 18.897555792234588,
+        "gas": 0.1542713716296011,
         "uptake": 0.0,
-        "leach": 0.3190896692225363,
-        "residual": 4.274358644806853e-15
+        "leach": 0.17591592195950562,
+        "residual": 2.3037127760972e-15
       },
       "error": null,
       "passed": true
@@ -999,7 +999,7 @@
     "role": "Executable water-column verification; not a 2-D production engine",
     "binary_sha256": "d2a0145291482ce1402b6c98241c96ab8ad93d0854199a0290cb60a5bdb59d66",
     "executed": true,
-    "artifact_id": "5823d244b1a64ef9a1bc92e96715c3ed",
+    "artifact_id": "e9e203670db24c28b62af1d2231d074e",
     "rows": [
       {
         "day": 1.0,
@@ -1042,52 +1042,568 @@
         "head_bottom_m": -1.0
       }
     ],
+    "final_profile": [
+      {
+        "depth_m": -0.0,
+        "head_m": -0.30303,
+        "water_content": 0.346
+      },
+      {
+        "depth_m": 0.024,
+        "head_m": -0.30517,
+        "water_content": 0.3454
+      },
+      {
+        "depth_m": 0.048,
+        "head_m": -0.30759000000000003,
+        "water_content": 0.3448
+      },
+      {
+        "depth_m": 0.07200000000000001,
+        "head_m": -0.31033,
+        "water_content": 0.3441
+      },
+      {
+        "depth_m": 0.096,
+        "head_m": -0.31344,
+        "water_content": 0.3433
+      },
+      {
+        "depth_m": 0.12,
+        "head_m": -0.31697,
+        "water_content": 0.3424
+      },
+      {
+        "depth_m": 0.14400000000000002,
+        "head_m": -0.32101999999999997,
+        "water_content": 0.3414
+      },
+      {
+        "depth_m": 0.168,
+        "head_m": -0.32569000000000004,
+        "water_content": 0.3402
+      },
+      {
+        "depth_m": 0.192,
+        "head_m": -0.33112,
+        "water_content": 0.3388
+      },
+      {
+        "depth_m": 0.21600000000000003,
+        "head_m": -0.33751,
+        "water_content": 0.3371
+      },
+      {
+        "depth_m": 0.24,
+        "head_m": -0.34514,
+        "water_content": 0.3352
+      },
+      {
+        "depth_m": 0.264,
+        "head_m": -0.35450000000000004,
+        "water_content": 0.3328
+      },
+      {
+        "depth_m": 0.28800000000000003,
+        "head_m": -0.3657,
+        "water_content": 0.3302
+      },
+      {
+        "depth_m": 0.312,
+        "head_m": -0.37844,
+        "water_content": 0.3275
+      },
+      {
+        "depth_m": 0.336,
+        "head_m": -0.39256,
+        "water_content": 0.3244
+      },
+      {
+        "depth_m": 0.36,
+        "head_m": -0.40848999999999996,
+        "water_content": 0.321
+      },
+      {
+        "depth_m": 0.384,
+        "head_m": -0.42686999999999997,
+        "water_content": 0.3171
+      },
+      {
+        "depth_m": 0.408,
+        "head_m": -0.44886000000000004,
+        "water_content": 0.3124
+      },
+      {
+        "depth_m": 0.43200000000000005,
+        "head_m": -0.47531,
+        "water_content": 0.3072
+      },
+      {
+        "depth_m": 0.456,
+        "head_m": -0.5059,
+        "water_content": 0.3021
+      },
+      {
+        "depth_m": 0.48,
+        "head_m": -0.53996,
+        "water_content": 0.2963
+      },
+      {
+        "depth_m": 0.504,
+        "head_m": -0.57965,
+        "water_content": 0.2895
+      },
+      {
+        "depth_m": 0.528,
+        "head_m": -0.6251599999999999,
+        "water_content": 0.2828
+      },
+      {
+        "depth_m": 0.552,
+        "head_m": -0.67499,
+        "water_content": 0.2764
+      },
+      {
+        "depth_m": 0.5760000000000001,
+        "head_m": -0.7268600000000001,
+        "water_content": 0.2697
+      },
+      {
+        "depth_m": 0.6,
+        "head_m": -0.7801,
+        "water_content": 0.263
+      },
+      {
+        "depth_m": 0.624,
+        "head_m": -0.83315,
+        "water_content": 0.258
+      },
+      {
+        "depth_m": 0.648,
+        "head_m": -0.87866,
+        "water_content": 0.2537
+      },
+      {
+        "depth_m": 0.672,
+        "head_m": -0.9157899999999999,
+        "water_content": 0.2501
+      },
+      {
+        "depth_m": 0.696,
+        "head_m": -0.94431,
+        "water_content": 0.2474
+      },
+      {
+        "depth_m": 0.72,
+        "head_m": -0.9648,
+        "water_content": 0.2455
+      },
+      {
+        "depth_m": 0.7440000000000001,
+        "head_m": -0.9786100000000001,
+        "water_content": 0.2442
+      },
+      {
+        "depth_m": 0.768,
+        "head_m": -0.98739,
+        "water_content": 0.2433
+      },
+      {
+        "depth_m": 0.792,
+        "head_m": -0.99274,
+        "water_content": 0.2428
+      },
+      {
+        "depth_m": 0.816,
+        "head_m": -0.9959,
+        "water_content": 0.2425
+      },
+      {
+        "depth_m": 0.84,
+        "head_m": -0.99771,
+        "water_content": 0.2423
+      },
+      {
+        "depth_m": 0.8640000000000001,
+        "head_m": -0.99874,
+        "water_content": 0.2423
+      },
+      {
+        "depth_m": 0.888,
+        "head_m": -0.9993099999999999,
+        "water_content": 0.2422
+      },
+      {
+        "depth_m": 0.912,
+        "head_m": -0.9996299999999999,
+        "water_content": 0.2422
+      },
+      {
+        "depth_m": 0.9359999999999999,
+        "head_m": -0.9998,
+        "water_content": 0.2422
+      },
+      {
+        "depth_m": 0.96,
+        "head_m": -0.9998999999999999,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 0.9840000000000001,
+        "head_m": -0.99995,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.008,
+        "head_m": -0.99997,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.032,
+        "head_m": -0.9999899999999999,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.056,
+        "head_m": -0.9999899999999999,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.08,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.104,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.128,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.1520000000000001,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.176,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.2,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.224,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.248,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.272,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.296,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.32,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.344,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.368,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.392,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.416,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.44,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.464,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.4880000000000002,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.5119999999999998,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.536,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.56,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.584,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.608,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.632,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.656,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.68,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.704,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.7280000000000002,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.7519999999999998,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.776,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.8,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.824,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.848,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.8719999999999999,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.896,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.92,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.944,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.9680000000000002,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 1.992,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 2.016,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 2.04,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 2.064,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 2.088,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 2.112,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 2.136,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 2.16,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 2.184,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 2.208,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 2.2319999999999998,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 2.256,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 2.28,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 2.3040000000000003,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 2.3280000000000003,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 2.352,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 2.376,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      },
+      {
+        "depth_m": 2.4,
+        "head_m": -1.0,
+        "water_content": 0.2421
+      }
+    ],
+    "profile_time_d": 5,
     "input_sha256": {
-      "Selector.in": "3942cfb684b424be89635b440e3f0c4d5b2915fd3d80b7bb9b6c3ef3239e8f44",
+      "Selector.in": "e06859e36093d995387adc4cfc7e963d1faffdf625ee23cf88b9926e26e452c7",
       "Profile.dat": "1943844eaf8fca949e26dceb1ceff1a7108710322978f79a798d96b19561b85e",
       "ATMOSPH.IN": "c64862b9152c3995466f5e69b0dbfdf9651e9a8e20d83ea9c1bae3dfcc3b731f"
     },
-    "output_sha256": "fd14d58748e905ac05de6898bc79102918110fe28690ec72fd0805783f1c1f58",
+    "output_sha256": "47fb9d1424e7197b458f7f699565caf925d70a7c81cb0f4ca448f1c47be96655",
     "scope": "Actual native 1-D water solve. Surface infiltration; no ET, N reactions, or lateral flow. Compare only matching column conditions.",
     "skipped": false,
     "comparison": [
       {
         "nz": 20,
+        "head_profile_l2_m": 0.03237379710409511,
+        "water_content_profile_l2": 0.003841216484290407,
         "storage_m": 0.6294201573063014,
         "native_storage_m": 0.62942,
         "storage_abs_error_m": 1.5730630142929414e-07,
-        "surface_head_m": -0.29190373001905134,
+        "surface_head_m": -0.30484716622370694,
         "native_surface_head_m": -0.30303,
-        "surface_head_abs_error_m": 0.011126269980948678,
-        "bottom_m": 0.0016961260172640626,
+        "surface_head_abs_error_m": 0.001817166223706923,
+        "bottom_m": 0.0016961260172641522,
         "native_bottom_m": 0.0016961
       },
       {
         "nz": 40,
-        "storage_m": 0.6294201573063255,
+        "head_profile_l2_m": 0.017496009632684394,
+        "water_content_profile_l2": 0.001990232121720219,
+        "storage_m": 0.6294201573063389,
         "native_storage_m": 0.62942,
-        "storage_abs_error_m": 1.5730632552113377e-07,
-        "surface_head_m": -0.2957640570988679,
+        "storage_abs_error_m": 1.5730633895483237e-07,
+        "surface_head_m": -0.3034536913141764,
         "native_surface_head_m": -0.30303,
-        "surface_head_abs_error_m": 0.007265942901132139,
-        "bottom_m": 0.0016961260172640605,
+        "surface_head_abs_error_m": 0.0004236913141763554,
+        "bottom_m": 0.0016961260172640587,
         "native_bottom_m": 0.0016961
       },
       {
         "nz": 80,
-        "storage_m": 0.6294201573066728,
+        "head_profile_l2_m": 0.008171678081442542,
+        "water_content_profile_l2": 0.0008365440602698861,
+        "storage_m": 0.629420157306528,
         "native_storage_m": 0.62942,
-        "storage_abs_error_m": 1.5730667279889587e-07,
-        "surface_head_m": -0.2967142810685295,
+        "storage_abs_error_m": 1.5730652802581346e-07,
+        "surface_head_m": -0.3006426573103894,
         "native_surface_head_m": -0.30303,
-        "surface_head_abs_error_m": 0.0063157189314705375,
-        "bottom_m": 0.0016961260172640605,
+        "surface_head_abs_error_m": 0.0023873426896106054,
+        "bottom_m": 0.0016961260172640587,
         "native_bottom_m": 0.0016961
       }
     ],
+    "legacy_surface_point_error_monotone": false,
+    "convergence_criterion": "Whole-profile head and moisture RMS errors must decrease on every grid refinement; finest head RMS <0.01 m; original finest surface-head <0.01 m and all storage/drainage <2e-4 m retained. The previous single extrapolated point error is also reported, but is not a norm of the field.",
     "comparison_scope": "Matching 1-D surface infiltration, no ET/N, default VG parameters. Cell-centre FV versus native nodal FE; not a 2-D native validation or field calibration."
   },
-  "seconds": 161.8246283531189,
+  "seconds": 141.9167993068695,
   "source_sha256": {
     "backend/app.py": "351bf383e4b52a574fe39176fe25185536a6a0226a370b3da531ef864c373134",
     "backend/coupled.py": "8e64df421ddadde34abd1254493dad89670a58fd12557d55d1cc7b941d812d0f",
@@ -1096,14 +1612,14 @@
     "backend/engine.py": "91d31467f3272710364baf2aba83576176678adf6bbf89da1b19f73762ef80a3",
     "backend/expressions.py": "d73c8f41b7d1ddfc79d2ebebcda8723b19209b299b363347f077923710519790",
     "backend/isolation.py": "2b51289b2cfd7bedc7d6699f2177e763be97e35d1fc7adb0a4d2b588e268ec62",
-    "backend/native_water.py": "7ba454d16b0b983fa1b4b2cbe24c0dbe900905fcd2df4d2ebf53cd08ac91030f",
+    "backend/native_water.py": "e80c7697285de229dc650cccfa6fac6242cd344d308e2bf7a8ffa133e64ed4c1",
     "backend/notation.py": "e91d6b8d1505b0c79211a63f6f2865756b26e9209793d23de6656cedb604d0d2",
     "backend/spatial.py": "91f16337e42e33e047f2f6bdf255545e04c9c9cdeceb1ab1d4d258b4a99c5abd",
     "backend/spatial_api.py": "e60c24d0a1950270cebe2905d72edeea94766b9e7c3103319f9742e3d1790ef3",
     "backend/theory.py": "910c78426d8b17afa452125f23a1a30059ebe46d715a03e6095a7a5ded9337da",
-    "backend/water.py": "feda8bb0475136f34bbf3151c2e8d57a10b80ec1c7222787b0922ca8b37793a0",
+    "backend/water.py": "a95217fa3ba255fb23899488bc7f1eccc23dfbdb6a8b519e9d46854fc6820c81",
     "backend/__init__.py": "8b6a93182298bdd1bee2a8f737176b6153f9f7f422792e31b62af9ef58f5ed98",
-    "validation/validate_coupling.py": "76cc1499b9afaf4401d7f0fe7bb649508853a6ddfdc358eae8c2ea6e11a82f81",
+    "validation/validate_coupling.py": "e1af6ff5092963382a46b22af63f88e31bccdbba7b352c9b7bd16d84c8e4cc44",
     "validation/campaign/run_campaign.py": "93fdf777198de3d01504d9266288c36de02c0af50f2857c6525fef19ea36baab",
     "validation/campaign/reference_data.py": "7183717a7455eed711ef2b06ad7f79dc8375c78cffdc58aeace90188a0431364"
   },

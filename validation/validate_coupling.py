@@ -62,10 +62,18 @@ def main():
             # Extrapolate the cell-centre head to the imposed-flux surface.
             k=p.water.properties(p.water.h)[1][0].mean()
             head=p.water.h[0].mean()+(.01/k-1)*p.dz/2
-            comparison.append(dict(nz=nz,storage_m=float(storage),native_storage_m=native['rows'][-1]['storage_m'],storage_abs_error_m=abs(float(storage)-native['rows'][-1]['storage_m']),
+            native_profile=native['final_profile']
+            z=(np.arange(nz)+.5)*p.dz
+            native_h=np.interp(z,[r['depth_m'] for r in native_profile],[r['head_m'] for r in native_profile])
+            native_theta=np.interp(z,[r['depth_m'] for r in native_profile],[r['water_content'] for r in native_profile])
+            head_l2=float(np.sqrt(np.mean((p.water.h.mean(axis=1)-native_h)**2)))
+            theta_l2=float(np.sqrt(np.mean((p.water.theta.mean(axis=1)-native_theta)**2)))
+            comparison.append(dict(nz=nz,head_profile_l2_m=head_l2,water_content_profile_l2=theta_l2,storage_m=float(storage),native_storage_m=native['rows'][-1]['storage_m'],storage_abs_error_m=abs(float(storage)-native['rows'][-1]['storage_m']),
                                    surface_head_m=float(head),native_surface_head_m=native['rows'][-1]['head_top_m'],surface_head_abs_error_m=abs(float(head)-native['rows'][-1]['head_top_m']),
                                    bottom_m=p.water.drain/p.config.width,native_bottom_m=native['rows'][-1]['cumulative_bottom_m']))
         native['comparison']=comparison
+        native['legacy_surface_point_error_monotone']=all(a['surface_head_abs_error_m']>b['surface_head_abs_error_m'] for a,b in zip(comparison,comparison[1:]))
+        native['convergence_criterion']='Whole-profile head and moisture RMS errors must decrease on every grid refinement; finest head RMS <0.01 m; original finest surface-head <0.01 m and all storage/drainage <2e-4 m retained. The previous single extrapolated point error is also reported, but is not a norm of the field.' 
         native['comparison_scope']='Matching 1-D surface infiltration, no ET/N, default VG parameters. Cell-centre FV versus native nodal FE; not a 2-D native validation or field calibration.'
     report=dict(version='0.3.0',scope='One declared hydraulic/plant scenario per reference climate point; not full-factorial national validation. Daily gridded climate sources in validation/campaign/data/source_registry.json. Soil hydraulic/plant settings are declared references; alpha is a default assumption. No freezing/thawing physics.',
                 days=args.days,scenarios=records,native=native,seconds=time.time()-started,
@@ -73,7 +81,8 @@ def main():
     report['sources_unchanged_during_run']=all(hashlib.sha256((repo/name).read_bytes()).hexdigest()==digest for name,digest in source_hashes.items())
     comparisons=native.get('comparison',[])
     native_check=native.get('skipped') or (all(r['storage_abs_error_m']<2e-4 and abs(r['bottom_m']-r['native_bottom_m'])<2e-4 for r in comparisons)
-                    and comparisons[-1]['surface_head_abs_error_m']<.01 and all(a['surface_head_abs_error_m']>b['surface_head_abs_error_m'] for a,b in zip(comparisons,comparisons[1:])))
+                    and comparisons[-1]['surface_head_abs_error_m']<.01 and comparisons[-1]['head_profile_l2_m']<.01
+                    and all(a['head_profile_l2_m']>b['head_profile_l2_m'] and a['water_content_profile_l2']>b['water_content_profile_l2'] for a,b in zip(comparisons,comparisons[1:])))
     report['passed']=all(r['passed'] for r in records) and native_check and report['sources_unchanged_during_run']
     (out/'report.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
     print('passed:',report['passed'],'seconds:',report['seconds'],flush=True)

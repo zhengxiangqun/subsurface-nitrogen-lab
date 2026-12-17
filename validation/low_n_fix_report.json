@@ -1,0 +1,145 @@
+{
+  "updated": "2026-12-17T15:35:46.981878+08:00",
+  "resolved_case": "vg_n=1.05 in 2-D Richards/solute coupling",
+  "parameter_range_unchanged": [
+    1.05,
+    5
+  ],
+  "thresholds_unchanged": {
+    "cell_residual": 2e-11,
+    "step_water_balance_m3": 2e-08,
+    "daily_water_balance_m3": 2e-07,
+    "independent_daily_N_g": 1e-08
+  },
+  "solver_changes": [
+    "Upstream-mobility TPFA replaces harmonic state-dependent conductivity at faces.",
+    "Stable algebraically equivalent default VG/Mualem conductivity and exact default pressure derivatives.",
+    "For default VG with 1<n<2, failed pressure Newton retries in u=-abs(h)**(n-1); original residual and conservation tests retained.",
+    "Transformed dry heads are computed from retention without clipping at -1e6 m; finite arithmetic guard remains.",
+    "Native HYDRUS now archives final nodal pressure/moisture for whole-profile refinement checks."
+  ],
+  "low_n": {
+    "scenarios": 12,
+    "passed": 12,
+    "days": 360,
+    "grids": [
+      "8x8",
+      "16x16",
+      "40x24"
+    ],
+    "bottom_boundaries": [
+      "closed",
+      "free_drainage"
+    ],
+    "max_dt_days": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "forcing": [
+      "constant",
+      "wet-dry/rain pulses"
+    ],
+    "max_independent_daily_water_residual_m3": 1.3390282979641732e-10,
+    "max_independent_daily_N_residual_g": 1.0030171138097899e-14,
+    "full_records": "low_n_fix/summary.json",
+    "source_sha256": {
+      "backend\\app.py": "351bf383e4b52a574fe39176fe25185536a6a0226a370b3da531ef864c373134",
+      "backend\\coupled.py": "8e64df421ddadde34abd1254493dad89670a58fd12557d55d1cc7b941d812d0f",
+      "backend\\data_io.py": "77816b1489ebbaf7c01081d4deb2261b9c60d5c0626df1ae81325d1f0ebccfa9",
+      "backend\\default_model.py": "2eb602b3a682674a40749d800789313aefee73d67e9262714746076051cda3ba",
+      "backend\\engine.py": "91d31467f3272710364baf2aba83576176678adf6bbf89da1b19f73762ef80a3",
+      "backend\\expressions.py": "d73c8f41b7d1ddfc79d2ebebcda8723b19209b299b363347f077923710519790",
+      "backend\\isolation.py": "2b51289b2cfd7bedc7d6699f2177e763be97e35d1fc7adb0a4d2b588e268ec62",
+      "backend\\native_water.py": "e80c7697285de229dc650cccfa6fac6242cd344d308e2bf7a8ffa133e64ed4c1",
+      "backend\\notation.py": "e91d6b8d1505b0c79211a63f6f2865756b26e9209793d23de6656cedb604d0d2",
+      "backend\\spatial.py": "91f16337e42e33e047f2f6bdf255545e04c9c9cdeceb1ab1d4d258b4a99c5abd",
+      "backend\\spatial_api.py": "e60c24d0a1950270cebe2905d72edeea94766b9e7c3103319f9742e3d1790ef3",
+      "backend\\theory.py": "910c78426d8b17afa452125f23a1a30059ebe46d715a03e6095a7a5ded9337da",
+      "backend\\water.py": "a95217fa3ba255fb23899488bc7f1eccc23dfbdb6a8b519e9d46854fc6820c81",
+      "backend\\__init__.py": "8b6a93182298bdd1bee2a8f737176b6153f9f7f422792e31b62af9ef58f5ed98",
+      "validation/validate_low_n.py": "90dddb318ed4e2e02cd85a1fe011cd239a62d4fad08bdbaccb9d1be16f601335"
+    }
+  },
+  "spatial": {
+    "scenarios": 89,
+    "passed": 89,
+    "days": 263,
+    "maximum_N_residual_g": 2.1414233217360394e-14,
+    "maximum_water_residual_m3": 1.7166078541269725e-10
+  },
+  "national": {
+    "scenarios": 34,
+    "days": 1020,
+    "passed": true,
+    "report": "coupling_current_report.json"
+  },
+  "native": {
+    "executed": true,
+    "comparison": [
+      {
+        "nz": 20,
+        "head_profile_l2_m": 0.03237379710409511,
+        "water_content_profile_l2": 0.003841216484290407,
+        "storage_m": 0.6294201573063014,
+        "native_storage_m": 0.62942,
+        "storage_abs_error_m": 1.5730630142929414e-07,
+        "surface_head_m": -0.30484716622370694,
+        "native_surface_head_m": -0.30303,
+        "surface_head_abs_error_m": 0.001817166223706923,
+        "bottom_m": 0.0016961260172641522,
+        "native_bottom_m": 0.0016961
+      },
+      {
+        "nz": 40,
+        "head_profile_l2_m": 0.017496009632684394,
+        "water_content_profile_l2": 0.001990232121720219,
+        "storage_m": 0.6294201573063389,
+        "native_storage_m": 0.62942,
+        "storage_abs_error_m": 1.5730633895483237e-07,
+        "surface_head_m": -0.3034536913141764,
+        "native_surface_head_m": -0.30303,
+        "surface_head_abs_error_m": 0.0004236913141763554,
+        "bottom_m": 0.0016961260172640587,
+        "native_bottom_m": 0.0016961
+      },
+      {
+        "nz": 80,
+        "head_profile_l2_m": 0.008171678081442542,
+        "water_content_profile_l2": 0.0008365440602698861,
+        "storage_m": 0.629420157306528,
+        "native_storage_m": 0.62942,
+        "storage_abs_error_m": 1.5730652802581346e-07,
+        "surface_head_m": -0.3006426573103894,
+        "native_surface_head_m": -0.30303,
+        "surface_head_abs_error_m": 0.0023873426896106054,
+        "bottom_m": 0.0016961260172640587,
+        "native_bottom_m": 0.0016961
+      }
+    ],
+    "legacy_surface_point_error_monotone": false,
+    "convergence_criterion": "Whole-profile head and moisture RMS errors must decrease on every grid refinement; finest head RMS <0.01 m; original finest surface-head <0.01 m and all storage/drainage <2e-4 m retained. The previous single extrapolated point error is also reported, but is not a norm of the field."
+  },
+  "tests": {
+    "english_backend": 219,
+    "chinese_backend": 192,
+    "english_frontend": 17,
+    "chinese_frontend": 15
+  },
+  "mirofish": {
+    "component": "MiroFish LLMClient",
+    "model": "qwen-plus",
+    "completed_roles": 2,
+    "advisory_only": true,
+    "native_social_simulation_executed": false,
+    "advice_triaged": true
+  },
+  "coverage_limits": [
+    "Synthetic numerical verification and reference climate scenarios; no field calibration.",
+    "Upstream mobility is first order in space and can add numerical diffusion.",
+    "The earlier surface-point error was not monotone; this remains explicitly recorded. Whole-profile head AND moisture RMS errors decrease on each refinement, with all original absolute head/storage/drainage tolerances retained.",
+    "Arbitrary edited functions or every parameter combination are not guaranteed to converge.",
+    "Earlier failed and interrupted attempts remain in the local append-only archive."
+  ],
+  "water_kernel_sha256": "a95217fa3ba255fb23899488bc7f1eccc23dfbdb6a8b519e9d46854fc6820c81"
+}
