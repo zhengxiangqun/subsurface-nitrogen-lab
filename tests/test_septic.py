@@ -138,3 +138,72 @@ def test_wrong_sampling_boundary_does_not_modify_case():
    with pytest.raises(ModelError,match='sampling|chamber|toilet'):
     c.post('/api/septic/apply',json=dict(revision=1,inlet_boundary=boundary,settings=settings,rows=r))
  assert main.export_case()==before
+
+@pytest.mark.parametrize('turnover',[0.,.01,.5,1.,20.])
+def test_mixed_outflow_equals_end_inventory_concentration_at_all_turnovers(turnover):
+ d,r,_=example(1);s=Session(d,r,start_worker=False)
+ spec=specification(s,'node','exchange3');values={p['key']:1. for p in spec['inputs']}
+ values.update(septic_q3=600*turnover,septic_v3=600.)
+ for k,mass in [('org',9.),('nh',5.),('no',2.),('cod',70.)]:values[f'{k}_reacted_3']=mass
+ v=evaluate(s,dict(kind='node',id='exchange3',revision=1,values=values))['outputs']
+ for k in ('org','nh','no','cod'):
+  assert v[f'out_{k}_3']+v[f'tank_{k}_3_new']==pytest.approx(values[f'{k}_reacted_3'])
+  if turnover:assert v[f'out_{k}_3']/(600*turnover)==pytest.approx(v[f'tank_{k}_3_new']/600)
+  else:assert v[f'out_{k}_3']==0
+
+def test_passive_tank_transport_converges_toward_continuous_cstr_solution():
+ d,r,_=example(1);s=Session(d,r,start_worker=False)
+ spec=specification(s,'node','exchange3');initial=0.;cin=.1;q=300.;volume=600.;end=4.
+ analytical=cin+(initial-cin)*math.exp(-q*end/volume);errors=[]
+ for dt in (1.,.5,.1):
+  mass=initial*volume
+  for _ in range(round(end/dt)):
+   # Integrated transport volume Q*dt is passed to the one-step operator.
+   values={p['key']:0. for p in spec['inputs']};values.update(septic_q3=q*dt,septic_v3=volume,nh_reacted_3=mass+q*dt*cin)
+   v=evaluate(s,dict(kind='node',id='exchange3',revision=1,values=values))['outputs'];mass=v['tank_nh_3_new']
+  errors.append(abs(mass/volume-analytical))
+ assert errors[2]<errors[1]<errors[0] and errors[2]<.001
+
+@pytest.mark.parametrize('extra,cap',[(0.,3.),(100.,3.),(0.,0.)])
+def test_actual_field_boundary_handles_dilution_diversion_and_no_application(extra,cap):
+ d,r,_=example(30);d=allocation(d,dict(mode=1,max_load=cap))
+ for row in r:row['extra_water_l_d']=extra
+ s=run(d,r)
+ for v in s.history:
+  assert v['third_effluent_tn']==pytest.approx(v['tank_tn_3'])
+  assert v['field_water_l_d']==pytest.approx(v['soil_water_mm']*40)
+  if cap:
+   assert v['field_has_flow']==1 and v['field_tn']==pytest.approx(v['third_effluent_tn']*300/(300+extra))
+   assert v['field_tn']==pytest.approx(v['effluent_tn'])
+  else:assert v['field_has_flow']==v['field_water_l_d']==v['field_n_g_d']==0
+
+def legacy_case(days=4):
+ d,r,_=example(days);d=copy.deepcopy(d)
+ d['nodes']=[n for n in d['nodes'] if n['id']!='leach_field_boundary']
+ for n in d['nodes']:
+  for i in range(1,4):
+   if n['id']==f'exchange{i}':n['outputs'][f'exchange_{i}']['expr']=f'1-exp(-'+('black_q' if i<3 else 'septic_q3')+f'/septic_v{i})'
+ d['model_outputs']['hydrus']=[k for k in d['model_outputs']['hydrus'] if not k.startswith('field_')]
+ d['septic']['version']=1;d['septic'].pop('exchange_scheme');return d,r
+
+def test_explicit_upgrade_preserves_custom_kinetics_and_refuses_custom_outflow():
+ from backend.septic import upgrade_exchange
+ d,r=legacy_case();next(n for n in d['nodes'] if n['id']=='hydrolysis1')['outputs']['hydrolyzed_1']['expr']='0'
+ old=copy.deepcopy(d);new=upgrade_exchange(d)
+ assert d==old and next(n for n in new['nodes'] if n['id']=='hydrolysis1')['outputs']['hydrolyzed_1']['expr']=='0'
+ assert upgrade_exchange(new)==new
+ s=run(new,r);assert s.history[-1]['field_tn']==pytest.approx(s.history[-1]['tank_tn_3'])
+ next(n for n in d['nodes'] if n['id']=='exchange2')['outputs']['exchange_2']['expr']='0.4'
+ with pytest.raises(ModelError,match='customized'):upgrade_exchange(d)
+
+def test_upgrade_api_replays_to_same_paused_day_with_retained_baseline():
+ from fastapi import FastAPI
+ from fastapi.testclient import TestClient
+ from backend.septic import register
+ d,r=legacy_case();s=run(d,r);baseline=copy.deepcopy(s.history)
+ assert baseline[-1]['effluent_tn']>baseline[-1]['tank_tn_3']
+ app=FastAPI();register(app,lambda:s,lambda **kw:None,lambda:s.snapshot())
+ with TestClient(app) as c:
+  v=c.post('/api/septic/upgrade',json=dict(revision=s.revision));assert v.status_code==200
+ assert s.completed==4 and not s.running and s.baseline==baseline and s.revision==2
+ assert s.history[-1]['field_tn']==pytest.approx(s.history[-1]['tank_tn_3'])

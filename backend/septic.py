@@ -6,6 +6,54 @@ Nitrate reduction is anoxic even where the chamber is labelled anaerobic.
 """
 import copy, math
 
+EXCHANGE_SCHEME='implicit_mixed_outflow_v2'
+
+def upgrade_exchange(definition,language='zh'):
+ """Explicitly migrate generated v1 exchanges; preserve custom functions or refuse.
+
+At dt=1 d, Mnew=A/(1+Q/V), Mout=(Q/V)*Mnew. This is a
+backward-Euler mixed-outflow balance, not an exact daily mean CSTR solution.
+Reaction/sedimentation remain a split daily approximation.
+"""
+ from .engine import ModelError
+ d=copy.deepcopy(definition);t=lambda z,e:z if language=='zh' else e
+ if not d.get('septic'):raise ModelError('This case has no explicit three-chamber model')
+ if d['septic'].get('exchange_scheme')==EXCHANGE_SCHEME:return d
+ nodes={n['id']:n for n in d['nodes']}
+ for i in range(1,4):
+  q='black_q' if i<3 else 'septic_q3';n=nodes[f'exchange{i}']
+  expected=f'1-exp(-{q}/septic_v{i})'
+  if ''.join(n['outputs'][f'exchange_{i}']['expr'].split())!=expected:raise ModelError(f'Chamber {i} exchange was customized; review it manually instead of replacing it')
+  for k in ('org','nh','no','cod'):
+   for key,expr in [(f'out_{k}_{i}',f'{k}_reacted_{i}*exchange_{i}'),(f'tank_{k}_{i}_new',f'{k}_reacted_{i}-out_{k}_{i}')]:
+    if ''.join(n['outputs'][key]['expr'].split())!=expr:raise ModelError(f'Customized outlet/inventory {key}; migration refused')
+  n['outputs'][f'exchange_{i}']['expr']=f'{q}/(septic_v{i}+{q})'
+  n['function']='Mⁿ⁺¹=A/(1+QΔt/V); Mout=QΔt·Mⁿ⁺¹/V, Δt=1 d'
+  n['description']=n['principle']=t('固定满池、完全混合的流出质量采用后向欧拉离散：A为本格混合/反应后总可分配质量，M新=A/(1+QΔt/V)，M出=QΔt·M新/V，Δt=1天。因此本离散步的出水浓度等于日末池内浓度；流入=流出、各形态质量守恒。该日步出水浓度是数值通量所用浓度，不冒充精确逐时出水平均值；反应仍按日分步近似。','Fixed full, completely mixed outflow uses backward Euler: Mnew=A/(1+QΔt/V), Mout=QΔt*Mnew/V, Δt=1 day. The step outflow concentration equals the end inventory concentration. This flux quadrature is not an exact daily mean; reactions remain split daily approximations.')
+ eff=nodes['effluent']['outputs']
+ eff['septic_has_outflow']=dict(expr='1 if septic_q3>0 else 0',label=t('第三格是否有出水','Chamber 3 has outflow'),unit='1',kind='water')
+ eff['effluent_tn']['label']=t('待分配混合水TN（补水后）','Mixed TN before allocation, after supplemental water')
+ fields={
+  'field_water_l_d':('soil_water_mm*p_area',t('实际进入LEACH FIELD的水量','Actual leach-field water'),'L/d','water'),
+  'field_n_g_d':('soil_org_in+soil_nh_in+soil_no_in',t('实际进入LEACH FIELD的总氮质量','Actual leach-field N mass'),'g N','nitrogen'),
+  'field_has_flow':('1 if field_water_l_d>0 else 0',t('是否实际布水','Actual field application'),'1','water'),
+  'field_tn':('field_n_g_d*1000/max(field_water_l_d,1e-12)',t('实际LEACH FIELD布水TN','Actual leach-field TN'),'mg N/L','nitrogen'),
+ }
+ if 'leach_field_boundary' in nodes:raise ModelError('A custom leach-field boundary already exists')
+ d['nodes'].append(dict(id='leach_field_boundary',model='hydrus',title=t('LEACH FIELD实际水氮边界','Actual leach-field water/N boundary'),function='Cfield=1000·Napplied/Qapplied',description=t('读取分配后实际入土水量与三种氮形态；有布水时计算TN，无布水时浓度显示未定义。','Reads allocated soil water and three N forms. TN is defined only when actual applied water is positive.'),principle=t('第三格出水经无氮补水后可稀释；均匀混合水的比例分流改变质量和水量，不改变有水支路浓度。Q=0时field_has_flow=0，field_tn数值占位0不能解释为实测零浓度。','Supplemental N-free water can dilute effluent. Proportional diversion changes mass and water, not concentration of a flowing branch. At Q=0 the flow flag is zero: numeric TN=0 is an undefined-value placeholder, not a measured zero.'),outputs={k:dict(expr=e,label=z,unit=u,kind=c) for k,(e,z,u,c) in fields.items()}))
+ d['model_outputs']['hydrus']+=list(fields);d['model_outputs']['adm1'].append('septic_has_outflow')
+ for n in d['nodes']:
+  if n['model']=='adm1':
+   for key in ('principle','description'):
+    n[key]=n.get(key,'').replace('日脉冲混合→反应→交换近似','逐日反应与连续混合流出离散近似').replace('Daily pulse mixing/reaction/exchange approximation','Daily reaction and mixed-outflow discretization')
+ for model in d['models']:
+  if model['id']=='adm1':
+   model['assumptions']=[t('等有效水深、固定满池，混合流出后向欧拉离散；日反应分步近似仍需步长与驻留时间验证。','Equal effective liquid depths, fixed full tanks and implicit mixed outflow; split daily reactions still require time-step and residence-time validation.')]
+   model['principle']=nodes['hydrolysis1']['principle']
+   model['equations']+=['latex:M^{n+1}=\\frac{A}{1+Q\\Delta t/V}',r'latex:M_{out}=Q\Delta t\frac{M^{n+1}}{V}']
+ d['septic'].update(version=2,exchange_scheme=EXCHANGE_SCHEME,scope='Backward-Euler mixed outflow at dt=1 day with split daily reactions; no exact continuous-reaction or daily-mean claim')
+ return d
+
 STREAM_FIELDS = [(p+'_'+k, z+' '+label, unit) for p,z in [('bw','厕所黑水'),('gw','灰水')]
                  for k,label,unit in [('q_l_d','流量','L/d'),('tn_mg_l','TN','mg N/L'),('nh4_mg_l','NH₄-N','mg N/L'),('no3_mg_l','NO₃-N','mg N/L'),('cod_mg_l','COD','mg COD/L')]]
 TEMPERATURE_FIELDS=[(f'tank{i}_temperature_c',f'第{i}格液温','℃') for i in range(1,4)]
@@ -101,7 +149,7 @@ def configure(definition,settings,language='zh'):
  for n in d['nodes']:
   if n['model']=='adm1':n['description']=n.get('principle',n['description'])
  d['septic']=dict(version=1,entry='raw_blackwater',grey_entry=3,ratio=[2,1,3],ratio_basis='equal_effective_liquid_depth_design',language=language,scope='Daily pulse reactor approximation; explicit synthetic or measured inputs required; not calibrated ADM1')
- return d
+ return upgrade_exchange(d,language)
 
 def register(app,get_session,persist,bootstrap,language='zh'):
  from .engine import Session,ModelError
@@ -119,7 +167,20 @@ def register(app,get_session,persist,bootstrap,language='zh'):
  @app.get('/api/septic')
  def info():
   s=get_session()
-  with s.lock:return dict(enabled=bool(s.model.definition.get('septic')),revision=s.revision,required_settings=REQUIRED,fields=[(k,z if language=='zh' else k,u) for k,z,u in STREAM_FIELDS+TEMPERATURE_FIELDS],forcing=s.forcing,definition=s.model.definition)
+  with s.lock:return dict(enabled=bool(s.model.definition.get('septic')),exchange_scheme=s.model.definition.get('septic',{}).get('exchange_scheme','legacy_pulse'),revision=s.revision,required_settings=REQUIRED,fields=[(k,z if language=='zh' else k,u) for k,z,u in STREAM_FIELDS+TEMPERATURE_FIELDS],forcing=s.forcing,definition=s.model.definition)
+ @app.post('/api/septic/upgrade')
+ def upgrade(body:dict):
+  s=get_session()
+  with s.lock:
+   if s.revision!=body.get('revision'):raise ModelError('Revision changed')
+   revision=s.revision;d=upgrade_exchange(s.model.definition,language);rows=copy.deepcopy(s.forcing);completed=s.completed;baseline=copy.deepcopy(s.history);name=s.dataset_name
+  test=Session(d,rows,start_worker=False);test.revision=revision+1;test.dataset_name=name
+  while test.completed<completed:
+   if not test._step():raise ModelError(str(test.error))
+  with s.lock:
+   if s.revision!=revision or s.completed!=completed or s.forcing!=rows:raise ModelError('Case changed during migration; pause and retry')
+   s.restore_trajectory(test.export_case());s.baseline=baseline
+  persist(archive=True);return bootstrap()
  def candidate(body):
   s=get_session()
   with s.lock:

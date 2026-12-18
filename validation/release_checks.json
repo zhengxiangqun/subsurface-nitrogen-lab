@@ -58,7 +58,7 @@
     "frontend/src/MathFormula.tsx": "c77c4e84bb55477e8221d4f987d98f35bf7c4a187cfccabf828bf48281a03882",
     "frontend/src/PlantCalendar.tsx": "ee7c6e5c94acfdbe971a3378df57ff683bc7da05d8ee18e6dac6ef7d9f18adff",
     "frontend/src/ResultsExport.tsx": "cf93ad998370fe5e8549ba991fb5d892e4c63ff3dc5e669942b9d83d39697257",
-    "frontend/src/Scene.tsx": "866a832a47b98e9d61bc176cf8afb7c8286cf1de2767146a86374666ac1c944d",
+    "frontend/src/Scene.tsx": "80c82c8431c825b79f7515c4b8baf7cd139c3b5f8beaa8e17aca086df61130d2",
     "frontend/src/SpatialView.tsx": "adb18a951a76499e033251317f99dc6b91bec005f933dd7c8288a85991a70db8",
     "frontend/src/case-inputs.css": "65df01f46531fb180646f64d40b902144529c8be1756fac4013ee2814d1e44d2",
     "frontend/src/dagre.d.ts": "7a7d26284e823125cf5dedf1137f8db8e576e564a6fd2c9631bee2d140980f26",
@@ -74,7 +74,7 @@
     "frontend/src/spatial_math.ts": "c3dbb51ee9174ee6d3d6ebe89a9deb8d8a4380f98f0d984acfdecb939174e970",
     "frontend/src/spatial_wiring.ts": "3417f4d6d74100cdcb1e7455bdf3dea6658f12e9262b25ecc45d3b3d15e5f5e8",
     "frontend/src/style.css": "5e1470e3d646102bb7cd9eac8ce0cb27a523e37211ad612f9f43038042a62abd",
-    "frontend/src/types.ts": "f2b80c2d8533bdc5f1a57282639cabd9c9c8cd4b5350443a65ec649144d7e654",
+    "frontend/src/types.ts": "4ed584c868343a4d2860ab0382ab8156ea9226dabe308520139e14a300a765a0",
     "frontend/src/wiring.ts": "3e41324a47d5c3139f94fa8804cb7aea0f8992ca53678de00ecbf284960a914b",
     "frontend/tests/driver-entry.test.mjs": "2753bd99916501f19b3ce8a5e5bc7edb51800ab81e60888d7b56e17e2be71bc2",
     "frontend/tests/driver-usage.test.mjs": "11f23ac8df83b7ff707d6736ba95deb3dd4c80e569b0586aa82bb31d6feceb87",
@@ -138,11 +138,14 @@
     "validation/validate_feedback.py": "252bdce6c5a7972b67bb7d133908e3da5775c2917f124088e60239329872ce70",
     "frontend/src/pretreatment_status.ts": "4fd17d3385e5764877b9ff863293e7a30c36cfba408b6202eeb0fc22f91e28ab",
     "frontend/tests/pretreatment-status.test.mjs": "c684666561433e4bf3e42f10d5ed95fdc8ea31c152b7c845e00a22251e336a0c",
-    "backend/septic.py": "343cd63959accd2001bc567352296bb979f93915f0d7a1bb04c2ed060cfb7c1a",
-    "docs/septic-three-chamber.md": "1ff82ce0c7c539d19fc74477df61301d04343a968b87cf5cc9c3c19b0f4a70fd",
-    "frontend/src/SepticView.tsx": "99f6a90c29b3fd8dea37d51ee9ae5edb6f28b49762077f958f14f6b659620cea",
-    "scripts/validate_septic.py": "08276596edb3ee45f75de921afc9d4c722fa31fcfaf2a5cc138084fc70cc7fdd",
-    "tests/test_septic.py": "e3946980602d055751e97318f17e649dd1922f058d9cabc9ebe3901036ecdd59"
+    "backend/septic.py": "1d3da0a00db24403aa0e9e3248d4547dcc8c8bb36631ddf6dc33ecb992aa9374",
+    "docs/septic-three-chamber.md": "83bf3acb8aed744e7c7e54abe083121e309d74e8ede0d30f32f1c753e8090bff",
+    "frontend/src/SepticView.tsx": "a4988e73ab7e9ce1b5774b1371bf093977f54d6cb84e91dd77e28d1a26bd471b",
+    "scripts/validate_septic.py": "eccb546f36a787bd5e097bc824a7c24f3a5acff4c985e5ade6c685a1d0cb32ca",
+    "tests/test_septic.py": "b12407d34e465d74d4bc198325ea18e078b8b4257105676b03c4c0da399d886b",
+    "frontend/src/TNBoundary.tsx": "6217b0eac17b9beb8a634ccdf032c99b621ffeb12b93c51cc4ce96d74d0c97d5",
+    "frontend/src/tn_boundary.ts": "33f76b88cde292bce1033b8c8762ac101d058d1ee59a090924fadc38f43e9719",
+    "frontend/tests/tn-boundary.test.mjs": "25b3b7b9c98719fcd979f04e29f5ad4c741f8ec0a73560195059d385ab886c63"
   },
   "notation_checks": "notation_checks.json",
   "full_surface_checks": "full_surface_checks.json",
@@ -180,5 +183,21 @@
       "water_max": 3.697562256377296e-10
     },
     "scope": "Software and physical ledger checks only; no field calibration"
+  },
+  "tn_boundary_release": {
+    "date": "2026-12-18",
+    "scheme": "implicit_mixed_outflow_v2",
+    "tests": {
+      "chinese_backend": 300,
+      "english_backend": 327,
+      "chinese_frontend": 46,
+      "english_frontend": 48
+    },
+    "annual_pairs": 8,
+    "days_each": 365,
+    "richards_feedback_days": 365,
+    "latest_summary": "septic/20261218T100502Z/summary.json",
+    "original_thresholds_unchanged": true,
+    "scope": "Backward-Euler mixed-outflow balance; split daily reactions, not exact continuous daily mean"
   }
 }

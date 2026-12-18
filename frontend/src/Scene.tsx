@@ -1,3 +1,4 @@
+import TNBoundary from './TNBoundary';
 import {pretreatmentStatus} from './pretreatment_status';
 import type { Definition, Graph, Snapshot } from './types';
 import type { KeyboardEvent } from 'react';
@@ -23,36 +24,44 @@ function SmallCurve({
   graph,
   variable,
   label,
+  flowVariable,
+  committedOnly=false,
 }: {
   snapshot: Snapshot;
   graph: Graph;
   variable: string;
   label: string;
+  flowVariable?:string;
+  committedOnly?:boolean;
 }) {
   const trace = s.trace[graph.producers[variable]],
-    rows = s.history.map((r) => ({ day: r.day, v: r[variable] }));
-  if (trace && trace.day > (rows.at(-1)?.day || 0))
+    rows = s.history.map((r) => ({ day: r.day, v: flowVariable&&!(r[flowVariable]>0)?NaN:r[variable] }));
+  if (!committedOnly && trace && trace.day > (rows.at(-1)?.day || 0))
     rows.push({ day: trace.day, v: trace.outputs[variable] });
-  const values = rows.filter((r) => Number.isFinite(r.v)),
-    low = Math.min(0, ...values.map((r) => r.v)),
-    high = Math.max(low + 1e-9, ...values.map((r) => r.v)),
+  const values = rows, finiteValues=rows.filter(r=>Number.isFinite(r.v)),
+    low = Math.min(0, ...finiteValues.map((r) => r.v)),
+    high = Math.max(low + 1e-9, ...finiteValues.map((r) => r.v)),
     color = colors[graph.variables[variable].kind || 'nitrogen'];
+  const latest=committedOnly?s.history.at(-1):null;
+  const noFlow=!!(flowVariable&&latest&&!(latest[flowVariable]>0));
+  const displayValue=committedOnly?latest?.[variable]:trace?.outputs[variable];
+  const displayDay=committedOnly?latest?.day:trace?.day;
   return (
     <div className="scene-curve">
       <h3>{label}</h3>
       <p>
-        {number(trace?.outputs[variable])}{' '}
+        {noFlow?'No application':number(displayValue)}{' '}
         <small>
-          {graph.variables[variable].unit} ·  No. {trace?.day ?? '—'} day 
+          {graph.variables[variable].unit} · Day {displayDay ?? '—'}{!committedOnly&&trace&&trace.day>(s.history.at(-1)?.day||0)?' · provisional':''}
         </small>
       </p>
-      <svg viewBox="0 0 300 95" role="img" aria-label={`${label} Computation curves synchronized with the design kernel `}>
+      <svg viewBox="0 0 300 95" role="img" aria-label={`${label} computed curve synchronized with the circuit`}>
         <path d="M26 10V70H286" stroke="#507080" fill="none" />
         <path
           d={values
             .map(
               (r, i) =>
-                `${i ? 'L' : 'M'}${26 + ((r.day - 1) / Math.max(1, s.total - 1)) * 260} ${70 - ((r.v - low) / (high - low)) * 53}`,
+                !Number.isFinite(r.v)?'':`${i&&Number.isFinite(values[i-1]?.v) ? 'L' : 'M'}${26 + ((r.day - 1) / Math.max(1, s.total - 1)) * 260} ${70 - ((r.v - low) / (high - low)) * 53}`,
             )
             .join(' ')}
           fill="none"
@@ -60,10 +69,10 @@ function SmallCurve({
           strokeWidth="2.4"
         />
         <text x="26" y="88" fill="#a9c5d4" fontSize="10">
-           No. 1 day 
+          Day 1
         </text>
         <text x="286" y="88" textAnchor="end" fill="#a9c5d4" fontSize="10">
-           No. {s.total} day 
+          Day {s.total}
         </text>
       </svg>
     </div>
@@ -161,6 +170,7 @@ export default function Scene({
           </strong>
         </div>
       </div>
+      <TNBoundary definition={d} snapshot={s} language="en"/>
       {pretreatment.bypassed&&<p role="status" style={{padding:"12px 22px",background:"#28434c"}}>All influent bypasses the three tanks; their zero TN is a real zero inventory. The scene does not apply an additional pretreatment.</p>}<div className="scene-svg-scroll">
         <svg
           className="garden-scene"
@@ -493,15 +503,16 @@ export default function Scene({
       </div>
       <PlantObservation definition={d} snapshot={s} language="en" onCalendar={onPlants} onProcess={onProcess}/>
       <div className="scene-curves">
+        {d.septic&&g.producers.field_tn&&<div onClick={()=>onProcess('leach_field_boundary')}><SmallCurve snapshot={s} graph={g} variable="field_tn" label="Actual LEACH FIELD TN" committedOnly flowVariable="field_has_flow"/></div>}
         {[
-          ['effluent_tn', 'adm1', pretreatment.bypassed?'Bypass influent · Distribution TN':'Anaerobic pretreatment · Distribution TN'],
+          ...(d.septic&&g.producers.field_tn?[]:[['effluent_tn','adm1',pretreatment.bypassed?'Bypass influent · Distribution TN':'Mixed TN before allocation']]),
           ['bottom_drain', 'hydrus', ' Water transport  ·  Current day’s drainage '],
           ['gas_day', 'dndc', d.septic?'System gas losses including pretreatment':' Soil transformation · Gaseous Losses '],
           ['crop_uptake', 'dssat', ' Crop module  ·  Current day’s nitrogen uptake '],
           ...(managed?[['plant_n_new','dssat','Standing plant N'],['harvest_export_n','dssat','Harvested N export'],['harvest_residue_n','dssat','Returned harvest residue N']]:[]),
         ].map(([variable, id, label]) => (
-          <div key={variable} onClick={() => onModel(id)}>
-            <SmallCurve snapshot={s} graph={g} variable={variable} label={label} />
+          <div key={variable} onClick={() => variable==='field_tn'?onProcess('leach_field_boundary'):onModel(id)}>
+            <SmallCurve snapshot={s} graph={g} variable={variable} committedOnly={variable==='field_tn'} flowVariable={variable==='field_tn'?'field_has_flow':undefined} label={label} />
           </div>
         ))}
       </div>
