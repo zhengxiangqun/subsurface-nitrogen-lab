@@ -1,11 +1,11 @@
 import type {Field} from './types';
-export const requiredDriver=(key:string)=>key==='q_l_d'||key==='tn_mg_l';
+export const requiredDriver=(key:string,field?:Field)=>field?.required??(!field?.derived&&(key==='q_l_d'||key==='tn_mg_l'));
 export function resizeDriverRows(rows:Record<string,string>[],count:number){
   return Array.from({length:count},(_,i)=>({...rows[i]}));
 }
 export function driverTableCSV(fields:Field[],rows:Record<string,string>[],start:number,defaults:Set<string>){
   if(!Number.isInteger(start)||start<1||!rows.length||start+rows.length-1>3660)throw Error('Day indices must be consecutive within 1–3660 / 日序须在1–3660内连续');
-  const columns=fields.filter(f=>f.key==='day'||requiredDriver(f.key)||!defaults.has(f.key));
+  const columns=fields.filter(f=>!f.derived&&(f.key==='day'||requiredDriver(f.key,f)||!defaults.has(f.key)));
   const quote=(v:string|number)=>'"'+String(v).replaceAll('"','""')+'"';
   const data=rows.map((row,i)=>columns.map(f=>{
     if(f.key==='day')return start+i;

@@ -80,7 +80,7 @@ export default function Scene({
   onDesign,
   onPlants,
 }: Props) {
-  const p = (key: string) => d.parameters['p_' + key].value;
+  const p = (key: string) => d.septic && /^v[123]$/.test(key) ? d.parameters.p_septic_volume.value * [2,1,3][Number(key[1])-1]/6 : d.parameters['p_' + key].value;
   const val = (key: string) => s.trace[g.producers[key]]?.outputs[key];
   const driver = s.values.day ? s.values : s.driver;
   const q = d.water_management ? (val('soil_water_mm') ?? 0)*p('area') : (driver.q_l_d || 0) + (driver.extra_water_l_d || 0),
@@ -115,8 +115,9 @@ export default function Scene({
     },
   });
   const pretreatment=pretreatmentStatus(s.state,val('black_q'),val('black_n'),driver.q_l_d);
+  if(d.septic)pretreatment.bypassed=false;
   const tank = (i: number) => {
-    const n = s.state[`st_tank${i}_org`] + s.state[`st_tank${i}_nh`];
+    const n = s.state[`st_tank${i}_org`] + s.state[`st_tank${i}_nh`] + (s.state[`st_tank${i}_no`]||0);
     return (n / p('v' + i)) * 1000;
   };
   return (
@@ -224,10 +225,10 @@ export default function Scene({
             <rect x="170" y="178" width="455" height="150" fill="transparent" pointerEvents="all" />
             <path d="M169 234H210V326H238" className="scene-pipe" stroke="#486975" />
             <path d="M169 234H210V326H238" className={pretreatment.inflow===0?'':'scene-flow'} stroke={colors.carbon} style={{opacity:pretreatment.inflow===0?0:1}} />
-            <path d="M170 204H566V310H624" className="scene-pipe" stroke="#607e8a" />
-            <path d="M170 204H566V310H624" className="scene-flow" stroke={colors.water} />
+            <path d={d.septic?"M170 204H475V335":"M170 204H566V310H624"} className="scene-pipe" stroke="#607e8a" />
+            <path d={d.septic?"M170 204H475V335":"M170 204H566V310H624"} className="scene-flow" stroke={colors.water} />
             <text x="316" y="189" className="scene-dark-small">
-               Greywater bypass  · {number((driver.q_l_d || 0) * (1 - p('black_q_share')))} L/d
+               {d.septic?'Greywater → chamber 3':'Greywater bypass'} · {number(d.septic?driver.gw_q_l_d:(driver.q_l_d || 0) * (1 - p('black_q_share')))} L/d
             </text>
             <text x="183" y="297" className="scene-light-small">
                Blackwater 
@@ -254,23 +255,24 @@ export default function Scene({
               strokeWidth="3"
             />
             {[1, 2, 3].map((i) => {
-              const x = 240 + (i - 1) * 110;
+              const x = d.septic ? [240,350,405][i-1] : 240 + (i - 1) * 110;
+              const w=d.septic?[105,50,160][i-1]:105;
               return (
                 <g key={i} {...click('exchange' + i)} aria-label={` View No. ${i} Compartment liquid-phase exchange function `}>
-                  <rect x={x} y="302" width="105" height="156" rx="5" fill="#e5e9d8" />
-                  <rect x={x + 2} y="335" width="101" height="121" fill="#6ea69e" />
-                  <rect x={x + 2} y="426" width="101" height="30" fill="#6e5b43" opacity=".7" />
-                  <text x={x + 52} y="322" textAnchor="middle" className="scene-dark-small">
+                  <rect x={x} y="302" width={w} height="156" rx="5" fill="#e5e9d8" />
+                  <rect x={x + 2} y="335" width={w-4} height="121" fill="#6ea69e" />
+                  <rect x={x + 2} y="426" width={w-4} height="30" fill="#6e5b43" opacity=".7" />
+                  <text x={x + w/2} y="322" textLength={d.septic&&i===2?46:undefined} lengthAdjust="spacingAndGlyphs" textAnchor="middle" className="scene-dark-small">
                      No. {i} Compartment  · {number(p('v' + i))} L
                   </text>
-                  <text x={x + 52} y="370" textAnchor="middle" className="scene-tank-value">
+                  <text x={x + w/2} y="370" textLength={d.septic&&i===2?46:undefined} lengthAdjust="spacingAndGlyphs" textAnchor="middle" className="scene-tank-value">
                     TN {number(tank(i))}
                   </text>
-                  <text x={x + 52} y="388" textAnchor="middle" className="scene-tank-small">
+                  <text x={x + w/2} y="388" textLength={d.septic&&i===2?46:undefined} lengthAdjust="spacingAndGlyphs" textAnchor="middle" className="scene-tank-small">
                     mg N/L ·  End-of-day inventory 
                   </text>
                   <path
-                    d={`M${x + 81} 325H${x + 110}V344`}
+                    d={`M${x + w-24} 325H${x + w+5}V344`}
                     stroke="#567f7c"
                     strokeWidth="5"
                     fill="none"
@@ -279,7 +281,7 @@ export default function Scene({
                     <circle
                       key={j}
                       className="reaction-bubble"
-                      cx={x + 25 + j * 24}
+                      cx={x + w*(j+1)/4}
                       cy={410 - j * 13}
                       r={3 + j}
                       fill="#d8f0de"
@@ -290,7 +292,7 @@ export default function Scene({
               );
             })}
             <text x="404" y="505" textAnchor="middle" className="scene-light-label">
-               {pretreatment.bypassed?'Three tanks bypassed (no inflow)':'Three-chamber anaerobic pretreatment'}
+               {d.septic?'2:1:3 · facultative / oxygen-free / oxygen-free':pretreatment.bypassed?'Three tanks bypassed (no inflow)':'Three-chamber anaerobic pretreatment'}
             </text>
             <text x="404" y="527" textAnchor="middle" className="scene-light-small">
                Hydrolysis  {number(val('hydrolyzed_1'))} / {number(val('hydrolyzed_2'))} /{' '}
@@ -299,10 +301,11 @@ export default function Scene({
             <text x="404" y="547" textAnchor="middle" className="scene-light-small">
                Sludge nitrogen stock  {number(s.state.st_sludge)} g N
             </text>
+            {d.septic&&<text x="404" y="568" textAnchor="middle" className="scene-light-small">Pretreatment gaseous N {number(val('pretreatment_gas'))} g N/d</text>}
           </g>
           <g {...click('effluent')} aria-label=" View post-pond mixing function ">
             <path d="M574 350H625V310H1194" className="scene-pipe" stroke="#315963" />
-            <path d="M574 350H625V310" className={pretreatment.inflow===0?'':'scene-flow'} style={{opacity:pretreatment.inflow===0?0:1}} stroke={colors.water} /><path d="M625 310H1194" className="scene-flow" stroke={colors.water} />
+            <path d="M574 350H625V310" className={(d.septic?driver.q_l_d:pretreatment.inflow)===0?'':'scene-flow'} style={{opacity:(d.septic?driver.q_l_d:pretreatment.inflow)===0?0:1}} stroke={colors.water} /><path d="M625 310H1194" className="scene-flow" stroke={colors.water} />
             <text x="616" y="195" textAnchor="middle" className="scene-dark-small">
                No nitrogen replenishment  {number(driver.extra_water_l_d)} L/d
             </text>
@@ -452,7 +455,7 @@ export default function Scene({
               N₂ / N₂O / NH₃
             </text>
             <text x="1160" y="193" textAnchor="middle" className="scene-dark-small">
-               Gaseous Loss  {number(val('gas_day'))} g N/d
+               Gaseous Loss  {number(d.septic?(val('gas_day')??0)-(val('pretreatment_gas')??0):val('gas_day'))} g N/d
             </text>
           </g>
           <g {...click('nitrogen_transport')} aria-label=" View deep leaching function ">
@@ -493,7 +496,7 @@ export default function Scene({
         {[
           ['effluent_tn', 'adm1', pretreatment.bypassed?'Bypass influent · Distribution TN':'Anaerobic pretreatment · Distribution TN'],
           ['bottom_drain', 'hydrus', ' Water transport  ·  Current day’s drainage '],
-          ['gas_day', 'dndc', ' Soil transformation  ·  Gaseous Losses '],
+          ['gas_day', 'dndc', d.septic?'System gas losses including pretreatment':' Soil transformation · Gaseous Losses '],
           ['crop_uptake', 'dssat', ' Crop module  ·  Current day’s nitrogen uptake '],
           ...(managed?[['plant_n_new','dssat','Standing plant N'],['harvest_export_n','dssat','Harvested N export'],['harvest_residue_n','dssat','Returned harvest residue N']]:[]),
         ].map(([variable, id, label]) => (

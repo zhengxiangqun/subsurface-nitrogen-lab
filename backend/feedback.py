@@ -20,6 +20,7 @@ class FeedbackPlume(Plume):
   d=configure(definition,language=definition['plant_management'].get('language','zh'))
   if any(v['value'] for k,v in d['states'].items() if k in ('st_soil_org','st_soil_nh','st_soil_no','st_plant_n')):raise ValueError('Feedback currently requires zero initial soil and plant N; specify background through a validated initialization first')
   self.model=CompiledModel(d);self.crop_state={k:v['value'] for k,v in d['states'].items()};self.crop_state['st_growth_factor']=1.
+  self.upstream_gas=0.
   self.raw_input=self.diverted=self.diverted_water=self.raw_water=0.
   self.initial_upstream=sum(v for k,v in self.crop_state.items() if k=='st_sludge' or (k.startswith('st_tank') and not k.endswith('_cod')))
 
@@ -77,12 +78,13 @@ class FeedbackPlume(Plume):
   self.crop_state['st_growth_factor']=factor
   for state in d['states']:
    if state.startswith('st_tank') or state=='st_sludge':self.crop_state[state]=get(d['commits'][state])
+  self.upstream_gas+=get('pretreatment_gas')*scale if d.get('septic') else 0.
   self.raw_input+=get('feed_n')*scale;self.diverted+=get('diverted_n')*scale;self.diverted_water+=get('diverted_water_l_d')*scale/1000
   self.raw_water+=(row['q_l_d']+row['extra_water_l_d'])*scale/1000+row['rain_mm']*c.width/1000
   water_residual=self.water.initial+self.raw_water-self.diverted_water-self.water.et-self.water.drain-float(self.water.theta.sum()*self.dx*self.dz)
   if abs(water_residual)>2e-7:raise ValueError('Feedback whole-system water balance failed')
   upstream=sum(v for k,v in self.crop_state.items() if k=='st_sludge' or (k.startswith('st_tank') and not k.endswith('_cod')))*scale
-  residual=self.initial_upstream*scale+self.raw_input+self.plant_seed-upstream-float(self.mass.sum())-self.plant_n-self.gas-self.leach-self.harvest_export-self.diverted
+  residual=self.initial_upstream*scale+self.raw_input+self.plant_seed-upstream-float(self.mass.sum())-self.plant_n-self.gas-self.leach-self.harvest_export-self.diverted-self.upstream_gas
   if abs(residual)>1e-6:raise ValueError('Feedback whole-system nitrogen balance failed')
   result.update(feedback_root=depth,feedback_canopy=ctx['canopy_growing'],feedback_irrigation=ctx['irrigation_need_mm'],actual_trans_mm=actual_trans,feedback_water_factor=water_factor,feedback_growth_factor=factor,biomass=self.crop_state['st_biomass']/area,canopy=ctx['canopy_growing'],root=depth,applied_water_mm=ctx['soil_water_mm'],irrigation_need_mm=ctx['irrigation_need_mm'],root_storage_mm=ctx['root_storage_mm'],diverted_n=get('diverted_n')*scale,system_water_residual=water_residual,system_residual=residual)
   self.trace=result;self.drivers.update(actual_trans_mm=actual_trans,feedback_water_factor=water_factor)
@@ -92,6 +94,6 @@ class FeedbackPlume(Plume):
   s=super().snapshot()
   scale=self.config.width/self.model.definition['parameters']['p_area']['value']
   upstream=sum(v for k,v in self.crop_state.items() if k=='st_sludge' or (k.startswith('st_tank') and not k.endswith('_cod')))*scale
-  s['feedback']=dict(crop_state=self.crop_state.copy(),raw_input=self.raw_input,upstream_stock=upstream,diverted_n=self.diverted,diverted_water_m3=self.diverted_water,whole_system_residual=self.history[-1]['system_residual'] if self.history else 0.)
+  s['feedback']=dict(crop_state=self.crop_state.copy(),raw_input=self.raw_input,upstream_stock=upstream,upstream_gas=self.upstream_gas,diverted_n=self.diverted,diverted_water_m3=self.diverted_water,whole_system_residual=self.history[-1]['system_residual'] if self.history else 0.)
   s['scope']='Daily explicit bidirectional 2-D water/N–plant–irrigation feedback; independent of scalar reference; no same-day nonlinear plant iteration'
   return s

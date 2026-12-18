@@ -41,4 +41,4 @@ def register(app,get_session,language='zh'):
     def field_dictionary():
         s=get_session()
         with s.lock:
-            return dict(fields=[{**f,'required':f['key'] in ('q_l_d','tn_mg_l'),'consumers':[s.model.nodes[n]['title'] for n in s.model.order if f['key'] in s.model.dependencies[n]]} for f in s.model.fields],scope='Daily numeric drivers; planting schedules and soil parameters are edited in their own model panels.')
+            return dict(fields=[{**f,'required':f.get('required',f['key'] in ('q_l_d','tn_mg_l')),'consumers':[s.model.nodes[n]['title'] for n in s.model.order if f['key'] in s.model.dependencies[n]]} for f in s.model.fields],scope='Daily numeric drivers; planting schedules and soil parameters are edited in their own model panels.')

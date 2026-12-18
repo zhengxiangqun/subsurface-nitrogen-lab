@@ -1,0 +1,199 @@
+{
+  "scope": "Synthetic software/physical-ledger validation, not field calibration or continuous reactor validation",
+  "settings": {
+    "total_volume_l": 1200.0,
+    "settle_fraction": 0.02,
+    "q10": 2.0,
+    "nitr_rate": 0.05,
+    "aerobic_cod_rate": 0.05,
+    "oxygen_per_n": 4.57,
+    "cod_per_n": 2.86,
+    "hydrolysis1": 0.05,
+    "cod_decay1": 0.05,
+    "denit1": 0.05,
+    "hydrolysis2": 0.05,
+    "cod_decay2": 0.05,
+    "denit2": 0.05,
+    "hydrolysis3": 0.05,
+    "cod_decay3": 0.05,
+    "denit3": 0.05
+  },
+  "cases": [
+    {
+      "scenario": "seasonal",
+      "days": 365,
+      "input_n": 5110.0,
+      "pretreatment_gas": 105.7900464499017,
+      "crop_uptake": 2329.565802765946,
+      "harvest": 1330.3112816112975,
+      "gas": 1184.9169427170275,
+      "leach": 1084.8355184052837,
+      "tank_tn_end": [
+        84.3349676799633,
+        72.17934993532023,
+        33.42695203916407
+      ],
+      "max_n_residual": 2.7000623958883807e-13,
+      "max_cod_residual": 7.815970093361102e-14,
+      "passed": true
+    },
+    {
+      "scenario": "cold5",
+      "days": 365,
+      "input_n": 5110.0,
+      "pretreatment_gas": 39.65281295495427,
+      "crop_uptake": 0.0,
+      "harvest": 0.0,
+      "gas": 924.6113003749834,
+      "leach": 2247.611962817531,
+      "tank_tn_end": [
+        84.57357464915236,
+        72.4314154445956,
+        33.56068674227769
+      ],
+      "max_n_residual": 3.810285420513537e-13,
+      "max_cod_residual": 7.105427357601002e-14,
+      "passed": true
+    },
+    {
+      "scenario": "warm30",
+      "days": 365,
+      "input_n": 5110.0,
+      "pretreatment_gas": 187.44387754637137,
+      "crop_uptake": 1364.7664277093947,
+      "harvest": 764.3195190134118,
+      "gas": 2289.1655205249895,
+      "leach": 1260.3834699139397,
+      "tank_tn_end": [
+        83.60517250708192,
+        71.4788310110175,
+        33.06679661552928
+      ],
+      "max_n_residual": 2.353672812205332e-13,
+      "max_cod_residual": 7.105427357601002e-14,
+      "passed": true
+    },
+    {
+      "scenario": "grey_only",
+      "days": 365,
+      "input_n": 1460.0,
+      "pretreatment_gas": 32.558843703124296,
+      "crop_uptake": 808.2636074607217,
+      "harvest": 462.1841381685565,
+      "gas": 310.7708411158976,
+      "leach": 235.2779556883062,
+      "tank_tn_end": [
+        0.0,
+        0.0,
+        15.939121398296454
+      ],
+      "max_n_residual": 1.27675647831893e-13,
+      "max_cod_residual": 2.1316282072803006e-14,
+      "passed": true
+    },
+    {
+      "scenario": "black_only",
+      "days": 365,
+      "input_n": 3650.0,
+      "pretreatment_gas": 103.89906571327913,
+      "crop_uptake": 1952.712162909414,
+      "harvest": 1114.6513537231644,
+      "gas": 807.9617482517615,
+      "leach": 461.6959685614703,
+      "tank_tn_end": [
+        84.3349676799633,
+        72.17934993532023,
+        82.2524766006293
+      ],
+      "max_n_residual": 3.1066815786573443e-13,
+      "max_cod_residual": 9.237055564881302e-14,
+      "passed": true
+    },
+    {
+      "scenario": "zero_cod",
+      "days": 365,
+      "input_n": 5110.0,
+      "pretreatment_gas": 0.0,
+      "crop_uptake": 2641.6401812146855,
+      "harvest": 1505.443505281813,
+      "gas": 293.2496113980926,
+      "leach": 1618.255530274955,
+      "tank_tn_end": [
+        85.01148358969712,
+        73.1466999970836,
+        33.99308990828479
+      ],
+      "max_n_residual": 4.1888714719107156e-13,
+      "max_cod_residual": 0.0,
+      "passed": true
+    },
+    {
+      "scenario": "zero_oxygen",
+      "days": 365,
+      "input_n": 5110.0,
+      "pretreatment_gas": 88.64849096124289,
+      "crop_uptake": 2341.049607621577,
+      "harvest": 1336.8483589731254,
+      "gas": 1171.736776256178,
+      "leach": 1085.139448191054,
+      "tank_tn_end": [
+        84.3956565464032,
+        72.32970446879388,
+        33.50675897356292
+      ],
+      "max_n_residual": 3.4727776210274897e-13,
+      "max_cod_residual": 8.526512829121202e-14,
+      "passed": true
+    },
+    {
+      "scenario": "grey_pulses",
+      "days": 365,
+      "input_n": 5106.0,
+      "pretreatment_gas": 99.78825508901026,
+      "crop_uptake": 2318.9888370807084,
+      "harvest": 1324.1676987478832,
+      "gas": 1165.942277290666,
+      "leach": 1115.6377529653566,
+      "tank_tn_end": [
+        84.3349676799633,
+        72.17934993532023,
+        21.15854106713974
+      ],
+      "max_n_residual": 2.708944180085382e-13,
+      "max_cod_residual": 1.1368683772161603e-13,
+      "passed": true
+    }
+  ],
+  "feedback": {
+    "days": 365,
+    "whole_n_max": 3.623767952376511e-12,
+    "water_max": 3.697562256377296e-10
+  },
+  "source_sha256": {
+    "backend/app.py": "83bbcd178c959705e0218db84dd92b7ff8c3c413777c7d95eef3b282e701a82d",
+    "backend/case_formats.py": "d260c30f8ac50a19bb4366486d6baea268e95fdb9bb18885969af08548c0c46a",
+    "backend/comparison.py": "90d22878d37e0beb782f794756a2b72c668cc403f5776eea51e024215fca8655",
+    "backend/coupled.py": "5747602085eb57248a249044c87d98b4bdba323db15ad9ea11e99faf6501981d",
+    "backend/data_io.py": "21cc9dd4aae2a7740c9f6e3ea1638d3469e8ffb8d8036935dac3725582b89cc3",
+    "backend/data_templates.py": "abcd07c74d9071efc4cd440de85d41ae7052da0fa430f433bbacaa96e3212e63",
+    "backend/default_model.py": "2eb602b3a682674a40749d800789313aefee73d67e9262714746076051cda3ba",
+    "backend/engine.py": "068eeb574a13892531bff5ce14e3a65e9865405016f00efc1e9f3cc6f306a43b",
+    "backend/expressions.py": "d0bc50b3317ebbf3ed8bdc7b5821e1fb72ac2494dc4930deeaa72242898faadc",
+    "backend/feedback.py": "669b15a80fe1a36e5d5c063c2ff5f37501749e88c1556253984e68eb8b278bb5",
+    "backend/isolation.py": "6402f0bf38d11f08a6987e291cf12bad838f37af3e7a5dcdfaf4099a88f1654c",
+    "backend/legacy_entry.py": "2aa2f88c8f4513a852a425cd70e9ec1a5d8b028490561f9f69ebcb03858429ef",
+    "backend/management.py": "1ab8d2afccb4f381c8c055e1ca2bd7e04d5c77dc52e2b7448dffc50be4cda5bc",
+    "backend/native_water.py": "e80c7697285de229dc650cccfa6fac6242cd344d308e2bf7a8ffa133e64ed4c1",
+    "backend/notation.py": "c4bc516a2942a7617a68afae98dbea08469c26e9606471177dcb75e1b87baea9",
+    "backend/plant_api.py": "bd2a6ca5c1f5509f3af63b42917d013f578f5d045d1b64bed95d380c41201332",
+    "backend/plant_management.py": "8f15f573d943772de26c5e427c6608ead1bb620de18a14dbf0e1f685a0507f2a",
+    "backend/plant_spatial.py": "e60a74e87b7bcc9ca929fa51092df593ec5618198d4249a6d79f03a34fe5f14a",
+    "backend/results_export.py": "f13675fa296bfd8312a332879910cf07bff8faa17e1aa92f0ab3000771ee4dec",
+    "backend/septic.py": "343cd63959accd2001bc567352296bb979f93915f0d7a1bb04c2ed060cfb7c1a",
+    "backend/spatial.py": "5b55ab3f2263dd407c5cbd880587aa309c17bbf9e0e048a403373674ae1b0224",
+    "backend/spatial_api.py": "bfb1b68c2b5c25cdde000016833172a8a0fa783d8ff11697ebb67237d304f3cb",
+    "backend/theory.py": "910c78426d8b17afa452125f23a1a30059ebe46d715a03e6095a7a5ded9337da",
+    "backend/water.py": "fca3d64c0f21139724eb5ceff90f9b79d70f8ca3a024efbf0a07fd97fff8e0dd",
+    "backend/__init__.py": "8b6a93182298bdd1bee2a8f737176b6153f9f7f422792e31b62af9ef58f5ed98"
+  }
+}

@@ -94,6 +94,9 @@ def map_records(records, mapping, start=1, fields=None):
             key = field['key']
             item = mapping.get(key, {})
             column = item.get('column')
+            if field.get('derived'):
+                record[key]=0. # derived by validate_forcing from explicit streams
+                continue
             if column:
                 value = row.get(column)
                 if type(value) not in (int, float) or not math.isfinite(value):

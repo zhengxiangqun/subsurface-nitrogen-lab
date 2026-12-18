@@ -69,11 +69,11 @@ def evaluate(session,body):
         balances={}
         if body['kind']=='model':
             if body['id']=='adm1':
-                before=sum(original.get(f'st_tank{i}_{k}',0) for i in range(1,4) for k in ('org','nh'))+original['st_sludge']
-                balances['local_n_residual_g']=before+values['feed_n']-values['tank_liquid_n']-values['sludge_new']-values.get('distribution_org',values.get('soil_org_in',0))-values.get('distribution_nh',values.get('soil_nh_in',0))-values.get('distribution_no',values.get('soil_no_in',0))
+                before=sum(original.get(f'st_tank{i}_{k}',0) for i in range(1,4) for k in ('org','nh','no'))+original['st_sludge']
+                balances['local_n_residual_g']=before+values['feed_n']-values['tank_liquid_n']-values['sludge_new']-values.get('distribution_org',values.get('soil_org_in',0))-values.get('distribution_nh',values.get('soil_nh_in',0))-values.get('distribution_no',values.get('soil_no_in',0))-values.get('pretreatment_gas',0)
             elif body['id']=='hydrus':balances['local_water_residual_mm']=values['water_residual']
             elif body['id']=='dndc':
-                balances['local_n_residual_g']=values['org_pool']+values['nh_pool']+values['no_pool']-values['org_after']-values['nh_available']-values['no_available']-values['gas_day']
+                balances['local_n_residual_g']=values['org_pool']+values['nh_pool']+values['no_pool']-values['org_after']-values['nh_available']-values['no_available']-values['gas_day']+values.get('pretreatment_gas',0)
             elif body['id']=='dssat':balances['uptake_split_residual_g']=values['crop_uptake']-values['uptake_nh']-values['uptake_no']
         if body['kind']=='model' and body['id']=='dssat' and session.model.definition.get('plant_management'):
             balances['plant_n_residual_g']=original['st_plant_n']+values['planting_n']+values['crop_uptake']-values['plant_n_new']-values['plant_litter_n']-values['plant_replaced_n']-values['harvest_export_n']-values['harvest_residue_n']

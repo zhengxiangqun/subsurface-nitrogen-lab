@@ -106,3 +106,7 @@ Use the header import button for online table entry, Excel/CSV templates and fil
 [Canonical and retired preview addresses](docs/service-entry.md).
 
 See [bidirectional spatial crop and irrigation feedback](docs/bidirectional-feedback.md) for the editable daily loop and synthetic before/after results.
+
+### Three-chamber septic and greywater routing
+
+Open `#septic` to configure explicit blackwater and greywater inputs, a 2:1:3 equal-depth liquid-volume design, a facultative first chamber and oxygen-free second/third chambers with greywater entering chamber 3. Required inputs are not imputed. [Methods, limitations and verification](docs/septic-three-chamber.md).

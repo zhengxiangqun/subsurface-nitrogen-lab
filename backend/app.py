@@ -328,6 +328,9 @@ register_plants(app,lambda:session,persist_current,bootstrap,'en')
 from .management import register as register_management
 register_management(app,lambda:session,persist_current,bootstrap,'en')
 
+from .septic import register as register_septic
+register_septic(app,lambda:session,persist_current,bootstrap,'en')
+
 FRONTEND = ROOT/'frontend/dist'
 if FRONTEND.exists():
     app.mount('/', StaticFiles(directory=FRONTEND, html=True),name='frontend')

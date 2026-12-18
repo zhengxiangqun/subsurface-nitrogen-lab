@@ -19,7 +19,10 @@ def configure(definition,settings=None,language='zh'):
   if key in ('speciation','mode','active_only','root_water') and int(value)!=value:raise ModelError('Setting must be an integer: '+key)
  if not d['parameters']['p_theta_wp']['value']<options['target_theta']<=d['parameters']['p_theta_s']['value']:raise ModelError('Irrigation target must exceed wilting point and not exceed saturation')
  if d.get('water_management'):
-  for key,value in options.items():d['parameters'][PARAMETERS[key]]['value']=value
+  if d.get('septic') and options['speciation']!=1:raise ModelError('Two-stream septic requires explicit measured nitrogen forms')
+  for key,value in options.items():
+   if d.get('septic') and key=='speciation':continue
+   d['parameters'][PARAMETERS[key]]['value']=value
   return d
  nodes={n['id']:n for n in d['nodes']}
  for key in ('source','effluent','soil_receive','water_balance','ledger'):
@@ -78,7 +81,7 @@ def configure(definition,settings=None,language='zh'):
  return d
 
 def settings_of(definition):
- return {k:definition['parameters'][v]['value'] for k,v in PARAMETERS.items()} if definition.get('water_management') else dict(DEFAULTS)
+ return {k:(1 if k=='speciation' and definition.get('septic') else definition['parameters'][v]['value']) for k,v in PARAMETERS.items()} if definition.get('water_management') else dict(DEFAULTS)
 
 def register(app,get_session,persist,bootstrap,language='zh'):
  from .engine import Session,ModelError
@@ -92,7 +95,7 @@ def register(app,get_session,persist,bootstrap,language='zh'):
    if body.get('revision')!=s.revision:raise ModelError('Revision changed; reload settings')
    definition=copy.deepcopy(s.model.definition);rows=copy.deepcopy(body.get('rows',s.forcing));rev=s.revision;name=s.dataset_name
   new=configure(definition,body.get('settings'),language)
-  if new['parameters']['p_input_speciation']['value']>0.5 and any('nh4_mg_l' not in row or 'no3_mg_l' not in row for row in rows):raise ModelError('Measured mode requires explicit NH4-N and NO3-N for every day; use the input table')
+  if settings_of(new)['speciation']>0.5 and any('nh4_mg_l' not in row or 'no3_mg_l' not in row for row in rows):raise ModelError('Measured mode requires explicit NH4-N and NO3-N for every day; use the input table')
   if type(body.get('recalculate',False)) is not bool:raise ModelError('recalculate must be boolean')
   test=Session(new,rows,start_worker=False);test.revision=rev+1;test.dataset_name=name
   if body.get('recalculate',False):

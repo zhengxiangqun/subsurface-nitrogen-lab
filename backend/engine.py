@@ -174,6 +174,9 @@ class CompiledModel:
 def validate_forcing(rows, start=1, fields=None):
     if not isinstance(rows, list) or not 1 <= len(rows) <= 3660:
         raise ModelError(' Data must be... 1 ~ 3660 Daily row records ')
+    if fields and any(f['key']=='bw_q_l_d' for f in fields):
+        from .septic import prepare_rows
+        rows=prepare_rows(rows)
     clean = []
     for index, row in enumerate(rows):
         record = {}
@@ -189,6 +192,9 @@ def validate_forcing(rows, start=1, fields=None):
         if record.get("nh4_mg_l",0)+record.get("no3_mg_l",0)>record["tn_mg_l"]+1e-10:
             raise ModelError("NH4-N + NO3-N must not exceed TN / 铵态氮与硝态氮之和不能超过总氮")
         clean.append(record)
+    if fields and any(f['key']=='bw_q_l_d' for f in fields):
+        from .septic import validate_rows
+        validate_rows(clean)
     return clean
 
 
@@ -196,7 +202,7 @@ class Session:
     def __init__(self, definition=None, forcing=None, start_worker=True):
         self.lock = threading.RLock()
         self.model = CompiledModel(definition or default_definition())
-        self.forcing = validate_forcing(forcing or demo_forcing(),fields=self.model.fields)
+        self.forcing = validate_forcing(demo_forcing() if forcing is None else forcing,fields=self.model.fields)
         self.dataset_name = ' Synthetic example-driven (not calibrated) ) '
         self.running = False
         self.closed = False
@@ -241,6 +247,14 @@ class Session:
         for key, v in new.items():
             if not finite(v) or v < -1e-8:
                 raise ModelError(f' State {key} Negative or invalid : {v};  Not submitted today ')
+        if self.model.definition.get('septic'):
+            raw=self.forcing[self.completed]
+            cod_before=sum(self.state[f'st_tank{i}_cod'] for i in range(1,4))
+            cod_input=sum(raw[p+'_q_l_d']*raw[p+'_cod_mg_l']/1000 for p in ('bw','gw'))
+            cod_after=sum(new[f'st_tank{i}_cod']+values[f'cod_gas_{i}'] for i in range(1,4))+values['distribution_cod']
+            if abs(cod_before+cod_input-cod_after)>1e-6:raise ModelError('Independent pretreatment COD balance failed')
+            for key in ('pretreatment_n_residual','pretreatment_cod_residual'):
+                if abs(values[key])>1e-6:raise ModelError('Pretreatment balance failed: '+key)
         old_stock = sum(self.state[s] for s in self.model.definition['mass_states'])
         stock = sum(new[s] for s in self.model.definition['mass_states'])
         raw = self.forcing[self.completed]
