@@ -1,3 +1,4 @@
+import {dailyObservation} from './observations';
 import TNBoundary from './TNBoundary';
 import {pretreatmentStatus} from './pretreatment_status';
 import type { Definition, Graph, Snapshot } from './types';
@@ -34,6 +35,7 @@ function SmallCurve({
   flowVariable?:string;
   committedOnly?:boolean;
 }) {
+  committedOnly=committedOnly||!!graph.variables[variable]?.aggregation;
   const trace = s.trace[graph.producers[variable]],
     rows = s.history.map((r) => ({ day: r.day, v: flowVariable&&!(r[flowVariable]>0)?NaN:r[variable] }));
   if (!committedOnly && trace && trace.day > (rows.at(-1)?.day || 0))
@@ -90,7 +92,7 @@ export default function Scene({
   onPlants,
 }: Props) {
   const p = (key: string) => d.septic && /^v[123]$/.test(key) ? d.parameters.p_septic_volume.value * [2,1,3][Number(key[1])-1]/6 : d.parameters['p_' + key].value;
-  const val = (key: string) => s.trace[g.producers[key]]?.outputs[key];
+  const val = (key: string) => dailyObservation(g,s,key).value;
   const driver = s.values.day ? s.values : s.driver;
   const q = d.water_management ? (val('soil_water_mm') ?? 0)*p('area') : (driver.q_l_d || 0) + (driver.extra_water_l_d || 0),
     load = q / p('area');

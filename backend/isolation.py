@@ -20,7 +20,7 @@ def specification(session,kind,ident):
         required=sorted({v for key in ids for v in model.dependencies[key] if model.producers.get(v) not in internal})
         sources={**session.forcing[min(session.completed,len(session.forcing)-1)],**session.state,
                  **{k:v['value'] for k,v in model.definition['parameters'].items()},**session.context,
-                 'pi':__import__('math').pi,'initial_n':session.initial_n}
+                 'pi':__import__('math').pi,'initial_n':session.initial_n,'initial_cod':session.initial_cod}
         for variable in required:
             if variable in model.definition['parameters']:
                 sources[variable]=model.definition['parameters'][variable]['value']
@@ -53,10 +53,16 @@ def evaluate(session,body):
                 raise ModelError(' State input cannot be negative : '+key)
             values[key]=float(value)
         original=copy.deepcopy(values)
-        trace={}
+        trace={};subdaily=None
         for ident in spec['nodes']:
             model=session.model
             outputs={}
+            if body['kind']=='model' and model.subdaily and ident in model.subdaily['members']:
+                if subdaily is None:
+                    from .subdaily import evaluate_domain
+                    subdaily=evaluate_domain(model,values)
+                trace[ident]=dict(title=model.nodes[ident]['title'],scope='Daily sum of transfers; final substep pool/instantaneous values',outputs={v:values[v] for v in model.nodes[ident]['outputs']})
+                continue
             try:
                 inputs={v:values[v] for v in model.dependencies[ident]}
                 for variable in model.output_order[ident]:
@@ -79,4 +85,4 @@ def evaluate(session,body):
             balances['plant_n_residual_g']=original['st_plant_n']+values['planting_n']+values['crop_uptake']-values['plant_n_new']-values['plant_litter_n']-values['plant_replaced_n']-values['harvest_export_n']-values['harvest_residue_n']
         return dict(kind=spec['kind'],id=spec['id'],title=spec['title'],revision=session.revision,
                     inputs=original,outputs={v:values[v] for v in spec['outputs']},trace=trace,
-                    balances=balances,main_session_unchanged=True)
+                    balances=balances,subdaily=subdaily.snapshot(values) if subdaily else None,main_session_unchanged=True)

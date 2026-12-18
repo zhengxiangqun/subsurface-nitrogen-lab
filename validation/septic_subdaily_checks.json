@@ -1,0 +1,41 @@
+{
+  "execution_date": "2026-12-18",
+  "language_tests": {
+    "chinese_backend": 320,
+    "english_backend": 347,
+    "chinese_frontend": 47,
+    "english_frontend": 49
+  },
+  "builds": {
+    "chinese": true,
+    "english": true,
+    "private_ui": true
+  },
+  "annual_cases": 7,
+  "refinement_steps": [
+    12,
+    24,
+    48,
+    96,
+    192,
+    288
+  ],
+  "default_steps": 48,
+  "refinement_scope": "Three-tank integration; daily soil/crop/irrigation interface",
+  "field_calibrated": false,
+  "original_conservation_thresholds_preserved": true,
+  "synthetic_only": true,
+  "whole_period_final_english_replay": {
+    "days": 365,
+    "steps": 288,
+    "all_daily_values_matched": true
+  },
+  "bidirectional_365": {
+    "days": 365,
+    "nx": 8,
+    "nz": 8,
+    "tank_steps": 48,
+    "max_daily_water_error_m3": 3.6965674965472317e-10,
+    "max_daily_N_error_g": 7.338130103562435e-12
+  }
+}

@@ -44,7 +44,8 @@ class CompiledModel:
         external.update({key: dict(v, kind='parameter') for key, v in definition['parameters'].items()})
         external.update({key: dict(v, kind='state') for key, v in definition['states'].items()})
         external.update(pi=dict(label=' Pi ', unit='1', kind='constant'),
-                        initial_n=dict(label=' Initial physical nitrogen stock ', unit='g N', kind='constant'))
+                        initial_n=dict(label=' Initial physical nitrogen stock ', unit='g N', kind='constant'),
+                        initial_cod=dict(label='Initial physical COD stock',unit='g COD',kind='constant'))
         for key, meta in {**definition['parameters'], **definition['states']}.items():
             prefix='p_' if key in definition['parameters'] else 'st_'
             if not key.startswith(prefix) or not re.fullmatch('[A-Za-z][A-Za-z0-9_]{0,63}',key):
@@ -99,7 +100,7 @@ class CompiledModel:
                                    unit=self.variables[dep]['unit']) for dep in sorted(deps))
         remaining = set(self.nodes)
         self.order = []
-        #  Preserve definition file order; schedule only when all dependencies are available . 
+        # 保持定义文件顺序；只在所有依赖都可用时调度。
         while remaining:
             ready = [key for key in self.nodes if key in remaining and
                      not any(self.producers.get(v) in remaining for v in self.dependencies[key])]
@@ -108,6 +109,8 @@ class CompiledModel:
             for key in ready:
                 self.order.append(key)
                 remaining.remove(key)
+        from .subdaily import compile_domain
+        compile_domain(self)
         if set(definition['states']) != set(definition['commits']):
             raise ModelError(' Each state must have a unique next-day update mapping ')
         for state, source in definition['commits'].items():
@@ -225,6 +228,8 @@ class Session:
             self.running = False
             self.state = {k: v['value'] for k, v in self.model.definition['states'].items()}
             self.initial_n = sum(self.state[s] for s in self.model.definition['mass_states'])
+            self.initial_cod=sum(v for k,v in self.state.items() if self.model.definition['states'][k]['unit']=='g COD' and not k.startswith('st_cum_'))
+            self.subdaily_run=None
             self.completed = 0
             self.node_index = 0
             self.context = {}
@@ -241,6 +246,7 @@ class Session:
         self.context = {**self.forcing[self.completed], **self.state,
                         **{k: v['value'] for k, v in self.model.definition['parameters'].items()},
                         'pi': math.pi, 'initial_n': self.initial_n}
+        if self.model.subdaily:self.context['initial_cod']=self.initial_cod
 
     def _commit(self, values):
         new = {key: values[source] for key, source in self.model.definition['commits'].items()}
@@ -255,6 +261,15 @@ class Session:
             if abs(cod_before+cod_input-cod_after)>1e-6:raise ModelError('Independent pretreatment COD balance failed')
             for key in ('pretreatment_n_residual','pretreatment_cod_residual'):
                 if abs(values[key])>1e-6:raise ModelError('Pretreatment balance failed: '+key)
+        if self.model.subdaily:
+            old_cod=sum(self.state[k] for k in ('st_tank1_cod','st_tank2_cod','st_tank3_cod','st_soil_cod'))
+            new_cod=sum(new[k] for k in ('st_tank1_cod','st_tank2_cod','st_tank3_cod','st_soil_cod'))
+            cod_error=old_cod+values['cod_input_day']-new_cod-values['cod_loss_day']-values['cod_divert_day']
+            if abs(cod_error)>1e-6:raise ModelError('Independent whole-system daily COD balance failed')
+            for suffix,amount in [('input',values['cod_input_day']),('loss',values['cod_loss_day']),('divert',values['cod_divert_day'])]:
+                if abs(new['st_cum_cod_'+suffix]-self.state['st_cum_cod_'+suffix]-amount)>1e-6:raise ModelError('Independent cumulative COD ledger failed: '+suffix)
+            expected=self.initial_cod+new['st_cum_cod_input']-new_cod-new['st_cum_cod_loss']-new['st_cum_cod_divert']
+            if abs(values['system_cod_residual']-expected)>1e-6:raise ModelError('Reported whole-system COD residual differs from physical inventory')
         old_stock = sum(self.state[s] for s in self.model.definition['mass_states'])
         stock = sum(new[s] for s in self.model.definition['mass_states'])
         raw = self.forcing[self.completed]
@@ -312,27 +327,37 @@ class Session:
         if self.completed >= len(self.forcing):
             self.running = False
             return False
-        if self.node_index == 0:
+        if self.node_index == 0 and not (self.subdaily_run and not self.subdaily_run.done and self.subdaily_run.day==self.completed+1):
             self._prepare_day()
         key = self.model.order[self.node_index]
         node = self.model.nodes[key]
-        before = self.context
+        subdaily=self.model.subdaily
+        grouped=bool(subdaily and key in subdaily['members'])
+        if grouped:
+            from .subdaily import SubdailyRun
+            if self.subdaily_run is None or self.subdaily_run.day!=self.completed+1 or self.subdaily_run.done:self.subdaily_run=SubdailyRun(self.model,self.context)
+            self.subdaily_run.before(key,self.context)
+        before = self.context.copy()
         local = dict(before)
         outputs = {}
         try:
             for variable in self.model.output_order[key]:
                 outputs[variable] = self.model.expressions[variable].evaluate(local)
                 local[variable] = outputs[variable]
+            substep=self.subdaily_run.index+1 if grouped else None
+            if grouped:self.subdaily_run.after(key,local)
             if self.node_index == len(self.model.order) - 1:
-                #  Full-day submission check; retain previous day’s physical state upon failure . 
+                # 整日提交前检查；失败时保留上一日物理 State 。
                 self._commit(local)
+            elif grouped and key==subdaily['members'][-1] and not self.subdaily_run.done:
+                self.node_index=subdaily['start']
             else:
                 self.node_index += 1
             self.context = local
             self.last_node = key
             self.trace[key] = dict(day=int(local['day']), revision=self.revision,
                                    inputs={v: before[v] for v in self.model.dependencies[key]}, outputs=outputs,
-                                   sequence=self.model.order.index(key)+1)
+                                   sequence=self.model.order.index(key)+1,**(dict(substep=substep,total_substeps=subdaily['steps'],time_domain='septic_substep') if grouped else {}))
             self.error = None
             return True
         except (FormulaError, ModelError, KeyError) as exc:
@@ -377,6 +402,7 @@ class Session:
                 if type(value) is not int or not 0 <= value <= len(self.history):
                     raise ModelError(' Can only revert to completed calendar days ')
                 self.running = False
+                self.subdaily_run=None
                 kept = self.history[:value]
                 self.state = {k: self.model.definition['states'][k]['value'] for k in self.state} if not kept else {k: kept[-1][v] for k,v in self.model.definition['commits'].items()}
                 self.history = kept
@@ -411,7 +437,7 @@ class Session:
                     else:
                         self.skip_break_once = None
                         self._step()
-                    wait = self.delay
+                    wait = self.delay/(self.model.subdaily['steps'] if self.model.subdaily and key in self.model.subdaily['members'] else 1)
             time.sleep(wait)
 
     def replace_definition(self, definition, restart='all'):
@@ -426,6 +452,7 @@ class Session:
                 raise ModelError(' Recalculation from scratch is required upon initial state or nitrogen budget state change ')
             self.baseline = copy.deepcopy(self.history)
             self.model = compiled
+            self.subdaily_run=None
             self.forcing = clean_forcing
             self.revision += 1
             self.breakpoints &= set(compiled.nodes)
@@ -467,7 +494,7 @@ class Session:
                                       revision=self.revision, delay=self.delay, dataset_name=self.dataset_name,
                                       driver=self.forcing[min(self.completed,len(self.forcing)-1)],
                                       events=self.events[-12:], baseline=[{k:r.get(k) for k in ('day','cum_crop','cum_leach','cum_gas','stock_new')} for r in self.baseline],
-                                      last_balance=self.last_balance))
+                                      last_balance=self.last_balance,subdaily=self.subdaily_run.snapshot(self.context) if self.subdaily_run else None))
 
     def export_case(self):
         with self.lock:
@@ -490,7 +517,12 @@ class Session:
         self.trace={key:dict(day=int(record['day']),revision=int(record['revision']),
                             inputs={v:record[v] for v in historical.dependencies[key]},
                             outputs={v:record[v] for v in historical.nodes[key]['outputs']},
-                            sequence=index+1) for index,key in enumerate(historical.order)}
+                            sequence=index+1,aggregation_scope='daily_aggregate') for index,key in enumerate(historical.order)}
+        run=self.subdaily_run
+        if run and run.done and run.day==record['day']:
+            step=run.history[-1]
+            for key in run.spec['members']:
+                self.trace[key]=dict(day=run.day,revision=int(record['revision']),sequence=historical.order.index(key)+1,inputs={v:step.get(v,record.get(v)) for v in historical.dependencies[key]},outputs={v:step[v] for v in historical.nodes[key]['outputs']},substep=run.index,total_substeps=run.spec['steps'],time_domain='septic_substep',aggregation_scope='substep')
 
     def _restore_trajectory(self,case):
         """Recompute every archived day with its own definition; reject altered archives."""
@@ -520,7 +552,7 @@ class Session:
         candidate.revision=current_revision
         candidate._observe_completed()
         with self.lock:
-            for key in ('model','forcing','state','initial_n','completed','node_index','context','trace','history','last_node','error','last_balance','revision','revision_definitions'):
+            for key in ('model','forcing','state','initial_n','initial_cod','subdaily_run','completed','node_index','context','trace','history','last_node','error','last_balance','revision','revision_definitions'):
                 setattr(self,key,getattr(candidate,key))
             self.running=False
             self.dataset_name=case.get('dataset_name','Imported reproducible trajectory')

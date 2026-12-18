@@ -33,3 +33,7 @@ Organic-N ammonification under aerobic or anaerobic conditions and oxygen-depend
 Version 1 first mixed and reacted a daily pulse, then exported fraction `1-exp(-Q/V)` while retaining a fixed-volume pool. This yields C_out/C_end=(exp(Q/V)-1)/(Q/V); at Q/V=0.5 the ratio is 1.29744. It was not suitable for the intended full-tank continuous-flow display. Use the explicit upgrade button to migrate generated v1 exchanges and replay to the same paused day. Custom exchange/outlet expressions are refused for manual review; custom reaction expressions are preserved. Original results remain a baseline and must not be silently relabelled as v2 results.
 
 `field_tn` is now a separate connected output from the actual allocated N mass and water, not the pre-allocation mixture label. A same-day panel uses committed history for pool, effluent and leach-field TN; partial module values do not mix with prior-day stocks. Transport tests include passive-CSTR refinement, high/low turnover, zero flow, proportional diversion, clean-water dilution and no application.
+
+## Explicit subdaily upgrade (version 3)
+
+See [continuous subdaily integration](septic-subdaily.md) for the executable time domain, distinct daily-mean/instantaneous outlet definitions and synthetic refinement. Earlier v1/v2 results above remain historical evidence.

@@ -1,0 +1,101 @@
+{
+  "scope": "Tank temporal refinement with daily soil/crop interface; not whole-system time convergence",
+  "criterion": "All selected annual outputs change <1% between finest pair; also inspect passive analytic test and conservation",
+  "comparisons": [
+    {
+      "coarse": 12,
+      "fine": 24,
+      "relative_change_percent": {
+        "third_n_g": 0.09349817842157368,
+        "third_cod_g": 0.38207652553081134,
+        "tank_liquid_n_g": 0.0643089129019047,
+        "pretreatment_gas_g": 1.5175943033972938,
+        "plant_uptake_g": 0.044313724755660824,
+        "leach_g": 0.08267167512153097,
+        "year_mean_third_tn": 0.09349817842154468
+      }
+    },
+    {
+      "coarse": 24,
+      "fine": 48,
+      "relative_change_percent": {
+        "third_n_g": 0.046879282975213786,
+        "third_cod_g": 0.1914005667589,
+        "tank_liquid_n_g": 0.032205053751022374,
+        "pretreatment_gas_g": 0.7672482911459132,
+        "plant_uptake_g": 0.022215488947147713,
+        "leach_g": 0.04144580057845678,
+        "year_mean_third_tn": 0.04687928297522907
+      }
+    },
+    {
+      "coarse": 48,
+      "fine": 96,
+      "relative_change_percent": {
+        "third_n_g": 0.023472276392619663,
+        "third_cod_g": 0.09579106408234851,
+        "tank_liquid_n_g": 0.01611520320241904,
+        "pretreatment_gas_g": 0.385765183970903,
+        "plant_uptake_g": 0.01112240648163028,
+        "leach_g": 0.0207504696532084,
+        "year_mean_third_tn": 0.023472276392617782
+      }
+    },
+    {
+      "coarse": 96,
+      "fine": 192,
+      "relative_change_percent": {
+        "third_n_g": 0.011744309296518606,
+        "third_cod_g": 0.047918253674239276,
+        "tank_liquid_n_g": 0.008060774070234951,
+        "pretreatment_gas_g": 0.19342152046220207,
+        "plant_uptake_g": 0.005564872777511965,
+        "leach_g": 0.010382136078199987,
+        "year_mean_third_tn": 0.011744309296519735
+      }
+    },
+    {
+      "coarse": 192,
+      "fine": 288,
+      "relative_change_percent": {
+        "third_n_g": 0.003916032284497023,
+        "third_cod_g": 0.015976970173794056,
+        "tank_liquid_n_g": 0.0026874189922171244,
+        "pretreatment_gas_g": 0.06454005544256358,
+        "plant_uptake_g": 0.0018555129830706738,
+        "leach_g": 0.0034617749999086823,
+        "year_mean_third_tn": 0.003916032284506584
+      }
+    }
+  ],
+  "finest_pair_passed": true,
+  "source_sha256": {
+    "backend\\__init__.py": "7b7ea5c1fcd225829438e40e46e37eb97ba1238205002d23ccb5127348326ccd",
+    "backend\\app.py": "ee3e40fa4f1918c59d59ab6a7e915428862bd35427bb696be0c7647aaa0352c6",
+    "backend\\case_formats.py": "d260c30f8ac50a19bb4366486d6baea268e95fdb9bb18885969af08548c0c46a",
+    "backend\\comparison.py": "90d22878d37e0beb782f794756a2b72c668cc403f5776eea51e024215fca8655",
+    "backend\\coupled.py": "475ef16fb8ca224796335abd44195aab51d96d340a1866be65deaa7bb9bbd60c",
+    "backend\\data_io.py": "c4476f3fdd7f7d237067ce15775a741301d2a14f96a456a693ce6775007434fc",
+    "backend\\data_templates.py": "5b89309167b33550cad37fb5a8fb79dc9937c573d50685cdacf476504fdadc77",
+    "backend\\default_model.py": "69b20ee7fcd6e575158236d75fb42bb5090f7f819840b9b854e464911a9b8c42",
+    "backend\\engine.py": "29a8a6245de396df9a8a09d19b715dc5a0d776c4b7005afcd407b863d77827b4",
+    "backend\\expressions.py": "e7a0e3f8029e32981ab63661b420d5fbbc2eb513e006bdba420df2de3a589477",
+    "backend\\feedback.py": "328182429c5558489ca9570beb8b8a35758b68f91c52dd9cd0dcef2ff5a293e5",
+    "backend\\isolation.py": "3dd619697e4310f07dcf6c434c7064bf1f8419abccf312cead9008c4adddb242",
+    "backend\\legacy_entry.py": "2aa2f88c8f4513a852a425cd70e9ec1a5d8b028490561f9f69ebcb03858429ef",
+    "backend\\management.py": "792402aeab75f429e39c194bc22c6515077d4d17a7766a0621cf560c403986a6",
+    "backend\\native_water.py": "e80c7697285de229dc650cccfa6fac6242cd344d308e2bf7a8ffa133e64ed4c1",
+    "backend\\notation.py": "c4bc516a2942a7617a68afae98dbea08469c26e9606471177dcb75e1b87baea9",
+    "backend\\plant_api.py": "bd2a6ca5c1f5509f3af63b42917d013f578f5d045d1b64bed95d380c41201332",
+    "backend\\plant_management.py": "ba25ac073ac467d2d6d4bbf9d231a9cd298c1df2e915787ae773210c018918c1",
+    "backend\\plant_spatial.py": "e60a74e87b7bcc9ca929fa51092df593ec5618198d4249a6d79f03a34fe5f14a",
+    "backend\\results_export.py": "81e5ee6d7826a7c98be6c43aeda4baba624cf29f5e071a664f81df2187afa031",
+    "backend\\septic.py": "a7617477611fe13704177bb62319eda0e4ccce53253319f8b4c3b9490edcd28b",
+    "backend\\septic_continuous.py": "c862932dcf2621f426538d73d8f66e4bf289ad8e22a6246ddd0de34c62d38359",
+    "backend\\spatial.py": "fa915df3a6b7fd08f40bfd17a597e5aa72869f3122ad2ac545808cdbf5dc58b9",
+    "backend\\spatial_api.py": "275d82c7c9138b615f57fb4d4f3086f040ede541861a1a3ee423b4d2794f8934",
+    "backend\\subdaily.py": "35c7e37519357dd634ed62a2a9413767ed540f6226eec8f8e43d7d48ea7f4d9a",
+    "backend\\theory.py": "416b74acbe6eec024067c130e3bbf2e0e0f165fc1f1054c6a1b77e38a6266cfc",
+    "backend\\water.py": "fca3d64c0f21139724eb5ceff90f9b79d70f8ca3a024efbf0a07fd97fff8e0dd"
+  }
+}

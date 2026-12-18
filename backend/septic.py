@@ -187,7 +187,11 @@ def register(app,get_session,persist,bootstrap,language='zh'):
    if s.revision!=body.get('revision'):raise ModelError('Revision changed')
    d=copy.deepcopy(s.model.definition);revision=s.revision
   if body.get('inlet_boundary')!='raw_blackwater':raise ModelError('Full three-chamber mode requires raw toilet blackwater. Measured third-chamber or facility final effluent must not be routed into chamber 1.')
-  d=configure(d,body.get('settings'),language);rows=prepare_rows(body.get('rows',[]))
+  d=configure(d,body.get('settings'),language)
+  if 'subdaily_steps' in body:
+   from .septic_continuous import configure as continuous
+   d=continuous(d,body['subdaily_steps'],language)
+  rows=prepare_rows(body.get('rows',[]))
   test=Session(d,rows,start_worker=False);test.revision=revision+1;test.dataset_name=body.get('dataset_name','Explicit two-stream scenario')
   if type(body.get('recalculate',False)) is not bool:raise ModelError('recalculate must be boolean')
   if body.get('recalculate'):
@@ -203,4 +207,23 @@ def register(app,get_session,persist,bootstrap,language='zh'):
   with s.lock:
    if s.revision!=revision:raise ModelError('Revision changed')
    baseline=copy.deepcopy(s.history);s.restore_trajectory(test.export_case());s.baseline=baseline
+  persist(archive=True);return bootstrap()
+
+ @app.post('/api/septic/subdaily')
+ def subdaily(body:dict):
+  from .septic_continuous import configure as continuous
+  s=get_session()
+  with s.lock:
+   if s.running:raise ModelError('Pause before changing the time domain')
+   if s.revision!=body.get('revision'):raise ModelError('Revision changed')
+   revision=s.revision;completed=s.completed;rows=copy.deepcopy(s.forcing);baseline=copy.deepcopy(s.history);name=s.dataset_name
+   d=continuous(s.model.definition,body.get('steps'),language)
+  test=Session(d,rows,start_worker=False);test.revision=revision+1;test.dataset_name=name
+  target=len(rows) if body.get('isolate') else completed
+  while test.completed<target:
+   if not test._step():raise ModelError(str(test.error))
+  if body.get('isolate'):return dict(snapshot=test.snapshot(),definition=test.model.definition,main_session_not_modified=True)
+  with s.lock:
+   if s.running or s.revision!=revision or s.completed!=completed or s.forcing!=rows:raise ModelError('Case changed during migration; pause and retry')
+   s.restore_trajectory(test.export_case());s.baseline=baseline
   persist(archive=True);return bootstrap()

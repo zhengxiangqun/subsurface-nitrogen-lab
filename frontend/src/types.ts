@@ -1,4 +1,5 @@
 export type Meta = {
+  aggregation?: "sum"|"last";
   label: string;
   unit: string;
   kind?: string;
@@ -10,6 +11,7 @@ export type Meta = {
   expr?: string;
 };
 export type Process = {
+  time_domain?: string;
   id: string;
   model: string;
   title: string;
@@ -30,7 +32,7 @@ export type ModelInfo = {
 };
 export type PlantManagement = {version:number;origin_date:string;language:string;rows:{id:string;plant:string;name:string;kind:string;parameters:Record<string,string>;traits:Record<string,string>;cuts:Record<string,string>[]}[]};
 export type Definition = {
-  septic?: {version:number;ratio:number[];grey_entry:number;scope:string;exchange_scheme?:string};
+  septic?: {version:number;ratio:number[];grey_entry:number;scope:string;exchange_scheme?:string;subdaily?:{version:number;steps_parameter:string}};
   plant_management?: PlantManagement;
   water_management?: {version:number;language:string;parameters:Record<string,string>;scope:string};
   schema_version: number;
@@ -48,13 +50,16 @@ export type Definition = {
   layout: Record<string, { x: number; y: number }>;
 };
 export type Trace = {
+  substep?:number;total_substeps?:number;time_domain?:string;
   day: number;
   revision: number;
   sequence: number;
   inputs: Record<string, number>;
   outputs: Record<string, number>;
 };
+export type SubdailySnapshot={day:number;completed_substeps:number;total_substeps:number;complete:boolean;history:Record<string,number>[];profile:Record<string,number|null>[]|null;working_state:Record<string,number>};
 export type Snapshot = {
+  subdaily?:SubdailySnapshot|null;
   running: boolean;
   completed: number;
   total: number;

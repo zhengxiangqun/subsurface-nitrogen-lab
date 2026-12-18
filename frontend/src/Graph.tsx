@@ -646,7 +646,7 @@ function Diagram(props: Props) {
           position: { x: 0, y: 0 },
           data: {
             title: n.title,
-            subtitle: n.id,
+            subtitle: n.id+(n.time_domain==='septic_substep'?' · dt · '+(s.trace[n.id]?.substep??'—')+'/'+(s.subdaily?.total_substeps??'—'):''),
             kind: 'process',
             model: n.model,
             function: n.function,
@@ -656,7 +656,7 @@ function Diagram(props: Props) {
             })),
             outputs: Object.keys(n.outputs).map((k) => ({ ...row(k), value: trace?.outputs[k] })),
             history: s.history,
-            live: trace
+            live: trace && n.time_domain!=='septic_substep'
               ? Object.fromEntries(
                   Object.entries(trace.outputs).map(([key, value]) => [
                     key,

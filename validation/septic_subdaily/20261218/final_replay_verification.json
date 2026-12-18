@@ -1,0 +1,15 @@
+{
+  "days": 365,
+  "steps": 288,
+  "english_final_engine_reproduces_chinese_campaign_all_daily_values": true,
+  "seconds": 206.05076432228088,
+  "source_sha256": {
+    "engine.py": "c24f91d6eeed54193a85e7e55b14adcf70d40802f4137ac644562be7b834e346",
+    "subdaily.py": "72d9d27860541e11d1bd921a38b57ad656af839c6e81ad6ce4c16c5212a129b8",
+    "septic_continuous.py": "c862932dcf2621f426538d73d8f66e4bf289ad8e22a6246ddd0de34c62d38359",
+    "septic.py": "3d313e45190538932a0e47e9f44bc5dccca54991d89228944325756b344cd1e8",
+    "feedback.py": "328182429c5558489ca9570beb8b8a35758b68f91c52dd9cd0dcef2ff5a293e5",
+    "isolation.py": "37c2b9ccec0f6ed3ff38b6b9a84d158956fe59a21f285cfaf0256f4dc4753308",
+    "results_export.py": "81e5ee6d7826a7c98be6c43aeda4baba624cf29f5e071a664f81df2187afa031"
+  }
+}

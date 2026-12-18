@@ -4,7 +4,7 @@ from datetime import datetime,timezone
 from .engine import CompiledModel,ModelError
 
 EXTRA={'day':('Simulation day','d'),'revision':('Model revision','1'),'engine_n_residual':('Independent daily nitrogen residual','g N'),'engine_water_residual':('Independent daily water residual','mm')}
-SUMMARY=['day','revision','feed_n','effluent_tn','soil_org_in','soil_nh_in','soil_no_in','diverted_n','diverted_water_l_d','soil_water_mm','application_fraction','irrigation_need_mm','cum_diverted','cum_applied_n','cum_diverted_water','cum_applied_water','mineralization','nitrification','denitrification','gas_day','crop_uptake','harvest_export_n','harvest_residue_n','plant_litter_n','planting_n','bottom_drain','actual_evap','actual_trans','water_new','stock_new','cum_input','cum_crop','cum_gas','cum_leach','cum_harvest','cum_plant_input','cum_residue','engine_n_residual','engine_water_residual','n_residual']
+SUMMARY=['day','revision','feed_n','effluent_tn','soil_org_in','soil_nh_in','soil_no_in','diverted_n','diverted_water_l_d','soil_water_mm','application_fraction','irrigation_need_mm','cum_diverted','cum_applied_n','cum_diverted_water','cum_applied_water','mineralization','nitrification','denitrification','gas_day','crop_uptake','harvest_export_n','harvest_residue_n','plant_litter_n','planting_n','bottom_drain','actual_evap','actual_trans','water_new','stock_new','cum_input','cum_crop','cum_gas','cum_leach','cum_harvest','cum_plant_input','cum_residue','engine_n_residual','engine_water_residual','n_residual','third_effluent_tn','third_end_tn','field_tn','field_n_g_d','field_water_l_d','system_cod_residual','cum_cod_input','cum_cod_loss','cum_cod_divert','cod_stock_new']
 FUNCTION_COLUMNS=['day','revision','model_id','model_label','node_id','node_title','direction','variable_key','variable_label','unit','value','expression']
 CELL_COLUMNS=['day','row','column','x_m','depth_m','organic_equivalent_mg_N_l','ammonium_aqueous_mg_N_l','nitrate_aqueous_mg_N_l','pressure_head_m','water_content_m3_m3']
 FACE_COLUMNS=['day','axis','row','column','x_m','depth_m','darcy_flux_m_d']
@@ -35,7 +35,7 @@ def capture(session,spatial_settings,language):
     if any(str(row['revision']) not in models for row in history):raise ModelError('Historical definition missing; cannot label exported results')
     now=datetime.now(timezone.utc).isoformat()
     metadata=dict(schema_version=1,captured_at=now,language=language,dataset_name=case['dataset_name'],revision=snap['revision'],completed_days=snap['completed'],total_days=snap['total'],running_at_capture=snap['running'],partial_day=snap['current_day'] if snap['node_index'] else None,partial_module_count=snap['node_index'],has_results=bool(history or snap['trace']),spatial_day=cached['day'],spatial_target_day=snap['completed'],spatial_status=cached['reason'],scope='Immutable capture. Circuit and 2-D soil are separate control volumes; their inventories/losses must not be added together.')
-    observation={key:snap[key] for key in ('running','completed','total','current_day','node_index','steps_per_day','next_node','last_node','state','values','trace','error','revision','last_balance')}
+    observation={key:snap[key] for key in ('running','completed','total','current_day','node_index','steps_per_day','next_node','last_node','state','values','trace','error','revision','last_balance','subdaily')}
     return dict(metadata=metadata,case=case,models=models,observation=observation,spatial=cached['data'])
 
 
@@ -43,7 +43,7 @@ def dictionary(frozen):
     rows=[]
     for rev,model in frozen['models'].items():
         for key,meta in model.variables.items():
-            rows.append(dict(revision=int(rev),key=key,label=meta['label'],unit=meta['unit'],kind=meta.get('kind','calculated'),model=meta.get('model',''),node=meta.get('producer','')))
+            rows.append(dict(revision=int(rev),key=key,label=meta['label'],unit=meta['unit'],kind=meta.get('kind','calculated'),model=meta.get('model',''),node=meta.get('producer',''),aggregation=meta.get('aggregation','daily'),time_domain=model.nodes.get(meta.get('producer',''),{}).get('time_domain','daily')))
         for key,(label,unit) in EXTRA.items():
             if key not in model.variables:rows.append(dict(revision=int(rev),key=key,label=label,unit=unit,kind='metadata' if key in ('day','revision') else 'independent_balance',model='',node=''))
     return rows
@@ -107,6 +107,8 @@ def build_files(frozen,start,end):
     spatial_json=grid if grid else dict(available=False,cached_day=meta['spatial_day'],selected_start=start,selected_end=end,reason='No completed spatial field within selected days')
     readme='''模拟结果导出 / Simulation results export
 
+子日步导出仅包含当前或最近计算日的实际子步记录；通量为子步积分质量，库存取子步末。逐日函数表中的子日步函数通量为全日累计，不能当成一次函数调用。土壤/作物和供水控制仍以日为接口，不声称全系统子日步收敛。
+Subdaily exports retain only the current/latest evaluated day. Transfers are step-integrated; pools are step-end. Daily function rows aggregate subdaily transfers and are not one expression invocation. Soil, crop and irrigation allocation remain daily interfaces.
 本包取自同一份固定快照。manifest.json记录捕获时刻、模型修订、电路及二维已完成天数、选定范围和文件SHA256。导出不会运行、暂停或修改模型。
 This package is an immutable capture. Export does not advance, pause or modify a model.
 
@@ -128,6 +130,12 @@ st_前缀为当日开始的状态，*_new为次日状态更新输出；Darcy网�
 CSV uses UTF-8 BOM and literal text cells; JSON retains original expressions. Numeric values are not rounded.
 '''
     files={'README.txt':readme.encode('utf-8'),'daily_results.csv':csv_data(rows,[k for k in SUMMARY if k in wide]),'all_daily_values.csv':csv_data(rows,wide),'function_results.csv':csv_data(fun,FUNCTION_COLUMNS),'variable_dictionary.csv':csv_data(units),'actual_daily_drivers.csv':csv_data(source_rows,['day','revision','key','label','unit','value']),'module_snapshot.csv':csv_data(module_rows,['day','revision','sequence','node_id','node_title','direction','key','label','unit','value']),'current_observation.json':json_bytes(frozen['observation']),'model_catalog.json':json_bytes(catalogue),'case.json':json_bytes(frozen['case']),'spatial_daily_results.csv':csv_data(spatial_history,list(dict.fromkeys(k for r in spatial_history for k in r)) or ['day']),'spatial_units.csv':csv_data(spatial_units(list(dict.fromkeys(k for r in spatial_history for k in r))),['key','unit','scope']),'spatial_cells.csv':csv_data(cells,CELL_COLUMNS),'spatial_fluxes.csv':csv_data(faces,FACE_COLUMNS),'spatial_result.json':json_bytes(spatial_json)}
+    sub=frozen['observation'].get('subdaily')
+    if sub:
+        files['latest_subdaily.json']=json_bytes(sub)
+        files['latest_subdaily_functions.csv']=csv_data(sub['history'])
+        files['latest_leach_field_profile.csv']=csv_data(sub.get('profile') or [],['day','substep','time_day','dt_day','third_water_l','third_n_g','third_tn','end_pool_tn','field_water_l','field_n_g','field_cod_g','field_tn','application_fraction'])
+
     meta['files_sha256']={name:hashlib.sha256(raw).hexdigest() for name,raw in files.items()};files['manifest.json']=json_bytes(meta)
     return files,meta
 

@@ -110,3 +110,5 @@ See [bidirectional spatial crop and irrigation feedback](docs/bidirectional-feed
 ### Three-chamber septic and greywater routing
 
 Open `#septic` to configure explicit blackwater and greywater inputs, a 2:1:3 equal-depth liquid-volume design, a facultative first chamber and oxygen-free second/third chambers with greywater entering chamber 3. Required inputs are not imputed. [Methods, limitations and verification](docs/septic-three-chamber.md).
+
+Continuous subdaily three-chamber mode repeats the real editable graph, with step-size controls, daily/step scopes, local balances and actual leach-field boundary profiles. See [methods and synthetic convergence](docs/septic-subdaily.md).

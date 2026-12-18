@@ -42,7 +42,16 @@ class FeedbackPlume(Plume):
   # Only declared raw drivers enter. Reference circuit intermediate values never overwrite feedback state.
   ctx={f['key']:row.get(f['key'],f['default']) for f in self.model.fields}
   ctx.update(self.crop_state);ctx.update({k:v['value'] for k,v in d['parameters'].items()});ctx.update(pi=math.pi,initial_n=0.,water_stress=1.)
+  subdaily_run=None
   def get(key):
+   nonlocal subdaily_run
+   group=self.model.subdaily
+   if key not in ctx and group and key in group['outputs'] and subdaily_run is None:
+    for ident in group['members']:
+     for dep in self.model.dependencies[ident]:
+      if dep not in group['outputs']:get(dep)
+    from .subdaily import evaluate_domain
+    subdaily_run=evaluate_domain(self.model,ctx)
    if key not in ctx:
     expr=self.model.expressions[key]
     for dep in expr.dependencies:get(dep)
@@ -77,7 +86,7 @@ class FeedbackPlume(Plume):
   factor=min(1.,get('growth_actual')/potential) if potential>1e-12 else 1.
   self.crop_state['st_growth_factor']=factor
   for state in d['states']:
-   if state.startswith('st_tank') or state=='st_sludge':self.crop_state[state]=get(d['commits'][state])
+   if state.startswith('st_tank') or state in ('st_sludge','st_septic_elapsed'):self.crop_state[state]=get(d['commits'][state])
   self.upstream_gas+=get('pretreatment_gas')*scale if d.get('septic') else 0.
   self.raw_input+=get('feed_n')*scale;self.diverted+=get('diverted_n')*scale;self.diverted_water+=get('diverted_water_l_d')*scale/1000
   self.raw_water+=(row['q_l_d']+row['extra_water_l_d'])*scale/1000+row['rain_mm']*c.width/1000

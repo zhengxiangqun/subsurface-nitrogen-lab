@@ -1,3 +1,4 @@
+import {dailyObservation} from './observations';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Connection } from '@xyflow/react';
 import ModelGraph, { number, colors } from './Graph';
@@ -5,6 +6,7 @@ import Scene from './Scene';
 import PlantCalendar from './PlantCalendar';
 import ManagementView from './ManagementView';
 import SepticView from './SepticView';
+import SubdailyMonitor from './SubdailyMonitor';
 import DriverEntry from './DriverEntry';
 import DriverPorts from './DriverPorts';
 import CaseImport from './CaseImport';
@@ -273,11 +275,11 @@ export default function App() {
   const variableMeta = graph.variables[plotVar];
   const sourceValue = (key: string) =>
     graph.producers[key]
-      ? snap.trace[graph.producers[key]]?.outputs[key]
+      ? dailyObservation(graph,snap,key).value
       : (snap.values[key] ?? snap.state[key] ?? def.parameters[key]?.value);
   const plotTrace = snap.trace[graph.producers[plotVar]],
     plotRows =
-      plotTrace && plotTrace.day > (snap.history.at(-1)?.day || 0)
+      plotTrace && !graph.variables[plotVar]?.aggregation && plotTrace.day > (snap.history.at(-1)?.day || 0)
         ? [...snap.history, { day: plotTrace.day, [plotVar]: plotTrace.outputs[plotVar] }]
         : snap.history;
   const saveNode = async (resume = false) => {
@@ -472,7 +474,7 @@ export default function App() {
           </strong>
           <span>
             {snap.running ? ' Computing ' : snap.error ? ' Calculation stopped ' : ' Paused '} ·  No. {snap.current_day} day 
-            ·  Module  {snap.node_index + 1}/{snap.steps_per_day}
+            ·  Module  {snap.node_index + 1}/{snap.steps_per_day}{snap.subdaily&&!snap.subdaily.complete?` · Substep ${snap.subdaily.completed_substeps+1}/${snap.subdaily.total_substeps}`:""}
           </span>
         </div>
         <div className="run-progress">
@@ -732,6 +734,7 @@ export default function App() {
                   <p>{selectedNode.description}</p>
                 </div>
                 <div className="inspect-content">
+                  {selectedNode.time_domain==='septic_substep'&&<SubdailyMonitor definition={def} snapshot={snap} language="en" node={selectedNode.id}/>}
                   <div className="function-caption">ƒ {selectedNode.function}</div>
                   <div className="row-buttons">
                     <button onClick={() => openEdit(selectedNode.id)}> Edit this module </button>
@@ -796,6 +799,8 @@ export default function App() {
                           onChange={(e) => setEditor({ ...editor, principle: e.target.value })}
                         />
                       </label>
+                      <label>Calculation time domain<select aria-label="Function time domain" value={editor.time_domain||'daily'} onChange={e=>setEditor({...editor,time_domain:e.target.value==='daily'?undefined:e.target.value})}><option value="daily">Daily</option><option value="septic_substep">Tank substep (integrate rates and flows with dt)</option></select></label>
+                      {editor.time_domain==='septic_substep'&&<div>{Object.entries(editor.outputs).map(([key,out])=><label key={key}>{key} daily aggregation<select aria-label={`Aggregation ${key}`} value={out.aggregation||'last'} onChange={e=>setEditor({...editor,outputs:{...editor.outputs,[key]:{...out,aggregation:e.target.value as 'sum'|'last'}}})}><option value="last">Last substep-end value</option><option value="sum">Sum step-integrated transfers</option></select></label>)}</div>}
                       {Object.entries(editor.outputs).map(([key, out]) => (
                         <div className="formula-edit" key={key}><MathFormula source={out.expr} lhs={key}/>
                           <label>
@@ -1214,7 +1219,7 @@ export default function App() {
                     {graph.variables[key].label}
                     <small>
                        From  {def.nodes.find((n) => n.id === graph.producers[key])?.title} ·  No. {' '}
-                      {snap.trace[graph.producers[key]]?.day ?? '—'}  day 
+                      {dailyObservation(graph,snap,key).day ?? '—'}  day
                     </small>
                   </span>
                   <b>
