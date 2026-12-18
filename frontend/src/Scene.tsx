@@ -1,3 +1,4 @@
+import {pretreatmentStatus} from './pretreatment_status';
 import type { Definition, Graph, Snapshot } from './types';
 import type { KeyboardEvent } from 'react';
 import { number, colors } from './Graph';
@@ -113,6 +114,7 @@ export default function Scene({
       }
     },
   });
+  const pretreatment=pretreatmentStatus(s.state,val('black_q'),val('black_n'),driver.q_l_d);
   const tank = (i: number) => {
     const n = s.state[`st_tank${i}_org`] + s.state[`st_tank${i}_nh`];
     return (n / p('v' + i)) * 1000;
@@ -158,7 +160,7 @@ export default function Scene({
           </strong>
         </div>
       </div>
-      <div className="scene-svg-scroll">
+      {pretreatment.bypassed&&<p role="status" style={{padding:"12px 22px",background:"#28434c"}}>All influent bypasses the three tanks; their zero TN is a real zero inventory. The scene does not apply an additional pretreatment.</p>}<div className="scene-svg-scroll">
         <svg
           className="garden-scene"
           viewBox="0 0 1280 650"
@@ -212,7 +214,7 @@ export default function Scene({
             <rect x="59" y="172" width="34" height="29" fill="#b2d2d9" stroke="#9b8d72" />
             <rect x="120" y="172" width="34" height="29" fill="#b2d2d9" stroke="#9b8d72" />
             <text x="106" y="72" textAnchor="middle" className="scene-dark-label">
-               Domestic wastewater 
+               {pretreatment.bypassed?'Influent (bypass)':'Domestic wastewater'}
             </text>
             <text x="106" y="88" textAnchor="middle" className="scene-dark-small">
               {number(driver.q_l_d)} L/d · TN {number(driver.tn_mg_l)} mg/L
@@ -221,7 +223,7 @@ export default function Scene({
           <g {...click('source')} aria-label=" View blackwater-greywater diversion module principles ">
             <rect x="170" y="178" width="455" height="150" fill="transparent" pointerEvents="all" />
             <path d="M169 234H210V326H238" className="scene-pipe" stroke="#486975" />
-            <path d="M169 234H210V326H238" className="scene-flow" stroke={colors.carbon} />
+            <path d="M169 234H210V326H238" className={pretreatment.inflow===0?'':'scene-flow'} stroke={colors.carbon} style={{opacity:pretreatment.inflow===0?0:1}} />
             <path d="M170 204H566V310H624" className="scene-pipe" stroke="#607e8a" />
             <path d="M170 204H566V310H624" className="scene-flow" stroke={colors.water} />
             <text x="316" y="189" className="scene-dark-small">
@@ -239,7 +241,7 @@ export default function Scene({
               if (e.key === 'Enter') onModel('adm1');
             }}
             aria-label=" View anaerobic pretreatment model principle "
-            className={activeModel === 'adm1' ? 'physical-active' : ''}
+            className={activeModel === 'adm1' ? 'physical-active' : ''} style={{opacity:pretreatment.bypassed?.5:1}}
           >
             <rect
               x="233"
@@ -273,7 +275,7 @@ export default function Scene({
                     strokeWidth="5"
                     fill="none"
                   />
-                  {[0, 1, 2].map((j) => (
+                  {(!pretreatment.bypassed?[0, 1, 2]:[]).map((j) => (
                     <circle
                       key={j}
                       className="reaction-bubble"
@@ -288,7 +290,7 @@ export default function Scene({
               );
             })}
             <text x="404" y="505" textAnchor="middle" className="scene-light-label">
-               Three-chamber anaerobic pretreatment 
+               {pretreatment.bypassed?'Three tanks bypassed (no inflow)':'Three-chamber anaerobic pretreatment'}
             </text>
             <text x="404" y="527" textAnchor="middle" className="scene-light-small">
                Hydrolysis  {number(val('hydrolyzed_1'))} / {number(val('hydrolyzed_2'))} /{' '}
@@ -300,7 +302,7 @@ export default function Scene({
           </g>
           <g {...click('effluent')} aria-label=" View post-pond mixing function ">
             <path d="M574 350H625V310H1194" className="scene-pipe" stroke="#315963" />
-            <path d="M574 350H625V310H1194" className="scene-flow" stroke={colors.water} />
+            <path d="M574 350H625V310" className={pretreatment.inflow===0?'':'scene-flow'} style={{opacity:pretreatment.inflow===0?0:1}} stroke={colors.water} /><path d="M625 310H1194" className="scene-flow" stroke={colors.water} />
             <text x="616" y="195" textAnchor="middle" className="scene-dark-small">
                No nitrogen replenishment  {number(driver.extra_water_l_d)} L/d
             </text>
@@ -489,7 +491,7 @@ export default function Scene({
       <PlantObservation definition={d} snapshot={s} language="en" onCalendar={onPlants} onProcess={onProcess}/>
       <div className="scene-curves">
         {[
-          ['effluent_tn', 'adm1', ' Anaerobic pretreatment  ·  Distribution TN'],
+          ['effluent_tn', 'adm1', pretreatment.bypassed?'Bypass influent · Distribution TN':'Anaerobic pretreatment · Distribution TN'],
           ['bottom_drain', 'hydrus', ' Water transport  ·  Current day’s drainage '],
           ['gas_day', 'dndc', ' Soil transformation  ·  Gaseous Losses '],
           ['crop_uptake', 'dssat', ' Crop module  ·  Current day’s nitrogen uptake '],

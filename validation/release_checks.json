@@ -58,7 +58,7 @@
     "frontend/src/MathFormula.tsx": "c77c4e84bb55477e8221d4f987d98f35bf7c4a187cfccabf828bf48281a03882",
     "frontend/src/PlantCalendar.tsx": "ee7c6e5c94acfdbe971a3378df57ff683bc7da05d8ee18e6dac6ef7d9f18adff",
     "frontend/src/ResultsExport.tsx": "cf93ad998370fe5e8549ba991fb5d892e4c63ff3dc5e669942b9d83d39697257",
-    "frontend/src/Scene.tsx": "714fa61ba71a8cc8cf12a5062828f0eca5c70df0021b06a5fa1cb1d3b6fca450",
+    "frontend/src/Scene.tsx": "68e9e906c1e2f80342bf2611dea673b2591766843ba2ca3b9ea63285cdffaa6c",
     "frontend/src/SpatialView.tsx": "adb18a951a76499e033251317f99dc6b91bec005f933dd7c8288a85991a70db8",
     "frontend/src/case-inputs.css": "65df01f46531fb180646f64d40b902144529c8be1756fac4013ee2814d1e44d2",
     "frontend/src/dagre.d.ts": "7a7d26284e823125cf5dedf1137f8db8e576e564a6fd2c9631bee2d140980f26",
@@ -135,7 +135,9 @@
     "backend/feedback.py": "21643f4a74faab9428ae1a2b6049bd27d65a85901af104a308c23a787dfb9aef",
     "tests/test_feedback.py": "e70d4ab371ff11bc94c96e9ddcc7ae219daea2265a148c610ce5faec6160ee49",
     "docs/bidirectional-feedback.md": "a6b29cbba1ea4a19d86430ba03f42713ccc47f91e0b85807980858fe0a76c7f1",
-    "validation/validate_feedback.py": "252bdce6c5a7972b67bb7d133908e3da5775c2917f124088e60239329872ce70"
+    "validation/validate_feedback.py": "252bdce6c5a7972b67bb7d133908e3da5775c2917f124088e60239329872ce70",
+    "frontend/src/pretreatment_status.ts": "4fd17d3385e5764877b9ff863293e7a30c36cfba408b6202eeb0fc22f91e28ab",
+    "frontend/tests/pretreatment-status.test.mjs": "c684666561433e4bf3e42f10d5ed95fdc8ea31c152b7c845e00a22251e336a0c"
   },
   "notation_checks": "notation_checks.json",
   "full_surface_checks": "full_surface_checks.json",
