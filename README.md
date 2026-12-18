@@ -104,3 +104,5 @@ Use the header import button for online table entry, Excel/CSV templates and fil
 ## Local service entry compatibility
 
 [Canonical and retired preview addresses](docs/service-entry.md).
+
+See [bidirectional spatial crop and irrigation feedback](docs/bidirectional-feedback.md) for the editable daily loop and synthetic before/after results.

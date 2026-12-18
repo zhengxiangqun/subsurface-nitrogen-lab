@@ -12,7 +12,12 @@ def register(app,session,initial_config=None,on_change=lambda:None):
     # Pre-0.3 archives explicitly retain their old physics; new projects use Richards.
     initial=dict(initial_config or {})
     if initial and 'flow_mode' not in initial:initial['flow_mode']='prescribed'
-    lock=RLock();config=Config(**initial).validate();cache=Plume(config);identities=[];revision=None
+    def make(config,definition=None):
+        if config.feedback_mode:
+            from .feedback import FeedbackPlume
+            return FeedbackPlume(config,definition or session.model.definition)
+        return Plume(config)
+    lock=RLock();config=Config(**initial).validate();cache=make(config);identities=[];revision=None
 
     @app.get('/api/spatial')
     def spatial_snapshot():
@@ -23,7 +28,7 @@ def register(app,session,initial_config=None,on_change=lambda:None):
             area=session.model.definition['parameters']['p_area']['value']
         with lock:
             if revision!=current_revision or identities!=current[:len(identities)]:
-                cache=Plume(config);identities=[];revision=current_revision
+                cache=make(config);identities=[];revision=current_revision
             started=monotonic()
             for i in range(len(identities),len(current)):
                 record=rows[i]
@@ -56,7 +61,7 @@ def register(app,session,initial_config=None,on_change=lambda:None):
             area=session.model.definition['parameters']['p_area']['value']
         with lock:
             try:
-                candidate=Plume(new)
+                candidate=make(new)
                 for row in rows:candidate.advance(row,row.get('p_area',area))
             except ValueError as exc:raise ModelError(str(exc)) from exc
             # Main clock can be paused/read while replay runs. Reject stale apply.
@@ -69,7 +74,7 @@ def register(app,session,initial_config=None,on_change=lambda:None):
     @app.post('/api/spatial/isolate')
     def spatial_isolate(body:dict):
         try:
-            isolated=Plume(Config(**body.get('config',asdict(config))))
+            isolated=make(Config(**body.get('config',asdict(config))),body.get('definition'))
             rows=body.get('rows',[])
             if not isinstance(rows,list) or not 1<=len(rows)<=3660:raise ValueError('Supply 1 to 3660 daily driver rows')
             for row in rows:isolated.advance(row,body.get('area',40))
@@ -82,7 +87,7 @@ def register(app,session,initial_config=None,on_change=lambda:None):
         from dataclasses import asdict
         try:
             c=Config(**body.get('config',asdict(config))).validate();name=body.get('function')
-            if name not in ('retention','conductivity','water_stress','hydrolysis','nitrification','denitrification','uptake','pipe_water_expr','rain_expr','evaporation_expr','transpiration_expr'):raise ValueError('Select an editable spatial function')
+            if name not in ('feedback_canopy','feedback_root','feedback_irrigation','retention','conductivity','water_stress','hydrolysis','nitrification','denitrification','uptake','pipe_water_expr','rain_expr','evaporation_expr','transpiration_expr'):raise ValueError('Select an editable spatial function')
             expr=Expression(getattr(c,name));values=body.get('values',{})
             result=field_expression(expr,values)
             return dict(function=name,expression=expr.text,dependencies=sorted(expr.dependencies),result=result.tolist(),scope='Pointwise mathematical function evaluation; complete flux/mass updates use the isolated coupled module')
@@ -102,7 +107,7 @@ def register(app,session,initial_config=None,on_change=lambda:None):
         nonlocal config,cache,identities,revision
         body=dict(body)
         if body and 'flow_mode' not in body:body['flow_mode']='prescribed'
-        candidate_config=Config(**body).validate();candidate=Plume(candidate_config)
+        candidate_config=Config(**body).validate();candidate=make(candidate_config)
         with session.lock,lock:
             config=candidate_config;cache=candidate;identities=[];revision=None
     return dict(get=get_config,reset=reset_config,export=export_cached)

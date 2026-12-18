@@ -60,7 +60,7 @@ def advance(p,row,area):
     root=root/max(1,float(root.sum()))
     injection=pipe*shape;injection[0]+=rain/c.nx
     initial_stock=float(p.mass.sum());initial_water=float(water.theta.sum()*vol)
-    daily=dict(input=float(amounts.sum()),input_no3=float(amounts[2]),uptake_capacity=0.,root_mineral_exposure=0.,hydrolysis=0.,nitrification=0.,denitrification=0.,uptake=0.,leach=0.,water_input=pipe+rain,water_et=0.,water_drainage=0.)
+    daily=dict(input=float(amounts.sum()),input_no3=float(amounts[2]),uptake_capacity=0.,root_mineral_exposure=0.,hydrolysis=0.,nitrification=0.,denitrification=0.,uptake=0.,leach=0.,water_input=pipe+rain,water_et=0.,water_transpiration=0.,water_evaporation=0.,water_drainage=0.)
     elapsed=0.;dt=c.max_dt;count=nitrogen_steps=iterations=0;max_speed=max_disp=0.
     while elapsed<1-1e-12:
         dt=min(dt,1-elapsed);old_theta=water.theta.copy()
@@ -70,6 +70,7 @@ def advance(p,row,area):
         stress=field_expression(Expression(c.water_stress),dict(water_content=water.theta,wilting_theta=c.wilting_theta,field_capacity=c.field_capacity,h=water.h))
         if np.any(stress<0) or np.any(stress>1):raise ValueError('Water stress function must return values in [0,1]')
         sink=np.minimum(requested*stress,available/max(dt,1e-12)*.5)
+        trans_sink=np.divide(transpiration*root,requested,out=np.zeros_like(root),where=requested>0)*sink
         try:h,theta,qx,qz,it=water.step(injection-sink,dt)
         except ValueError as exc:
             dt*=.5
@@ -90,9 +91,13 @@ def advance(p,row,area):
                 mass=p.mass[1]*factor;p.mass[1]-=mass;p.mass[2]+=mass
             elif stage=='denitrification':mass=p.mass[2]*factor;p.mass[2]-=mass
             else:
-                mass=p.mass[1:]*factor*root_access;daily['uptake_capacity']+=float(mass.sum());daily['root_mineral_exposure']+=float((p.mass[1:]*root_access).sum())*dt;mass=limit_uptake(mass,row,c.width/area,daily['uptake']);p.mass[1:]-=mass
+                mass=p.mass[1:]*factor*root_access;daily['uptake_capacity']+=float(mass.sum());daily['root_mineral_exposure']+=float((p.mass[1:]*root_access).sum())*dt;caprow=row
+                if row.get('_bidirectional'):
+                    caprow={**row,'n_demand':row['n_demand']*min(1.,(daily['water_transpiration']+float(trans_sink.sum())*dt)/max(transpiration,1e-12)) if transpiration>1e-12 else row['n_demand']}
+                mass=limit_uptake(mass,caprow,c.width/area,daily['uptake']);p.mass[1:]-=mass
             daily[stage]+=float(mass.sum())
         water.h=h;water.theta=theta;water.qx=qx;water.qz=qz
+        daily['water_transpiration']+=float(trans_sink.sum())*dt;daily['water_evaporation']+=float((sink-trans_sink).sum())*dt
         daily['water_et']+=float(sink.sum()*dt);daily['water_drainage']+=float(qz[-1].sum()*p.dx*dt)
         elapsed+=dt;count+=1;iterations+=it;dt=min(c.max_dt,dt*1.4)
         if count>10000:raise ValueError('Too many Richards time steps')

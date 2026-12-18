@@ -68,7 +68,12 @@ base_export=session.export_case
 session.export_case=lambda:dict(base_export(),spatial_config=spatial_settings['get']())
 
 def validate_spatial_case(case):
-    try:return SpatialPlume(SpatialConfig(**case.get('spatial_config',{})))
+    try:
+        config=SpatialConfig(**case.get('spatial_config',{}))
+        if config.feedback_mode:
+            from .feedback import FeedbackPlume
+            return FeedbackPlume(config,case['definition'])
+        return SpatialPlume(config)
     except (TypeError,ValueError) as exc:raise ModelError(str(exc)) from exc
 
 

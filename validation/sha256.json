@@ -252,7 +252,7 @@
   "plant_onset_checks.json": "36a588e9bee1406d5d18d4365771125cfefffd7fc432291d50807a943d2fa6d8",
   "plants_before_legacy_compatibility.json": "06236709f85ff8e809bd2b2ef1effc48363b70ec3f86c9c998fe4a9f48c1a6ce",
   "plants_current_report.json": "c93e85af6c9de8d5ebc065623ba0205f4d381f9875a2c56e4147e80b931762cf",
-  "release_checks.json": "f35e94be5d9f82c3d81205eeeeb48d5b14840d13487ac9eeeeb893632a9fb8df",
+  "release_checks.json": "f6a0d64fba3feb28203fec30c6aa4000ff697fe8a3ac143d4636eba02bebafa5",
   "requirements.txt": "720b3468f9d0244aaac773358c7b9b55383dc661a86540dc75cf274a611e8fa5",
   "results/black_grey_pairs_results.json.gz": "7765bc2cbf5c6d5360c627ebb20e291087ca2c14fcc983b348d41b7ab2f71605",
   "results/black_grey_pairs_summary.json": "f744a245f7d5a62a94be9bddaa8694a60022a7c0a7f43b67086d039766f0cdff",
@@ -273,5 +273,9 @@
   "management/inputs.json": "2f74acf147ce6a7c86ea3bd026f4eb2516c2260f03b38351223fb004e0fd1d25",
   "management/summary.json": "3c0af174562d142defa8bc165da6bcbc23d30149fda3a2908e01069bc3688cf1",
   "management/results.json.gz": "935ed5396deadf8f4e00d910f3a9c7bd972148e9203a43084ff6a3596efd5e13",
-  "management/sha256.json": "b803ba4ea86ef5bc097cc0b8c3f43a4ecdb556c8c86d4d2491334f6280301e07"
+  "management/sha256.json": "b803ba4ea86ef5bc097cc0b8c3f43a4ecdb556c8c86d4d2491334f6280301e07",
+  "validate_feedback.py": "252bdce6c5a7972b67bb7d133908e3da5775c2917f124088e60239329872ce70",
+  "feedback/results.json.gz": "ea889d0060af7d613771f345cfb1cf668534ec8bd2c15601799135f74249a688",
+  "feedback/sha256.json": "25d9c04bfe42676c9e5f3cc25fdba2f32fbfb0bc29133c5452c70a84262d47c6",
+  "feedback/summary.json": "7a7e00762d46adb3b96bdd055ea67037635be817a25e53c365b5a7b37c6ac49d"
 }

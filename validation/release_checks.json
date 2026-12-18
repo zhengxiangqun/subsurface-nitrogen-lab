@@ -20,12 +20,12 @@
   "source_sha256": {
     ".gitattributes": "f95d9b8cb0686c405a82177f1262116145d39912390401fb2ec62b521d659ac2",
     ".github/workflows/ci.yml": "422fe30ddfec0e22b26054c0272f3d690892ce96a81bdc52fe35dea13b81cfe1",
-    "README.md": "e32a8f53bb385b7e9a23bed4f64eb4d5328c2f0adb955536e1ce4077de8a59f9",
+    "README.md": "eccc5e3e12d7fc7821b5f282b4b7bd8b5c070b9cee3abd42e3f69cd87463b1af",
     "backend/__init__.py": "8b6a93182298bdd1bee2a8f737176b6153f9f7f422792e31b62af9ef58f5ed98",
-    "backend/app.py": "1f62b188be972ed83d772f0147eddfbbcaafc31e4a1f494a61f2a8afde206833",
+    "backend/app.py": "9cebc11c6685483f1810bb0476229be2816cb908354ee787cec0660fa310f0ff",
     "backend/assets/driver-input-en.xlsx": "cffe1e29ecb4e12941bb064e740c572c9b8977411cda644887cdc3e686a48e08",
     "backend/case_formats.py": "d260c30f8ac50a19bb4366486d6baea268e95fdb9bb18885969af08548c0c46a",
-    "backend/coupled.py": "d1fc95dd7647cd66fb15a7f0de724ad0f8ca0dfac8a5941481ceb89490ceab11",
+    "backend/coupled.py": "5747602085eb57248a249044c87d98b4bdba323db15ad9ea11e99faf6501981d",
     "backend/data_io.py": "54329ca63c3e17fc585450e141f634dc1842fbb82c1298974983cc011fc97b9e",
     "backend/data_templates.py": "017aeeaaa871a09854e6a7c57eea5303c5ddb59a187011f012b6cad8777324f8",
     "backend/default_model.py": "2eb602b3a682674a40749d800789313aefee73d67e9262714746076051cda3ba",
@@ -39,8 +39,8 @@
     "backend/plant_management.py": "8f15f573d943772de26c5e427c6608ead1bb620de18a14dbf0e1f685a0507f2a",
     "backend/plant_spatial.py": "e60a74e87b7bcc9ca929fa51092df593ec5618198d4249a6d79f03a34fe5f14a",
     "backend/results_export.py": "f13675fa296bfd8312a332879910cf07bff8faa17e1aa92f0ab3000771ee4dec",
-    "backend/spatial.py": "1838ec312623a54fc464f5437543a67f00912c3981e43a9b0405b6e885bbd205",
-    "backend/spatial_api.py": "c5425c5484f39454dda0c74526495cf7cff4521d0ddf2078239fef230728110c",
+    "backend/spatial.py": "5b55ab3f2263dd407c5cbd880587aa309c17bbf9e0e048a403373674ae1b0224",
+    "backend/spatial_api.py": "bfb1b68c2b5c25cdde000016833172a8a0fa783d8ff11697ebb67237d304f3cb",
     "backend/theory.py": "910c78426d8b17afa452125f23a1a30059ebe46d715a03e6095a7a5ded9337da",
     "backend/water.py": "fca3d64c0f21139724eb5ceff90f9b79d70f8ca3a024efbf0a07fd97fff8e0dd",
     "docs/case-format-and-ports.md": "15218cc738f7b4bbfb9d294dbbd577485992bc7f7cc789bb72a412aa859c6342",
@@ -59,7 +59,7 @@
     "frontend/src/PlantCalendar.tsx": "ee7c6e5c94acfdbe971a3378df57ff683bc7da05d8ee18e6dac6ef7d9f18adff",
     "frontend/src/ResultsExport.tsx": "cf93ad998370fe5e8549ba991fb5d892e4c63ff3dc5e669942b9d83d39697257",
     "frontend/src/Scene.tsx": "714fa61ba71a8cc8cf12a5062828f0eca5c70df0021b06a5fa1cb1d3b6fca450",
-    "frontend/src/SpatialView.tsx": "1c0fe950ba9f14681d2f2c574c3aaa877cef0f93bddb4dc5913237914647a31f",
+    "frontend/src/SpatialView.tsx": "adb18a951a76499e033251317f99dc6b91bec005f933dd7c8288a85991a70db8",
     "frontend/src/case-inputs.css": "65df01f46531fb180646f64d40b902144529c8be1756fac4013ee2814d1e44d2",
     "frontend/src/dagre.d.ts": "7a7d26284e823125cf5dedf1137f8db8e576e564a6fd2c9631bee2d140980f26",
     "frontend/src/driver_entries.ts": "84893a4129f3de82d26f8901789655dd8c1c0d82569e3fdffd613fc96aa726fc",
@@ -131,7 +131,11 @@
     "frontend/src/management.css": "323ef3955c7f3fb03a7e184577b359abe61b2ebd89ed2055c32e35b7b1b711f3",
     "tests/test_management.py": "4544bfdb55a981e6bdbd04d8d3c49bc69c32ccd498957c8e111f281a69267fe8",
     "docs/nitrate-and-irrigation.md": "3fec6a5559fc9a4eabbb70fa0711cb3b91be105abb02c5e9ab66205a8f223d79",
-    "validation/validate_management.py": "cb95f8f24ce302e930e0a269b36d8603a64f20af9eea26d6e338ae6a7db8592c"
+    "validation/validate_management.py": "cb95f8f24ce302e930e0a269b36d8603a64f20af9eea26d6e338ae6a7db8592c",
+    "backend/feedback.py": "21643f4a74faab9428ae1a2b6049bd27d65a85901af104a308c23a787dfb9aef",
+    "tests/test_feedback.py": "e70d4ab371ff11bc94c96e9ddcc7ae219daea2265a148c610ce5faec6160ee49",
+    "docs/bidirectional-feedback.md": "a6b29cbba1ea4a19d86430ba03f42713ccc47f91e0b85807980858fe0a76c7f1",
+    "validation/validate_feedback.py": "252bdce6c5a7972b67bb7d133908e3da5775c2917f124088e60239329872ce70"
   },
   "notation_checks": "notation_checks.json",
   "full_surface_checks": "full_surface_checks.json",
@@ -147,5 +151,6 @@
   "driver_table_layout_checks": "driver_table_layout_checks.json",
   "plant_fate_group_checks": "plant_fate_group_checks.json",
   "source_hashes_refreshed_on": "2026-12-18",
-  "source_hashes_scope": "Current generic source identity; historical test/scenario counts above retain their original execution scope. New checks: management_checks.json."
+  "source_hashes_scope": "Current generic source identity; historical test/scenario counts above retain their original execution scope. New checks: management_checks.json.",
+  "feedback_release_scope": "271/298 full local backend suites; final 24 focused tests; frontend39/41; four synthetic full-year pairs; daily explicit feedback, not field calibration"
 }

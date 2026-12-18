@@ -12,6 +12,10 @@ from .water import Richards,RETENTION,CONDUCTIVITY
 
 @dataclass
 class Config:
+    feedback_mode:int=0
+    feedback_canopy:str='min(canopy_potential,max(crop_min_canopy,st_canopy+(canopy_potential-st_canopy)*st_growth_factor))'
+    feedback_root:str='min(root_potential,max(crop_root_initial,st_root_depth+max(0,root_potential-st_root_depth)*st_growth_factor))'
+    feedback_irrigation:str='max(0,target_storage_mm-root_storage_mm-rain_mm*p_irrigation_rain_credit+irrigation_pet)'
     flow_mode:str='richards'
     theta_r:float=.078
     theta_s:float=.43
@@ -49,6 +53,11 @@ class Config:
     reaction_order:str='hydrolysis,nitrification,denitrification,uptake'
 
     def validate(self):
+        from .feedback import RULES,PINS
+        if type(self.feedback_mode) is not int or self.feedback_mode not in (0,1):raise ValueError("Feedback mode must be 0 or 1")
+        if self.feedback_mode and self.flow_mode!="richards":raise ValueError("Feedback requires Richards flow")
+        for key in RULES:
+            if not Expression(getattr(self,key)).dependencies<=(PINS-{'target_storage_mm','root_storage_mm','rain_mm','p_irrigation_rain_credit','irrigation_pet'} if key!='feedback_irrigation' else {'target_storage_mm','root_storage_mm','rain_mm','p_irrigation_rain_credit','irrigation_pet'}):raise ValueError("Unknown feedback function input")
         if self.flow_mode not in ('richards','prescribed'):raise ValueError('Unknown water solver')
         if self.bottom_boundary not in ('free_drainage','closed'):raise ValueError('Unknown bottom boundary')
         bounds={'theta_r':(0,.5),'theta_s':(.05,.8),'alpha':(.01,100),'vg_n':(1.05,5),'ksat':(1e-6,10),'initial_head':(-1000,0),'specific_storage':(1e-8,.01),'max_dt':(.001,.25)}
